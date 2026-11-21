@@ -1,3 +1,4 @@
+import * as React from "react"
 import { FormControl, FormHelperText, FormLabel } from "../form-control"
 import {
   focus,
@@ -239,4 +240,245 @@ test("should reset value if `e` is typed", async () => {
   // value is beyond max, so it should reset to `max`
   fireEvent.blur(input)
   expect(input).toHaveValue("")
+})
+
+describe("Issue: trailing decimal points and zeroes preservation onBlur", () => {
+  test.each([
+    ["12.50", "12.50", 12.5],
+    ["10.00", "10.00", 10],
+    ["0.50", "0.50", 0.5],
+    ["15.05", "15.05", 15.05],
+    ["12.0", "12.0", 12],
+    ["1.0", "1.0", 1],
+    ["1.00", "1.00", 1],
+    ["10.50", "10.50", 10.5],
+    ["123.4500", "123.4500", 123.45],
+    ["0.00", "0.00", 0],
+    ["100.000", "100.000", 100],
+  ])(
+    "should preserve trailing zeroes on blur for %s",
+    async (typed, expectedString) => {
+      const { getByTestId, user } = renderComponent()
+      const input = getByTestId("input")
+
+      await user.type(input, typed)
+      fireEvent.blur(input)
+      expect(input).toHaveValue(expectedString)
+    },
+  )
+
+  test.each([
+    ["12.", "12."],
+    ["1.", "1."],
+    ["0.", "0."],
+  ])(
+    "should preserve trailing decimal point on blur for %s",
+    async (typed, expectedString) => {
+      const { getByTestId, user } = renderComponent()
+      const input = getByTestId("input")
+
+      await user.type(input, typed)
+      fireEvent.blur(input)
+      expect(input).toHaveValue(expectedString)
+    },
+  )
+
+  test.each([
+    ["-0.", "-0."],
+    ["-1.0", "-1.0"],
+    ["-10.50", "-10.50"],
+  ])(
+    "should preserve negative decimal values on blur for %s",
+    async (typed, expectedString) => {
+      const { getByTestId, user } = renderComponent()
+      const input = getByTestId("input")
+
+      await user.type(input, typed)
+      fireEvent.blur(input)
+      expect(input).toHaveValue(expectedString)
+    },
+  )
+
+  test("should preserve intermediate decimal input when typing character by character", async () => {
+    const { getByTestId, user } = renderComponent()
+    const input = getByTestId("input")
+
+    await user.type(input, "1")
+    expect(input).toHaveValue("1")
+
+    await user.type(input, ".")
+    expect(input).toHaveValue("1.")
+
+    fireEvent.blur(input)
+    expect(input).toHaveValue("1.")
+
+    focus(input)
+    await user.type(input, "5")
+    expect(input).toHaveValue("1.5")
+
+    fireEvent.blur(input)
+    expect(input).toHaveValue("1.5")
+  })
+
+  test("should preserve empty input on blur", async () => {
+    const { getByTestId, user } = renderComponent({ defaultValue: 10 })
+    const input = getByTestId("input")
+
+    await user.clear(input)
+    expect(input).toHaveValue("")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("")
+  })
+
+  test("should enforce explicit precision prop on blur", async () => {
+    const { getByTestId, user } = renderComponent({ precision: 2 })
+    const input = getByTestId("input")
+
+    await user.type(input, "1")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("1.00")
+
+    await user.clear(input)
+    await user.type(input, "1.")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("1.00")
+
+    await user.clear(input)
+    await user.type(input, "1.5")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("1.50")
+  })
+
+  test("should enforce precision 0 on blur", async () => {
+    const { getByTestId, user } = renderComponent({ precision: 0 })
+    const input = getByTestId("input")
+
+    await user.type(input, "1.5")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("2")
+  })
+
+  test("should clamp out-of-range values on blur when min/max are set", async () => {
+    const { getByTestId, user } = renderComponent({ min: 5, max: 30 })
+    const input = getByTestId("input")
+
+    await user.type(input, "2.50")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("5")
+
+    await user.clear(input)
+    await user.type(input, "35.00")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("30")
+
+    await user.clear(input)
+    await user.type(input, "15.50")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("15.50")
+  })
+
+  test("controlled NumberInput preserves trailing decimal and zeroes without reset", async () => {
+    function ControlledInput() {
+      const [val, setVal] = React.useState("")
+      return (
+        <NumberInput value={val} onChange={(str) => setVal(str)}>
+          <NumberInputField data-testid="input" />
+        </NumberInput>
+      )
+    }
+
+    const { getByTestId, user } = render(<ControlledInput />)
+    const input = getByTestId("input")
+
+    await user.type(input, "1.00")
+    expect(input).toHaveValue("1.00")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("1.00")
+  })
+
+  test("stepper and keyboard increment works on decimal inputs with trailing zeroes", async () => {
+    const { getByTestId, user } = renderComponent()
+    const input = getByTestId("input")
+    const incBtn = getByTestId("up-btn")
+    const decBtn = getByTestId("down-btn")
+
+    await user.type(input, "1.00")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("1.00")
+
+    await user.click(incBtn)
+    expect(input).toHaveValue("2.00")
+
+    await user.click(decBtn)
+    expect(input).toHaveValue("1.00")
+  })
+
+  test("useNumberInput hook preserves value and calculates correct valueAsNumber", () => {
+    const { result } = hooks.render(() =>
+      useNumberInput({ defaultValue: "10.50" }),
+    )
+    expect(result.current.value).toBe("10.50")
+    expect(result.current.valueAsNumber).toBe(10.5)
+
+    hooks.act(() => {
+      const inputProps = result.current.getInputProps()
+      inputProps.onChange?.({
+        currentTarget: { value: "1.00" },
+        nativeEvent: {},
+      } as any)
+    })
+
+    expect(result.current.value).toBe("1.00")
+    expect(result.current.valueAsNumber).toBe(1)
+
+    hooks.act(() => {
+      const inputProps = result.current.getInputProps()
+      inputProps.onBlur?.({} as any)
+    })
+
+    expect(result.current.value).toBe("1.00")
+    expect(result.current.valueAsNumber).toBe(1)
+  })
+
+  test("should preserve trailing zeroes across repeated focus and blur", async () => {
+    const { getByTestId, user } = renderComponent()
+    const input = getByTestId("input")
+
+    await user.type(input, "12.50")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("12.50")
+
+    focus(input)
+    fireEvent.blur(input)
+    expect(input).toHaveValue("12.50")
+  })
+
+  test("controlled NumberInput handles external updates with trailing zeroes", async () => {
+    function ControlledInput() {
+      const [val, setVal] = React.useState("10.00")
+      return (
+        <div>
+          <button data-testid="change-btn" onClick={() => setVal("25.50")}>
+            Update
+          </button>
+          <NumberInput value={val} onChange={(str) => setVal(str)}>
+            <NumberInputField data-testid="input" />
+          </NumberInput>
+        </div>
+      )
+    }
+
+    const { getByTestId, user } = render(<ControlledInput />)
+    const input = getByTestId("input")
+    const button = getByTestId("change-btn")
+
+    expect(input).toHaveValue("10.00")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("10.00")
+
+    await user.click(button)
+    expect(input).toHaveValue("25.50")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("25.50")
+  })
 })

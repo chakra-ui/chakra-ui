@@ -73,7 +73,7 @@ export function useCounter(props: UseCounterProps = {}) {
   const isControlled = typeof valueProp !== "undefined"
   const value = isControlled ? valueProp : valueState
 
-  const decimalPlaces = getDecimalPlaces(parse(value), stepProp)
+  const decimalPlaces = getDecimalPlaces(value, stepProp)
 
   const precision = precisionProp ?? decimalPlaces
 
@@ -155,10 +155,10 @@ export function useCounter(props: UseCounterProps = {}) {
 
   const castValue = useCallback(
     (value: string | number) => {
-      const nextValue = cast(value, stepProp, precision) ?? min
+      const nextValue = cast(value, stepProp, precisionProp) ?? min
       update(nextValue)
     },
-    [precision, stepProp, update, min],
+    [precisionProp, stepProp, update, min],
   )
 
   const valueAsNumber = parse(value)
@@ -193,13 +193,19 @@ function parse(value: string | number) {
   return parseFloat(value.toString().replace(/[^\w.-]+/g, ""))
 }
 
-function getDecimalPlaces(value: number, step: number) {
-  return Math.max(countDecimalPlaces(step), countDecimalPlaces(value))
+function getDecimalPlaces(value: string | number, step: number) {
+  let valueDecimals: number
+  if (typeof value === "string" && value.includes(".")) {
+    valueDecimals = value.split(".")[1]?.replace(/[^\d]/g, "").length ?? 0
+  } else {
+    valueDecimals = countDecimalPlaces(Number(value))
+  }
+  return Math.max(countDecimalPlaces(step), valueDecimals)
 }
 
 function cast(value: string | number, step: number, precision?: number) {
   const parsedValue = parse(value)
   if (Number.isNaN(parsedValue)) return undefined
-  const decimalPlaces = getDecimalPlaces(parsedValue, step)
+  const decimalPlaces = getDecimalPlaces(value, step)
   return toPrecision(parsedValue, precision ?? decimalPlaces)
 }
