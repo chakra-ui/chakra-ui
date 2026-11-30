@@ -46,4 +46,18 @@ test("should increment with small step", () => {
   expect(result.current.valueAsNumber).toBe(0.3)
 })
 
+test("should preserve decimal precision in defaultValue", () => {
+  const { result } = hooks.render(() => useCounter({ defaultValue: "10.50" }))
+  expect(result.current.value).toBe("10.50")
+  expect(result.current.valueAsNumber).toBe(10.5)
+  expect(result.current.precision).toBe(2)
+})
+
+test("should preserve decimal precision in defaultValue with trailing zeroes", () => {
+  const { result } = hooks.render(() => useCounter({ defaultValue: "1.00" }))
+  expect(result.current.value).toBe("1.00")
+  expect(result.current.valueAsNumber).toBe(1)
+  expect(result.current.precision).toBe(2)
+})
+
 // https://github.com/wKovacs64/use-stepper/blob/master/src/__tests__/use-stepper.test.tsx

@@ -396,16 +396,26 @@ export function useNumberInput(props: UseNumberInputProps = {}) {
     if (valueStartsWithE) {
       counter.setValue("")
     } else {
+      let isClamped = false
+
       if (counter.valueAsNumber < min) {
         next = min
-      }
-      if (counter.valueAsNumber > max) {
-        next = max
+        isClamped = true
       }
 
-      counter.cast(next)
+      if (counter.valueAsNumber > max) {
+        next = max
+        isClamped = true
+      }
+
+      const isPrecisionSet = precision != null
+      const isInvalid = Number.isNaN(counter.valueAsNumber)
+
+      if (isClamped || isPrecisionSet || isInvalid) {
+        counter.cast(next)
+      }
     }
-  }, [counter, max, min])
+  }, [counter, max, min, precision])
 
   const onInputBlur = useCallback(() => {
     setFocused(false)
