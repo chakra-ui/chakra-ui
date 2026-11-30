@@ -40,4 +40,16 @@ describe("breakpoints", () => {
       }
     `)
   })
+
+  test("sorts breakpoints by resolved width when units differ", () => {
+    const result = createBreakpoints({
+      sm: "576px",
+      md: "48em",
+      lg: "1024px",
+    })
+
+    expect(result.conditions.mdOnly).toBe(
+      "@media screen and (min-width: 48rem) and (max-width: 63.9975rem)",
+    )
+  })
 })
