@@ -20,6 +20,7 @@ import {
   type UseCodeBlockContext,
   useCodeBlockContext,
 } from "./code-block-context"
+import { trimCode } from "./trim-code"
 import type { CodeBlockColorScheme, CodeBlockHighlighterProps } from "./types"
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -83,7 +84,7 @@ const RootBase = forwardRef<HTMLDivElement, RootBaseProps>(
       [metaProp, defaultColorScheme],
     )
 
-    const code = codeProp.trim()
+    const code = trimCode(codeProp)
     const codeLines = code.split("\n").length
 
     const clipboard = useClipboard({
