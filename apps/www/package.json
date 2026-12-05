@@ -19,7 +19,7 @@
     "prebuild": "pnpm generate:composition && pnpm generate:examples && pnpm build:react && pnpm generate:theme"
   },
   "dependencies": {
-    "@ark-ui/react": "5.40.0",
+    "@ark-ui/react": "5.40.1",
     "@chakra-ui/react": "workspace:*",
     "@chakra-ui/charts": "workspace:*",
     "@emotion/react": "11.14.0",
@@ -28,7 +28,7 @@
     "compositions": "../compositions/src",
     "hastscript": "9.0.3",
     "fuse.js": "7.5.0",
-    "match-sorter": "8.3.1",
+    "match-sorter": "8.3.2",
     "mdast": "3.0.0",
     "next": ">=15.5.19",
     "next-themes": "0.4.6",
@@ -52,7 +52,7 @@
     "@types/node": "^24",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
-    "color2k": "2.0.4",
+    "color2k": "2.2.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "typescript": "^5",
