@@ -51,4 +51,17 @@ describe("NativeSelect", () => {
     )
     expect(getByRole("combobox")).toBeDisabled()
   })
+
+  it("lets Root disabled={false} override a disabled Field", () => {
+    const { getByRole } = render(
+      <Field.Root disabled>
+        <NativeSelect.Root disabled={false}>
+          <NativeSelect.Field>
+            <option value="a">A</option>
+          </NativeSelect.Field>
+        </NativeSelect.Root>
+      </Field.Root>,
+    )
+    expect(getByRole("combobox")).not.toBeDisabled()
+  })
 })
