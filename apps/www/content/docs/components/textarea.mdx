@@ -64,6 +64,15 @@ Use the `resize` prop to control the resize behavior of the textarea.
 
 <ExampleTabs name="textarea-with-resize" />
 
+:::note
+
+iOS browsers (Safari, Chrome and others) don't support resizing a textarea, so
+the `resize` prop has no effect there and the resize handle isn't shown. Use
+[`autoresize`](#autoresize) if the textarea should grow with its content on
+mobile.
+
+:::
+
 To limit the maximum height (or rows) of the textarea, we recommend using the
 `maxHeight` prop and setting the value to a `lh` unit.
 
