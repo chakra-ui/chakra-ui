@@ -186,6 +186,6 @@ const splitHighlightJsLines = (html: string): string[] => {
       if (tag === "</span>") open.pop()
       else open.push(tag)
     }
-    return prefix + line + "</span>".repeat(open.length)
+    return prefix + (line || " ") + "</span>".repeat(open.length)
   })
 }
