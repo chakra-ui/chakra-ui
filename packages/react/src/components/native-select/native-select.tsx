@@ -59,8 +59,8 @@ export const NativeSelectRoot = withProvider<
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const field = useFieldContext()
 
-    const disabled = Boolean(props.disabled ?? field?.disabled)
-    const invalid = Boolean(props.invalid ?? field?.invalid)
+    const disabled = props.disabled ?? field?.disabled ?? false
+    const invalid = props.invalid ?? field?.invalid ?? false
 
     return (
       <NativeSelectBasePropsProvider value={{ disabled, invalid }}>
