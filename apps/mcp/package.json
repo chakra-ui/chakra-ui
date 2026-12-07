@@ -21,6 +21,7 @@
     "build": "tsup && chmod 755 dist/stdio.js",
     "dev": "tsup --watch",
     "serve": "tsx --watch src/http.ts",
+    "test": "tsx --test src/discover.test.ts",
     "release": "scripts/release.sh"
   },
   "bin": {
