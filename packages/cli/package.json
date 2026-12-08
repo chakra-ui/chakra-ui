@@ -65,7 +65,7 @@
     "globby": "16.2.4",
     "look-it-up": "2.1.0",
     "package-manager-detector": "1.9.0",
-    "prettier": "3.8.3",
+    "prettier": "3.10.2",
     "recast": "^0.23.0",
     "scule": "1.3.0",
     "undici": "^7.24.5",
