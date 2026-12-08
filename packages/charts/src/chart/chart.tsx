@@ -20,7 +20,12 @@ import type {
   TooltipPayloadEntry as Payload,
   TooltipContentProps,
 } from "recharts"
-import { type ChartColor, type UseChartReturn, getProp } from "../use-chart"
+import {
+  type ChartColor,
+  type ChartSpacing,
+  type UseChartReturn,
+  getProp,
+} from "../use-chart"
 
 ////////////////////////////////////////////////////////////////////////////////////
 
@@ -108,6 +113,8 @@ export interface ChartLegendProps extends LegendProps {
   nameKey?: string
   interaction?: "hover" | "click"
   payload?: LegendPayload[]
+  orientation?: "horizontal" | "vertical"
+  spacing?: ChartSpacing | number
 }
 
 const hAlignMap = {

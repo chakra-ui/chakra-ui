@@ -1,6 +1,6 @@
 {
   "name": "@chakra-ui/codemod",
-  "version": "3.37.0",
+  "version": "3.38.0",
   "description": "Codemods for migrating and transforming Chakra UI codebases across versions.",
   "type": "module",
   "main": "dist/esm/index.js",
@@ -48,20 +48,19 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@clack/prompts": "1.5.1",
+    "@clack/prompts": "1.9.0",
     "@emotion/is-prop-valid": "^1.4.0",
-    "@types/node": "^24.0.0",
     "commander": "14.0.3",
     "html-element-attributes": "3.5.0",
-    "is-git-clean": "1.1.0",
-    "package-manager-detector": "1.6.0",
+    "package-manager-detector": "1.9.0",
     "picocolors": "1.1.1",
     "prettier": "3.8.3",
-    "semver": "7.8.2",
+    "semver": "7.8.6",
     "ts-morph": "28.0.0"
   },
   "devDependencies": {
     "@chakra-ui/react": "workspace:*",
+    "@types/node": "^24.0.0",
     "@types/semver": "^7.7.1"
   },
   "peerDependencies": {
