@@ -73,6 +73,12 @@ const tour = useTour({ steps })
 
 ## Examples
 
+### Sizes
+
+Use the `size` prop to change the width and padding of the content.
+
+<ExampleTabs name="tour-with-sizes" />
+
 ### Step Types
 
 Each step can be one of four types:
@@ -90,6 +96,13 @@ Set `placement` on a step to control where the tooltip sits relative to its
 target.
 
 <ExampleTabs name="tour-with-placement" />
+
+### Spotlight
+
+Use `spotlightOffset` to add space around the target and `spotlightRadius` to
+round the cutout.
+
+<ExampleTabs name="tour-with-spotlight" />
 
 ### Without Backdrop
 
@@ -120,6 +133,15 @@ Move on only when the user does what the step asks. Use the step's `effect` with
 `waitForEvent` or `waitForElementValue`, and call `next()` when it resolves.
 
 <ExampleTabs name="tour-wait-for-action" />
+
+### Async Step
+
+Load data before a step shows. Wrap the request in `waitForPromise`, fill in the
+step with `update`, then call `show()`. Nothing renders until `show()` runs, so
+handle the error case too. The returned `cancel` aborts the request if the tour
+moves on first.
+
+<ExampleTabs name="tour-async-step" />
 
 ### Branching
 
@@ -174,6 +196,14 @@ Use a step's `effect` to navigate, wait for the target on the new page, then
 call `show()`.
 
 <ExampleTabs name="tour-with-routing" />
+
+### Localization
+
+Pass `translations` to change the progress text and the close button label.
+`useTour` reads the reading direction from `LocaleProvider`, so call it inside
+one.
+
+<ExampleTabs name="tour-with-translations" />
 
 ## Keyboard
 
