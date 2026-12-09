@@ -2,5 +2,5 @@
 "@chakra-ui/react": patch
 ---
 
-Fix `CodeBlock` dropping the indentation of the first line. Only the blank lines
-around the code and its trailing whitespace are trimmed.
+Fix `CodeBlock` dropping the first line's indentation when the code starts
+indented.
