@@ -10455,6 +10455,16 @@ packages:
     peerDependencies:
       react: 19.2.6
 
+  react-router@7.18.5:
+    resolution: {integrity: sha512-dTgvcXDOrLPrlLHrcZAqWveiK1hMSqN+rGAJzegP8HtmNkfRxOoshGWBNX3ZJ0cZjOHkRdlUJtaIhZMLLyGyPw==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      react: 19.2.6
+      react-dom: 19.2.6
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+
   react-router@7.18.7:
     resolution: {integrity: sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==}
     engines: {node: '>=20.0.0'}
@@ -22447,6 +22457,14 @@ snapshots:
     dependencies:
       '@remix-run/router': 1.23.3
       react: 19.2.6
+
+  react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+    dependencies:
+      cookie: 1.0.2
+      react: 19.2.6
+      set-cookie-parser: 2.7.0
+    optionalDependencies:
+      react-dom: 19.2.6(react@19.2.6)
 
   react-router@7.18.7(@types/react@19.2.17)(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
     dependencies:
