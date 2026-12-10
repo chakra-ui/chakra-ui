@@ -30,6 +30,7 @@ import { listboxSlotRecipe } from "./recipes/listbox"
 import { marqueeSlotRecipe } from "./recipes/marquee"
 import { menuSlotRecipe } from "./recipes/menu"
 import { nativeSelectSlotRecipe } from "./recipes/native-select"
+import { navigationMenuSlotRecipe } from "./recipes/navigation-menu"
 import { numberInputSlotRecipe } from "./recipes/number-input"
 import { pinInputSlotRecipe } from "./recipes/pin-input"
 import { popoverSlotRecipe } from "./recipes/popover"
@@ -85,6 +86,7 @@ export const slotRecipes = {
   list: listSlotRecipe,
   listbox: listboxSlotRecipe,
   menu: menuSlotRecipe,
+  navigationMenu: navigationMenuSlotRecipe,
   nativeSelect: nativeSelectSlotRecipe,
   numberInput: numberInputSlotRecipe,
   pinInput: pinInputSlotRecipe,
