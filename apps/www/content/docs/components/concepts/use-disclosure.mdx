@@ -1,0 +1,72 @@
+---
+title: useDisclosure
+description: Manage open and closed state with the useDisclosure hook
+links:
+  source: hooks/use-disclosure.ts
+---
+
+`useDisclosure` manages a boolean state for opening, closing, or toggling
+content. Use it in a client component.
+
+## Usage
+
+```tsx
+"use client"
+
+import { Button, useDisclosure } from "@chakra-ui/react"
+import { useId } from "react"
+
+export function DisclosureExample() {
+  const { open, onToggle } = useDisclosure()
+  const detailsId = useId()
+
+  return (
+    <>
+      <Button aria-controls={detailsId} aria-expanded={open} onClick={onToggle}>
+        {open ? "Hide details" : "Show details"}
+      </Button>
+      <div id={detailsId} hidden={!open}>
+        Additional details
+      </div>
+    </>
+  )
+}
+```
+
+## Options
+
+| Option        | Description                                        |
+| ------------- | -------------------------------------------------- |
+| `defaultOpen` | Initial uncontrolled state. Defaults to `false`.   |
+| `open`        | Controlled state. The caller owns this value.      |
+| `onOpen`      | Callback invoked by the returned `onOpen` method.  |
+| `onClose`     | Callback invoked by the returned `onClose` method. |
+
+If you supply `open`, use the callbacks to update it in the parent. Calling
+`onOpen`, `onClose`, or `onToggle` will not change a controlled value on its
+own.
+
+## Return value
+
+| Value      | Description                                                   |
+| ---------- | ------------------------------------------------------------- |
+| `open`     | The current open state.                                       |
+| `onOpen`   | Opens uncontrolled content and calls the `onOpen` callback.   |
+| `onClose`  | Closes uncontrolled content and calls the `onClose` callback. |
+| `onToggle` | Calls `onClose` if open, or `onOpen` if closed.               |
+| `setOpen`  | Sets the internal state directly, without calling callbacks.  |
+
+## With a dialog
+
+Pass `open` to [`Dialog.Root`](/docs/components/dialog#controlled). The dialog's
+`onOpenChange` receives an object, so read its `open` property and call the
+matching disclosure method:
+
+```tsx
+<Dialog.Root
+  open={open}
+  onOpenChange={({ open: nextOpen }) => (nextOpen ? onOpen() : onClose())}
+>
+  {/* Dialog content */}
+</Dialog.Root>
+```
