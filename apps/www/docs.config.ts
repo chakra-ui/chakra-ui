@@ -192,6 +192,11 @@ const docsLinks: NavItem = {
             { title: "Breadcrumb", url: "breadcrumb" },
             { title: "Carousel", url: "carousel" },
             { title: "Collapsible", url: "collapsible" },
+            {
+              title: "Navigation Menu",
+              url: "navigation-menu",
+              status: "new",
+            },
             { title: "Pagination", url: "pagination" },
             { title: "Steps", url: "steps" },
             { title: "Tabs", url: "tabs" },

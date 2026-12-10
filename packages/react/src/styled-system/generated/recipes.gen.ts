@@ -892,6 +892,20 @@ export type MenuVariantMap = {
   [K in keyof MenuVariant]: Array<MenuVariant[K]>
 }
 
+// NavigationMenu
+
+export type NavigationMenuSlot = "root" | "viewportPositioner" | "viewport" | "trigger" | "content" | "list" | "item" | "link" | "indicator" | "itemIndicator" | "arrow"
+
+export interface NavigationMenuVariant {}
+
+export type NavigationMenuVariantProps = {
+  [K in keyof NavigationMenuVariant]?: ConditionalValue<NavigationMenuVariant[K]> | undefined
+}
+
+export type NavigationMenuVariantMap = {
+  [K in keyof NavigationMenuVariant]: Array<NavigationMenuVariant[K]>
+}
+
 // NativeSelect
 
 export type NativeSelectSlot = "root" | "field" | "indicator"
@@ -1657,6 +1671,7 @@ export interface ConfigSlotRecipes {
   list: SystemSlotRecipeFn<ListSlot, ListVariantProps, ListVariantMap>
   listbox: SystemSlotRecipeFn<ListboxSlot, ListboxVariantProps, ListboxVariantMap>
   menu: SystemSlotRecipeFn<MenuSlot, MenuVariantProps, MenuVariantMap>
+  navigationMenu: SystemSlotRecipeFn<NavigationMenuSlot, NavigationMenuVariantProps, NavigationMenuVariantMap>
   nativeSelect: SystemSlotRecipeFn<NativeSelectSlot, NativeSelectVariantProps, NativeSelectVariantMap>
   numberInput: SystemSlotRecipeFn<NumberInputSlot, NumberInputVariantProps, NumberInputVariantMap>
   pinInput: SystemSlotRecipeFn<PinInputSlot, PinInputVariantProps, PinInputVariantMap>
@@ -1718,6 +1733,7 @@ export interface ConfigRecipeSlots {
   list: ListSlot
   listbox: ListboxSlot
   menu: MenuSlot
+  navigationMenu: NavigationMenuSlot
   nativeSelect: NativeSelectSlot
   numberInput: NumberInputSlot
   pinInput: PinInputSlot

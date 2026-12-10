@@ -1,0 +1,172 @@
+---
+title: Navigation Menu
+description: A site navigation bar with dropdown panels for groups of links.
+links:
+  source: components/navigation-menu
+  storybook: components-navigation-menu--basic
+  recipe: navigation-menu
+  ark: https://ark-ui.com/docs/components/navigation-menu
+---
+
+<ExampleTabs name="navigation-menu-basic" />
+
+## Usage
+
+```jsx
+import { NavigationMenu } from "@chakra-ui/react"
+```
+
+```jsx
+<NavigationMenu.Root>
+  <NavigationMenu.List>
+    <NavigationMenu.Item value="products">
+      <NavigationMenu.Trigger />
+      <NavigationMenu.Content>
+        <NavigationMenu.Link />
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+    <NavigationMenu.Item value="pricing">
+      <NavigationMenu.Link />
+    </NavigationMenu.Item>
+    <NavigationMenu.Indicator />
+  </NavigationMenu.List>
+  <NavigationMenu.ViewportPositioner>
+    <NavigationMenu.Viewport />
+  </NavigationMenu.ViewportPositioner>
+</NavigationMenu.Root>
+```
+
+Every `NavigationMenu.Item` needs a unique `value`. An item holds either a
+trigger with its content, or a single link.
+
+When `NavigationMenu.Viewport` is rendered, the content of every item is shown
+inside it. The viewport resizes to fit the open content, and the content slides
+in from the side of the trigger that was opened.
+
+## Examples
+
+### Media
+
+Links can hold any content. Compose `Image`, `Badge` and icons inside
+`NavigationMenu.Link` to build richer panels, like a featured release next to a
+list of features, or recent stories with thumbnails.
+
+<ExampleTabs name="navigation-menu-with-media" />
+
+### Groups
+
+Split a large panel into labelled columns, and add a footer row for a call to
+action. This is the common "mega menu" layout on marketing sites.
+
+<ExampleTabs name="navigation-menu-with-groups" />
+
+### Without Viewport
+
+Leave out `NavigationMenu.Viewport` to show each panel under the list on its
+own, without the shared resizing panel. This suits short menus where the panels
+are close in size.
+
+<ExampleTabs name="navigation-menu-without-viewport" />
+
+### Indicator
+
+Add `NavigationMenu.Indicator` inside the list to show a bar under the open
+trigger. It moves between triggers as the open item changes.
+
+<ExampleTabs name="navigation-menu-with-indicator" />
+
+### Click to Open
+
+Set `disableHoverTrigger` to open content on click only. This suits app
+navigation, where menus opening on hover can feel jumpy.
+
+<ExampleTabs name="navigation-menu-click-to-open" />
+
+### Current Link
+
+Set `current` on the link that matches the current page. It sets
+`aria-current="page"` for assistive technology and `data-current` for styling.
+
+<ExampleTabs name="navigation-menu-with-current-link" />
+
+### Vertical
+
+Set `orientation="vertical"` for a sidebar. Arrow keys follow the orientation,
+so up and down move between items.
+
+<ExampleTabs name="navigation-menu-vertical" />
+
+### Controlled
+
+Use `value` and `onValueChange` to control which item is open. The value is an
+empty string when every item is closed.
+
+<ExampleTabs name="navigation-menu-controlled" />
+
+### RTL
+
+Wrap the menu in `LocaleProvider` with a right-to-left locale. The list, the
+indicator and the panel all follow the reading direction.
+
+<ExampleTabs name="navigation-menu-with-rtl" />
+
+## Patterns
+
+### Site Header
+
+Place the menu in the middle of a header, between the logo and the account
+actions.
+
+<ExampleTabs name="navigation-menu-in-header" />
+
+### Mobile
+
+The navigation menu is built for pointer and keyboard on wide screens. On small
+screens, hide it and show the same links in a `Drawer`.
+
+<ExampleTabs name="navigation-menu-with-mobile-drawer" />
+
+## Guides
+
+### Router Links
+
+Use `asChild` to render `NavigationMenu.Link` as your framework's link.
+
+```tsx
+import { NavigationMenu } from "@chakra-ui/react"
+import NextLink from "next/link"
+
+;<NavigationMenu.Link asChild current={pathname === "/pricing"}>
+  <NextLink href="/pricing">Pricing</NextLink>
+</NavigationMenu.Link>
+```
+
+### Delays
+
+The menu opens on hover after `openDelay` (200ms by default) and closes after
+`closeDelay` (300ms by default). Set `disableHoverTrigger` to open the menu on
+click only.
+
+## Accessibility
+
+The root renders a `nav` element. Arrow keys move focus between the triggers and
+links in the list. Enter or Space opens a trigger's content, and Tab moves focus
+into it. Escape closes the content and keeps focus on the trigger.
+
+## Props
+
+### Root
+
+<PropTable component="NavigationMenu" part="Root" />
+
+### Item
+
+<PropTable component="NavigationMenu" part="Item" />
+
+### Link
+
+<PropTable component="NavigationMenu" part="Link" />
+
+### ViewportPositioner
+
+<PropTable component="NavigationMenu" part="ViewportPositioner" />

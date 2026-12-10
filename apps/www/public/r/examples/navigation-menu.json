@@ -1,0 +1,155 @@
+{
+  "name": "navigation-menu",
+  "snippet": null,
+  "examples": [
+    {
+      "name": "navigation-menu-basic",
+      "content": "export const NavigationMenuBasic = () => {\n  return (\n    <NavigationMenu.Root>\n      <NavigationMenu.List>\n        <NavigationMenu.Item value=\"products\">\n          <NavigationMenu.Trigger>\n            Products <LuChevronDown />\n          </NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <SimpleGrid columns={2} width=\"lg\">\n              {products.map((item) => (\n                <NavigationMenu.Link key={item.title} href=\"#\">\n                  <Text fontWeight=\"medium\">{item.title}</Text>\n                  <Text color=\"fg.muted\">{item.description}</Text>\n                </NavigationMenu.Link>\n              ))}\n            </SimpleGrid>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n\n        <NavigationMenu.Item value=\"resources\">\n          <NavigationMenu.Trigger>\n            Resources <LuChevronDown />\n          </NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <SimpleGrid columns={1} width=\"2xs\">\n              {resources.map((item) => (\n                <NavigationMenu.Link key={item.title} href=\"#\">\n                  <Text fontWeight=\"medium\">{item.title}</Text>\n                  <Text color=\"fg.muted\">{item.description}</Text>\n                </NavigationMenu.Link>\n              ))}\n            </SimpleGrid>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n\n        <NavigationMenu.Item value=\"pricing\">\n          <NavigationMenu.Link href=\"#\">Pricing</NavigationMenu.Link>\n        </NavigationMenu.Item>\n      </NavigationMenu.List>\n\n      <NavigationMenu.ViewportPositioner>\n        <NavigationMenu.Viewport />\n      </NavigationMenu.ViewportPositioner>\n    </NavigationMenu.Root>\n  )\n}\n\nconst products = [\n  { title: \"Analytics\", description: \"Track what matters to your team\" },\n  { title: \"Automations\", description: \"Run work on a schedule\" },\n  { title: \"Reports\", description: \"Share results with anyone\" },\n  { title: \"Integrations\", description: \"Connect the tools you use\" },\n]\n\nconst resources = [\n  { title: \"Docs\", description: \"Guides and API reference\" },\n  { title: \"Blog\", description: \"Product news and stories\" },\n  { title: \"Changelog\", description: \"See what shipped\" },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { NavigationMenu, SimpleGrid, Text } from \"@chakra-ui/react\"",
+        "import { LuChevronDown } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-click-to-open",
+      "content": "export const NavigationMenuClickToOpen = () => {\n  return (\n    <NavigationMenu.Root disableHoverTrigger>\n      <NavigationMenu.List>\n        {menus.map((menu) => (\n          <NavigationMenu.Item key={menu.value} value={menu.value}>\n            <NavigationMenu.Trigger>\n              {menu.label} <LuChevronDown />\n            </NavigationMenu.Trigger>\n            <NavigationMenu.Content>\n              <Stack gap=\"0\" width=\"2xs\">\n                {menu.links.map((link) => (\n                  <NavigationMenu.Link key={link} href=\"#\">\n                    <Text>{link}</Text>\n                  </NavigationMenu.Link>\n                ))}\n              </Stack>\n            </NavigationMenu.Content>\n          </NavigationMenu.Item>\n        ))}\n      </NavigationMenu.List>\n      <NavigationMenu.ViewportPositioner>\n        <NavigationMenu.Viewport />\n      </NavigationMenu.ViewportPositioner>\n    </NavigationMenu.Root>\n  )\n}\n\nconst menus = [\n  { value: \"projects\", label: \"Projects\", links: [\"All projects\", \"Archived\"] },\n  { value: \"team\", label: \"Team\", links: [\"Members\", \"Roles\", \"Invites\"] },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { NavigationMenu, Stack, Text } from \"@chakra-ui/react\"",
+        "import { LuChevronDown } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-controlled",
+      "content": "\"use client\"\nexport const NavigationMenuControlled = () => {\n  const [value, setValue] = useState(\"\")\n  return (\n    <Stack gap=\"4\" align=\"flex-start\">\n      <Code>value: {JSON.stringify(value)}</Code>\n      <NavigationMenu.Root\n        value={value}\n        onValueChange={(e) => setValue(e.value)}\n      >\n        <NavigationMenu.List>\n          {[\"features\", \"company\"].map((item) => (\n            <NavigationMenu.Item key={item} value={item}>\n              <NavigationMenu.Trigger textTransform=\"capitalize\">\n                {item} <LuChevronDown />\n              </NavigationMenu.Trigger>\n              <NavigationMenu.Content>\n                <Text width=\"2xs\" p=\"2\">\n                  Content for {item}\n                </Text>\n              </NavigationMenu.Content>\n            </NavigationMenu.Item>\n          ))}\n        </NavigationMenu.List>\n        <NavigationMenu.ViewportPositioner>\n          <NavigationMenu.Viewport />\n        </NavigationMenu.ViewportPositioner>\n      </NavigationMenu.Root>\n    </Stack>\n  )\n}\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { Code, NavigationMenu, Stack, Text } from \"@chakra-ui/react\"",
+        "import { useState } from \"react\"",
+        "import { LuChevronDown } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-in-header",
+      "content": "export const NavigationMenuInHeader = () => {\n  return (\n    <Flex\n      as=\"header\"\n      align=\"center\"\n      justify=\"space-between\"\n      gap=\"6\"\n      px=\"4\"\n      py=\"2\"\n      borderBottomWidth=\"1px\"\n    >\n      <HStack gap=\"1.5\" fontWeight=\"semibold\">\n        <ChakraLogo />\n        Chakra UI\n      </HStack>\n\n      <NavigationMenu.Root>\n        <NavigationMenu.List>\n          <NavigationMenu.Item value=\"product\">\n            <NavigationMenu.Trigger>\n              Product <LuChevronDown />\n            </NavigationMenu.Trigger>\n            <NavigationMenu.Content>\n              <Stack gap=\"0\" width=\"2xs\">\n                {product.map((item) => (\n                  <NavigationMenu.Link key={item.title} href=\"#\">\n                    <Text fontWeight=\"medium\">{item.title}</Text>\n                    <Text color=\"fg.muted\">{item.description}</Text>\n                  </NavigationMenu.Link>\n                ))}\n              </Stack>\n            </NavigationMenu.Content>\n          </NavigationMenu.Item>\n          <NavigationMenu.Item value=\"customers\">\n            <NavigationMenu.Link href=\"#\">Customers</NavigationMenu.Link>\n          </NavigationMenu.Item>\n          <NavigationMenu.Item value=\"pricing\">\n            <NavigationMenu.Link href=\"#\">Pricing</NavigationMenu.Link>\n          </NavigationMenu.Item>\n        </NavigationMenu.List>\n        <NavigationMenu.ViewportPositioner>\n          <NavigationMenu.Viewport />\n        </NavigationMenu.ViewportPositioner>\n      </NavigationMenu.Root>\n\n      <HStack gap=\"3\">\n        <Button size=\"sm\" variant=\"ghost\">\n          Docs\n        </Button>\n        <Avatar.Root size=\"xs\">\n          <Avatar.Fallback name=\"Dana Kim\" />\n        </Avatar.Root>\n      </HStack>\n    </Flex>\n  )\n}\n\nconst product = [\n  { title: \"Overview\", description: \"See how it all fits together\" },\n  { title: \"Changelog\", description: \"What shipped this week\" },\n  { title: \"Roadmap\", description: \"What's coming next\" },\n]\n\nconst ChakraLogo = () => (\n  <svg width=\"24\" height=\"24\" viewBox=\"7 7 46 41\" aria-hidden=\"true\">\n    <path\n      d=\"M52.3884 27.3841L42.5262 25.5449L41.3976 27.5146L38.6202 32.3621L31.4085 44.9486C31.0927 45.4997 30.2599 45.273 30.2599 44.6359V34.058V32.9096C30.2599 32.3134 29.8429 31.8006 29.2648 31.6862L18.029 29.4613L7.97119 27.6077C7.98647 28.1343 8.10986 28.6585 8.34483 29.1435L16.6458 43.6638C17.804 45.6897 19.9423 46.936 22.2547 46.9329L38.1738 46.9116C40.4851 46.9085 42.6192 45.6578 43.7725 43.6305L51.8964 29.3501C52.2428 28.7428 52.4056 28.0616 52.3884 27.3841Z\"\n      fill=\"url(#chakra-logo-a)\"\n    />\n    <path\n      d=\"M19.1607 27.4822L21.9424 22.6162L29.1112 10.076C29.4266 9.5243 30.2601 9.75076 30.2601 10.3882V22.1082C30.2601 22.7052 30.6781 23.2183 31.2571 23.3321L42.5263 25.5453L52.3885 27.3844C52.3759 26.8868 52.2651 26.3917 52.0564 25.9288C52.0073 25.8199 51.9547 25.7122 51.8947 25.6073L43.7605 11.3419C42.6048 9.31506 40.4684 8.06641 38.1565 8.06641H22.183C19.8673 8.06641 17.7282 9.31898 16.5739 11.3509L8.4628 25.6282C8.44413 25.6609 8.42792 25.6946 8.41031 25.7278C8.09892 26.3138 7.95257 26.9625 7.97132 27.6081L18.0292 29.4617L19.1607 27.4822Z\"\n      fill=\"url(#chakra-logo-b)\"\n    />\n    <defs>\n      <linearGradient\n        id=\"chakra-logo-a\"\n        x1=\"51.46\"\n        y1=\"36.12\"\n        x2=\"8.77\"\n        y2=\"36.52\"\n        gradientUnits=\"userSpaceOnUse\"\n      >\n        <stop stopColor=\"#3585A3\" />\n        <stop offset=\"1\" stopColor=\"#00DEAE\" />\n      </linearGradient>\n      <linearGradient\n        id=\"chakra-logo-b\"\n        x1=\"10.12\"\n        y1=\"19.03\"\n        x2=\"48.05\"\n        y2=\"18.05\"\n        gradientUnits=\"userSpaceOnUse\"\n      >\n        <stop stopColor=\"#3585A3\" />\n        <stop offset=\"1\" stopColor=\"#00DEAE\" />\n      </linearGradient>\n    </defs>\n  </svg>\n)\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import {\n  Avatar,\n  Button,\n  Flex,\n  HStack,\n  NavigationMenu,\n  Stack,\n  Text,\n} from \"@chakra-ui/react\"",
+        "import { LuChevronDown } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-vertical",
+      "content": "export const NavigationMenuVertical = () => {\n  return (\n    <NavigationMenu.Root orientation=\"vertical\">\n      <NavigationMenu.List width=\"48\">\n        <NavigationMenu.Item value=\"account\">\n          <NavigationMenu.Trigger justifyContent=\"space-between\">\n            Account <LuChevronRight />\n          </NavigationMenu.Trigger>\n          <NavigationMenu.Content top=\"0\" insetStart=\"calc(100% + 0.5rem)\">\n            <Stack gap=\"0\" width=\"2xs\">\n              {[\"Profile\", \"Billing\", \"Security\"].map((link) => (\n                <NavigationMenu.Link key={link} href=\"#\">\n                  <Text>{link}</Text>\n                </NavigationMenu.Link>\n              ))}\n            </Stack>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n        <NavigationMenu.Item value=\"team\">\n          <NavigationMenu.Link href=\"#\">Team</NavigationMenu.Link>\n        </NavigationMenu.Item>\n        <NavigationMenu.Item value=\"settings\">\n          <NavigationMenu.Link href=\"#\">Settings</NavigationMenu.Link>\n        </NavigationMenu.Item>\n      </NavigationMenu.List>\n    </NavigationMenu.Root>\n  )\n}\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { NavigationMenu, Stack, Text } from \"@chakra-ui/react\"",
+        "import { LuChevronRight } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-with-current-link",
+      "content": "\"use client\"\nexport const NavigationMenuWithCurrentLink = () => {\n  const pathname = \"/pricing\"\n  return (\n    <NavigationMenu.Root>\n      <NavigationMenu.List>\n        {links.map((link) => (\n          <NavigationMenu.Item key={link.href} value={link.href}>\n            <NavigationMenu.Link\n              href={link.href}\n              current={pathname === link.href}\n              onClick={(e) => e.preventDefault()}\n            >\n              {link.label}\n            </NavigationMenu.Link>\n          </NavigationMenu.Item>\n        ))}\n      </NavigationMenu.List>\n    </NavigationMenu.Root>\n  )\n}\n\nconst links = [\n  { href: \"/\", label: \"Home\" },\n  { href: \"/pricing\", label: \"Pricing\" },\n  { href: \"/blog\", label: \"Blog\" },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { NavigationMenu } from \"@chakra-ui/react\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\""
+    },
+    {
+      "name": "navigation-menu-with-groups",
+      "content": "export const NavigationMenuWithGroups = () => {\n  return (\n    <NavigationMenu.Root>\n      <NavigationMenu.List>\n        <NavigationMenu.Item value=\"solutions\">\n          <NavigationMenu.Trigger>\n            Solutions <LuChevronDown />\n          </NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <SimpleGrid columns={3} gap=\"4\" width=\"2xl\">\n              {groups.map((group) => (\n                <Stack key={group.title} gap=\"1\">\n                  <Text\n                    px=\"3\"\n                    textStyle=\"xs\"\n                    fontWeight=\"medium\"\n                    color=\"fg.subtle\"\n                  >\n                    {group.title}\n                  </Text>\n                  {group.links.map((link) => (\n                    <NavigationMenu.Link key={link} href=\"#\">\n                      <Text>{link}</Text>\n                    </NavigationMenu.Link>\n                  ))}\n                </Stack>\n              ))}\n            </SimpleGrid>\n            <Separator my=\"2\" />\n            <Flex justify=\"space-between\" align=\"center\" px=\"3\" py=\"1\">\n              <Text color=\"fg.muted\">Not sure where to start?</Text>\n              <NavigationMenu.Link href=\"#\">\n                <HStack gap=\"1\">\n                  Talk to sales <LuArrowRight />\n                </HStack>\n              </NavigationMenu.Link>\n            </Flex>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n        <NavigationMenu.Item value=\"pricing\">\n          <NavigationMenu.Link href=\"#\">Pricing</NavigationMenu.Link>\n        </NavigationMenu.Item>\n      </NavigationMenu.List>\n\n      <NavigationMenu.ViewportPositioner>\n        <NavigationMenu.Viewport />\n      </NavigationMenu.ViewportPositioner>\n    </NavigationMenu.Root>\n  )\n}\n\nconst groups = [\n  {\n    title: \"By team\",\n    links: [\"Engineering\", \"Design\", \"Marketing\", \"Support\"],\n  },\n  {\n    title: \"By size\",\n    links: [\"Startups\", \"Mid-market\", \"Enterprise\"],\n  },\n  {\n    title: \"By industry\",\n    links: [\"Fintech\", \"Healthcare\", \"Education\", \"Retail\"],\n  },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import {\n  Flex,\n  HStack,\n  NavigationMenu,\n  Separator,\n  SimpleGrid,\n  Stack,\n  Text,\n} from \"@chakra-ui/react\"",
+        "import { LuArrowRight, LuChevronDown } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-with-indicator",
+      "content": "export const NavigationMenuWithIndicator = () => {\n  return (\n    <NavigationMenu.Root>\n      <NavigationMenu.List>\n        {menus.map((menu) => (\n          <NavigationMenu.Item key={menu.value} value={menu.value}>\n            <NavigationMenu.Trigger>{menu.label}</NavigationMenu.Trigger>\n            <NavigationMenu.Content>\n              <Stack gap=\"0\" width=\"2xs\">\n                {menu.links.map((link) => (\n                  <NavigationMenu.Link key={link} href=\"#\">\n                    <Text>{link}</Text>\n                  </NavigationMenu.Link>\n                ))}\n              </Stack>\n            </NavigationMenu.Content>\n          </NavigationMenu.Item>\n        ))}\n        <NavigationMenu.Indicator />\n      </NavigationMenu.List>\n\n      <NavigationMenu.ViewportPositioner>\n        <NavigationMenu.Viewport />\n      </NavigationMenu.ViewportPositioner>\n    </NavigationMenu.Root>\n  )\n}\n\nconst menus = [\n  { value: \"learn\", label: \"Learn\", links: [\"Tutorials\", \"Courses\"] },\n  { value: \"build\", label: \"Build\", links: [\"Templates\", \"Examples\", \"CLI\"] },\n  { value: \"connect\", label: \"Connect\", links: [\"Discord\", \"GitHub\"] },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { NavigationMenu, Stack, Text } from \"@chakra-ui/react\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\""
+    },
+    {
+      "name": "navigation-menu-with-media",
+      "content": "export const NavigationMenuWithMedia = () => {\n  return (\n    <NavigationMenu.Root>\n      <NavigationMenu.List>\n        <NavigationMenu.Item value=\"platform\">\n          <NavigationMenu.Trigger>\n            Platform <LuChevronDown />\n          </NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <Flex gap=\"3\" width=\"2xl\">\n              <NavigationMenu.Link href=\"#\" flex=\"1\" p=\"2\">\n                <Image\n                  src=\"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&h=400&q=80\"\n                  alt=\"\"\n                  aspectRatio=\"3/2\"\n                  borderRadius=\"l2\"\n                  width=\"full\"\n                />\n                <HStack mt=\"2\">\n                  <Text fontWeight=\"medium\">Workflows 2.0</Text>\n                  <Badge colorPalette=\"teal\" size=\"sm\">\n                    New\n                  </Badge>\n                </HStack>\n                <Text color=\"fg.muted\">\n                  Build multi-step automations with a visual editor.\n                </Text>\n              </NavigationMenu.Link>\n\n              <Stack gap=\"0\" flex=\"1\">\n                {features.map((item) => (\n                  <NavigationMenu.Link key={item.title} href=\"#\">\n                    <HStack gap=\"3\" align=\"flex-start\">\n                      <Square size=\"8\" bg=\"bg.muted\" borderRadius=\"l2\">\n                        <item.icon />\n                      </Square>\n                      <Box>\n                        <Text fontWeight=\"medium\">{item.title}</Text>\n                        <Text color=\"fg.muted\">{item.description}</Text>\n                      </Box>\n                    </HStack>\n                  </NavigationMenu.Link>\n                ))}\n              </Stack>\n            </Flex>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n\n        <NavigationMenu.Item value=\"stories\">\n          <NavigationMenu.Trigger>\n            Stories <LuChevronDown />\n          </NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <SimpleGrid columns={2} gap=\"1\" width=\"lg\">\n              {stories.map((story) => (\n                <NavigationMenu.Link key={story.title} href=\"#\">\n                  <Image\n                    src={story.image}\n                    alt=\"\"\n                    aspectRatio=\"16/9\"\n                    borderRadius=\"l2\"\n                    width=\"full\"\n                  />\n                  <Text fontWeight=\"medium\" mt=\"1\">\n                    {story.title}\n                  </Text>\n                  <Text color=\"fg.muted\">{story.date}</Text>\n                </NavigationMenu.Link>\n              ))}\n            </SimpleGrid>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n\n        <NavigationMenu.Item value=\"pricing\">\n          <NavigationMenu.Link href=\"#\">Pricing</NavigationMenu.Link>\n        </NavigationMenu.Item>\n      </NavigationMenu.List>\n\n      <NavigationMenu.ViewportPositioner>\n        <NavigationMenu.Viewport />\n      </NavigationMenu.ViewportPositioner>\n    </NavigationMenu.Root>\n  )\n}\n\nconst features = [\n  {\n    icon: LuChartLine,\n    title: \"Insights\",\n    description: \"Dashboards for every team\",\n  },\n  {\n    icon: LuWorkflow,\n    title: \"Automations\",\n    description: \"Run work on a schedule\",\n  },\n  {\n    icon: LuPlug,\n    title: \"Integrations\",\n    description: \"Connect 200+ tools\",\n  },\n  {\n    icon: LuShieldCheck,\n    title: \"Security\",\n    description: \"SSO, audit logs and roles\",\n  },\n]\n\nconst stories = [\n  {\n    title: \"How Acme cut reporting time in half\",\n    date: \"Nov 28\",\n    image:\n      \"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=480&h=270&q=80\",\n  },\n  {\n    title: \"Scaling support to 40 countries\",\n    date: \"Nov 12\",\n    image:\n      \"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=480&h=270&q=80\",\n  },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import {\n  Badge,\n  Box,\n  Flex,\n  HStack,\n  Image,\n  NavigationMenu,\n  SimpleGrid,\n  Square,\n  Stack,\n  Text,\n} from \"@chakra-ui/react\"",
+        "import {\n  LuChartLine,\n  LuChevronDown,\n  LuPlug,\n  LuShieldCheck,\n  LuWorkflow,\n} from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-with-mobile-drawer",
+      "content": "export const NavigationMenuWithMobileDrawer = () => {\n  return (\n    <Box>\n      <NavigationMenu.Root hideBelow=\"md\">\n        <NavigationMenu.List>\n          {sections.map((section) => (\n            <NavigationMenu.Item key={section.label} value={section.label}>\n              <NavigationMenu.Trigger>\n                {section.label} <LuChevronDown />\n              </NavigationMenu.Trigger>\n              <NavigationMenu.Content>\n                <Stack gap=\"0\" width=\"2xs\">\n                  {section.links.map((link) => (\n                    <NavigationMenu.Link key={link} href=\"#\">\n                      <Text>{link}</Text>\n                    </NavigationMenu.Link>\n                  ))}\n                </Stack>\n              </NavigationMenu.Content>\n            </NavigationMenu.Item>\n          ))}\n        </NavigationMenu.List>\n        <NavigationMenu.ViewportPositioner>\n          <NavigationMenu.Viewport />\n        </NavigationMenu.ViewportPositioner>\n      </NavigationMenu.Root>\n\n      <Drawer.Root placement=\"start\">\n        <Drawer.Trigger asChild>\n          <IconButton aria-label=\"Open menu\" variant=\"ghost\" hideFrom=\"md\">\n            <LuMenu />\n          </IconButton>\n        </Drawer.Trigger>\n        <Portal>\n          <Drawer.Backdrop />\n          <Drawer.Positioner>\n            <Drawer.Content>\n              <Drawer.Header>\n                <Drawer.Title>Menu</Drawer.Title>\n              </Drawer.Header>\n              <Drawer.Body>\n                <Stack as=\"nav\" gap=\"6\">\n                  {sections.map((section) => (\n                    <Stack key={section.label} gap=\"2\">\n                      <Text fontWeight=\"semibold\">{section.label}</Text>\n                      {section.links.map((link) => (\n                        <Link key={link} href=\"#\" color=\"fg.muted\">\n                          {link}\n                        </Link>\n                      ))}\n                    </Stack>\n                  ))}\n                </Stack>\n              </Drawer.Body>\n              <Drawer.CloseTrigger asChild>\n                <CloseButton size=\"sm\" />\n              </Drawer.CloseTrigger>\n            </Drawer.Content>\n          </Drawer.Positioner>\n        </Portal>\n      </Drawer.Root>\n    </Box>\n  )\n}\n\nconst sections = [\n  { label: \"Product\", links: [\"Features\", \"Integrations\", \"Pricing\"] },\n  { label: \"Company\", links: [\"About\", \"Careers\", \"Contact\"] },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import {\n  Box,\n  CloseButton,\n  Drawer,\n  IconButton,\n  Link,\n  NavigationMenu,\n  Portal,\n  Stack,\n  Text,\n} from \"@chakra-ui/react\"",
+        "import { LuChevronDown, LuMenu } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-with-rtl",
+      "content": "export const NavigationMenuWithRtl = () => {\n  return (\n    <LocaleProvider locale=\"ar-AE\">\n      <NavigationMenu.Root>\n        <NavigationMenu.List>\n          {menus.map((menu) => (\n            <NavigationMenu.Item key={menu.value} value={menu.value}>\n              <NavigationMenu.Trigger>\n                {menu.label} <LuChevronDown />\n              </NavigationMenu.Trigger>\n              <NavigationMenu.Content>\n                <Stack gap=\"0\" width=\"2xs\">\n                  {menu.links.map((link) => (\n                    <NavigationMenu.Link key={link} href=\"#\">\n                      <Text>{link}</Text>\n                    </NavigationMenu.Link>\n                  ))}\n                </Stack>\n              </NavigationMenu.Content>\n            </NavigationMenu.Item>\n          ))}\n          <NavigationMenu.Indicator />\n        </NavigationMenu.List>\n        <NavigationMenu.ViewportPositioner>\n          <NavigationMenu.Viewport />\n        </NavigationMenu.ViewportPositioner>\n      </NavigationMenu.Root>\n    </LocaleProvider>\n  )\n}\n\nconst menus = [\n  { value: \"products\", label: \"المنتجات\", links: [\"التحليلات\", \"التقارير\"] },\n  { value: \"company\", label: \"الشركة\", links: [\"من نحن\", \"الوظائف\", \"تواصل\"] },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { LocaleProvider, NavigationMenu, Stack, Text } from \"@chakra-ui/react\"",
+        "import { LuChevronDown } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
+      "name": "navigation-menu-without-viewport",
+      "content": "export const NavigationMenuWithoutViewport = () => {\n  return (\n    <NavigationMenu.Root>\n      <NavigationMenu.List>\n        {menus.map((menu) => (\n          <NavigationMenu.Item key={menu.value} value={menu.value}>\n            <NavigationMenu.Trigger>\n              {menu.label} <LuChevronDown />\n            </NavigationMenu.Trigger>\n            <NavigationMenu.Content>\n              <Stack gap=\"0\" width=\"2xs\">\n                {menu.links.map((link) => (\n                  <NavigationMenu.Link key={link} href=\"#\">\n                    <Text>{link}</Text>\n                  </NavigationMenu.Link>\n                ))}\n              </Stack>\n            </NavigationMenu.Content>\n          </NavigationMenu.Item>\n        ))}\n      </NavigationMenu.List>\n    </NavigationMenu.Root>\n  )\n}\n\nconst menus = [\n  { value: \"shop\", label: \"Shop\", links: [\"New arrivals\", \"Best sellers\"] },\n  { value: \"help\", label: \"Help\", links: [\"Shipping\", \"Returns\", \"Contact\"] },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { NavigationMenu, Stack, Text } from \"@chakra-ui/react\"",
+        "import { LuChevronDown } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    }
+  ]
+}
