@@ -78,6 +78,19 @@
       "importPath": "import { NavigationMenu } from \"@chakra-ui/react\""
     },
     {
+      "name": "navigation-menu-with-default-value",
+      "content": "\"use client\"\nexport const NavigationMenuWithDefaultValue = () => {\n  return (\n    <NavigationMenu.Root defaultValue=\"features\">\n      <NavigationMenu.List>\n        {[\"features\", \"company\"].map((item) => (\n          <NavigationMenu.Item key={item} value={item}>\n            <NavigationMenu.Trigger textTransform=\"capitalize\">\n              {item} <LuChevronDown />\n            </NavigationMenu.Trigger>\n            <NavigationMenu.Content>\n              <Text width=\"2xs\" p=\"2\">\n                Content for {item}\n              </Text>\n            </NavigationMenu.Content>\n          </NavigationMenu.Item>\n        ))}\n      </NavigationMenu.List>\n      <NavigationMenu.ViewportPositioner>\n        <NavigationMenu.Viewport />\n      </NavigationMenu.ViewportPositioner>\n    </NavigationMenu.Root>\n  )\n}\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { NavigationMenu, Text } from \"@chakra-ui/react\"",
+        "import { LuChevronDown } from \"react-icons/lu\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
       "name": "navigation-menu-with-groups",
       "content": "export const NavigationMenuWithGroups = () => {\n  return (\n    <NavigationMenu.Root>\n      <NavigationMenu.List>\n        <NavigationMenu.Item value=\"solutions\">\n          <NavigationMenu.Trigger>\n            Solutions <LuChevronDown />\n          </NavigationMenu.Trigger>\n          <NavigationMenu.Content>\n            <SimpleGrid columns={3} gap=\"4\" width=\"2xl\">\n              {groups.map((group) => (\n                <Stack key={group.title} gap=\"1\">\n                  <Text\n                    px=\"3\"\n                    textStyle=\"xs\"\n                    fontWeight=\"medium\"\n                    color=\"fg.subtle\"\n                  >\n                    {group.title}\n                  </Text>\n                  {group.links.map((link) => (\n                    <NavigationMenu.Link key={link} href=\"#\">\n                      <Text>{link}</Text>\n                    </NavigationMenu.Link>\n                  ))}\n                </Stack>\n              ))}\n            </SimpleGrid>\n            <Separator my=\"2\" />\n            <Flex justify=\"space-between\" align=\"center\" px=\"3\" py=\"1\">\n              <Text color=\"fg.muted\">Not sure where to start?</Text>\n              <NavigationMenu.Link href=\"#\">\n                <HStack gap=\"1\">\n                  Talk to sales <LuArrowRight />\n                </HStack>\n              </NavigationMenu.Link>\n            </Flex>\n          </NavigationMenu.Content>\n        </NavigationMenu.Item>\n        <NavigationMenu.Item value=\"pricing\">\n          <NavigationMenu.Link href=\"#\">Pricing</NavigationMenu.Link>\n        </NavigationMenu.Item>\n      </NavigationMenu.List>\n\n      <NavigationMenu.ViewportPositioner>\n        <NavigationMenu.Viewport />\n      </NavigationMenu.ViewportPositioner>\n    </NavigationMenu.Root>\n  )\n}\n\nconst groups = [\n  {\n    title: \"By team\",\n    links: [\"Engineering\", \"Design\", \"Marketing\", \"Support\"],\n  },\n  {\n    title: \"By size\",\n    links: [\"Startups\", \"Mid-market\", \"Enterprise\"],\n  },\n  {\n    title: \"By industry\",\n    links: [\"Fintech\", \"Healthcare\", \"Education\", \"Retail\"],\n  },\n]\n",
       "hasSnippet": false,

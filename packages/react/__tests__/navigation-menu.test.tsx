@@ -117,6 +117,28 @@ describe("NavigationMenu", () => {
     ).toBeNull()
   })
 
+  test("opens the default item and closes it on Escape", async () => {
+    const { user } = render(<Demo defaultValue="products" />)
+    await waitFor(() => expect(isOpen("Products")).toBe(true))
+    expect(await screen.findByText("Analytics")).toBeVisible()
+
+    await user.keyboard("{Escape}")
+    await waitFor(() => expect(isOpen("Products")).toBe(false))
+  })
+
+  test("closes the default item on an outside click", async () => {
+    const { user } = render(
+      <>
+        <button type="button">Outside</button>
+        <Demo defaultValue="products" />
+      </>,
+    )
+    await waitFor(() => expect(isOpen("Products")).toBe(true))
+
+    await user.click(screen.getByRole("button", { name: "Outside" }))
+    await waitFor(() => expect(isOpen("Products")).toBe(false))
+  })
+
   test("follows a controlled value", async () => {
     const { rerender } = render(<Demo value="" />)
     expect(isOpen("Products")).toBe(false)

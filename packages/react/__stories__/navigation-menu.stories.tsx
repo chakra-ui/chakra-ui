@@ -13,6 +13,7 @@ export default {
 } satisfies Meta
 
 export { NavigationMenuBasic as Basic } from "compositions/examples/navigation-menu-basic"
+export { NavigationMenuWithDefaultValue as DefaultValue } from "compositions/examples/navigation-menu-with-default-value"
 export { NavigationMenuControlled as Controlled } from "compositions/examples/navigation-menu-controlled"
 export { NavigationMenuVertical as Vertical } from "compositions/examples/navigation-menu-vertical"
 export { NavigationMenuWithCurrentLink as CurrentLink } from "compositions/examples/navigation-menu-with-current-link"
