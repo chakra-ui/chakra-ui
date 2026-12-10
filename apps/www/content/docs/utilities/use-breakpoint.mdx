@@ -5,13 +5,13 @@ links:
   source: hooks/use-breakpoint.ts
 ---
 
-The `useBreakpoint` hook returns the name of the current breakpoint based on
-the viewport width. The `useBreakpointValue` hook returns a value for the
-current breakpoint. Use them when a value depends on the screen size in
-JavaScript, for example when a prop does not accept responsive style values.
+The `useBreakpoint` hook returns the name of the current breakpoint based on the
+viewport width. The `useBreakpointValue` hook returns a value for the current
+breakpoint. Use them when a value depends on the screen size in JavaScript, for
+example when a prop does not accept responsive style values.
 
-For styling, prefer
-[responsive style props](/docs/styling/responsive-design) where possible.
+For styling, prefer [responsive style props](/docs/styling/responsive-design)
+where possible.
 
 ## Usage
 
@@ -58,9 +58,9 @@ const breakpoint = useBreakpoint({ breakpoints: ["base", "md", "lg"] })
 
 By default, media queries are evaluated on the client after mount to avoid
 hydration mismatches. During server rendering, `useBreakpoint` returns the
-`fallback` breakpoint, which defaults to `"base"`. Set `fallback` to change
-it, or set `ssr` to `false` to evaluate the media query during the first
-client render.
+`fallback` breakpoint, which defaults to `"base"`. Set `fallback` to change it,
+or set `ssr` to `false` to evaluate the media query during the first client
+render.
 
 ```tsx
 const breakpoint = useBreakpoint({ fallback: "md" })
