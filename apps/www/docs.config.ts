@@ -68,7 +68,6 @@ const docsLinks: NavItem = {
             { title: "Color Mode", url: "color-mode" },
             { title: "Server Component", url: "server-components" },
             { title: "Testing", url: "testing" },
-            { title: "useDisclosure", url: "use-disclosure" },
           ],
         },
         {
@@ -256,6 +255,16 @@ const docsLinks: NavItem = {
       ],
     },
 
+    {
+      title: "Utilities",
+      url: "utilities",
+      items: [
+        {
+          title: "Hooks",
+          items: [{ title: "useDisclosure", url: "use-disclosure" }],
+        },
+      ],
+    },
     {
       title: "Charts",
       url: "charts",
