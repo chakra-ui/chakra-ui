@@ -1,5 +1,69 @@
 # @chakra-ui/panda-preset
 
+## 3.39.0
+
+### Minor Changes
+
+- [#11125](https://github.com/chakra-ui/chakra-ui/pull/11125)
+  [`1765e51`](https://github.com/chakra-ui/chakra-ui/commit/1765e51438b99f9f158f61d1603b000c3c45382c)
+  Thanks [@Adebesin-Cell](https://github.com/Adebesin-Cell)! - **[New]
+  Navigation Menu**: Add a site navigation bar with dropdown panels, an optional
+  shared viewport that resizes between items, and an active indicator.
+
+  ```tsx
+  <NavigationMenu.Root>
+    <NavigationMenu.List>
+      <NavigationMenu.Item value="products">
+        <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
+        <NavigationMenu.Content>
+          <NavigationMenu.Link href="/analytics">Analytics</NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item value="pricing">
+        <NavigationMenu.Link href="/pricing">Pricing</NavigationMenu.Link>
+      </NavigationMenu.Item>
+    </NavigationMenu.List>
+    <NavigationMenu.ViewportPositioner>
+      <NavigationMenu.Viewport />
+    </NavigationMenu.ViewportPositioner>
+  </NavigationMenu.Root>
+  ```
+
+- [#10410](https://github.com/chakra-ui/chakra-ui/pull/10410)
+  [`9a2bad0`](https://github.com/chakra-ui/chakra-ui/commit/9a2bad09163c4d11f5a557e483b328544741d4d9)
+  Thanks [@Adebesin-Cell](https://github.com/Adebesin-Cell)! - **[New] Tour**:
+  Add a component that guides users through your interface one highlighted step
+  at a time, with tooltip, dialog, floating and wait steps.
+
+  ```tsx
+  const tour = useTour({ steps })
+
+  <Tour.Root tour={tour}>
+    <Portal>
+      <Tour.Backdrop />
+      <Tour.Spotlight />
+      <Tour.Positioner>
+        <Tour.Content>
+          <Tour.Title />
+          <Tour.Description />
+          <Tour.Control>
+            <Tour.ProgressText />
+            <Tour.Actions>
+              {(actions) =>
+                actions.map((action) => (
+                  <Tour.ActionTrigger key={action.label} action={action}>
+                    {action.label}
+                  </Tour.ActionTrigger>
+                ))
+              }
+            </Tour.Actions>
+          </Tour.Control>
+        </Tour.Content>
+      </Tour.Positioner>
+    </Portal>
+  </Tour.Root>
+  ```
+
 ## 3.38.0
 
 ### Patch Changes
