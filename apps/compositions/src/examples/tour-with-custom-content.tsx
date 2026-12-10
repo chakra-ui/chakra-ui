@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   HStack,
+  Image,
   Portal,
   Stack,
   Text,
@@ -14,7 +15,7 @@ import {
 } from "@chakra-ui/react"
 import { CloseButton } from "compositions/ui/close-button"
 
-export const TourWithProgress = () => {
+export const TourWithCustomContent = () => {
   const tour = useTour({ steps })
 
   return (
@@ -38,22 +39,6 @@ export const TourWithProgress = () => {
           </Text>
           <Text textStyle="xs" color="fg.muted">
             Add collaborators by email to start working together.
-          </Text>
-        </Box>
-        <Box id="step-configure" p="3" borderWidth="1px" borderRadius="md">
-          <Text fontWeight="medium" textStyle="sm">
-            Configure Integrations
-          </Text>
-          <Text textStyle="xs" color="fg.muted">
-            Connect GitHub, Slack, or Figma to your workspace.
-          </Text>
-        </Box>
-        <Box id="step-deploy" p="3" borderWidth="1px" borderRadius="md">
-          <Text fontWeight="medium" textStyle="sm">
-            Deploy
-          </Text>
-          <Text textStyle="xs" color="fg.muted">
-            Push your project live with one click.
           </Text>
         </Box>
       </Stack>
@@ -80,6 +65,20 @@ export const TourWithProgress = () => {
                   )}
                 </Tour.Context>
               </HStack>
+              <Tour.Context>
+                {(api) =>
+                  api.step?.meta?.image && (
+                    <Image
+                      src={api.step.meta.image}
+                      alt=""
+                      aspectRatio="16/9"
+                      objectFit="cover"
+                      rounded="l2"
+                      mb="2"
+                    />
+                  )
+                }
+              </Tour.Context>
               <Tour.Title />
               <Tour.Description />
               <Tour.Control>
@@ -109,6 +108,17 @@ export const TourWithProgress = () => {
 
 const steps: TourStep[] = [
   {
+    id: "welcome",
+    type: "dialog",
+    title: "Welcome to your workspace",
+    description: "Here's a quick look at the two things you'll do first.",
+    meta: {
+      image:
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=640&q=80",
+    },
+    actions: [{ label: "Next", action: "next" }],
+  },
+  {
     id: "create",
     type: "tooltip",
     target: () => document.querySelector<HTMLElement>("#step-create"),
@@ -116,7 +126,10 @@ const steps: TourStep[] = [
     title: "Create a Project",
     description:
       "Start here. Choose a blank project or pick from one of our starter templates.",
-    actions: [{ label: "Next", action: "next" }],
+    actions: [
+      { label: "Previous", action: "prev" },
+      { label: "Next", action: "next" },
+    ],
   },
   {
     id: "invite",
@@ -126,32 +139,6 @@ const steps: TourStep[] = [
     title: "Invite Your Team",
     description:
       "Add team members to collaborate. They'll get an email invite with access to the project.",
-    actions: [
-      { label: "Previous", action: "prev" },
-      { label: "Next", action: "next" },
-    ],
-  },
-  {
-    id: "configure",
-    type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#step-configure"),
-    placement: "right",
-    title: "Set Up Integrations",
-    description:
-      "Connect your favorite tools — GitHub for code, Slack for notifications, Figma for design.",
-    actions: [
-      { label: "Previous", action: "prev" },
-      { label: "Next", action: "next" },
-    ],
-  },
-  {
-    id: "deploy",
-    type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#step-deploy"),
-    placement: "right",
-    title: "Deploy Your Project",
-    description:
-      "When you're ready, deploy with a single click. Your project will be live in seconds.",
     actions: [
       { label: "Previous", action: "prev" },
       { label: "Done", action: "dismiss" },

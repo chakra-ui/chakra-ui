@@ -17,16 +17,15 @@ export const TourWithPlacement = () => {
       <Button size="sm" onClick={() => tour.start()}>
         Start Tour
       </Button>
-
-      <HStack gap="3">
+      <HStack gap="3" py="48">
+        <Button id="step-right" variant="outline" size="sm">
+          Right
+        </Button>
         <Button id="step-top" variant="outline" size="sm">
           Top
         </Button>
         <Button id="step-bottom" variant="outline" size="sm">
           Bottom
-        </Button>
-        <Button id="step-right" variant="outline" size="sm">
-          Right
         </Button>
       </HStack>
 

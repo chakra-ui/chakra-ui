@@ -1,7 +1,16 @@
 "use client"
 
-import { Button, Card, type TourStep, VStack, useTour } from "@chakra-ui/react"
+import {
+  Badge,
+  Button,
+  Card,
+  HStack,
+  type TourStep,
+  VStack,
+  useTour,
+} from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
+import { LuSparkles } from "react-icons/lu"
 
 export const TourWithSpotlight = () => {
   const tour = useTour({
@@ -21,6 +30,17 @@ export const TourWithSpotlight = () => {
           <Card.Description>1,284 requests of 5,000</Card.Description>
         </Card.Body>
       </Card.Root>
+      <HStack>
+        <Button variant="outline" size="sm">
+          Inbox
+        </Button>
+        <Button id="spotlight-ai" variant="outline" size="sm">
+          <LuSparkles /> Ask AI
+          <Badge size="xs" colorPalette="purple" variant="solid">
+            New
+          </Badge>
+        </Button>
+      </HStack>
       <Tour tour={tour} />
     </VStack>
   )
@@ -35,6 +55,16 @@ const steps: TourStep[] = [
     title: "Roomier spotlight",
     description:
       "spotlightOffset adds space around the target and spotlightRadius rounds the cutout.",
-    actions: [{ label: "Done", action: "dismiss" }],
+    actions: [{ label: "Next", action: "next" }],
+  },
+  {
+    id: "ai",
+    type: "tooltip",
+    backdrop: false,
+    target: () => document.querySelector<HTMLElement>("#spotlight-ai"),
+    title: "Ask AI is here",
+    description:
+      "This step has no backdrop, so the rest of the page stays visible.",
+    actions: [{ label: "Got it", action: "dismiss" }],
   },
 ]

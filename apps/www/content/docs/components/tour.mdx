@@ -73,12 +73,6 @@ const tour = useTour({ steps })
 
 ## Examples
 
-### Sizes
-
-Use the `size` prop to change the width and padding of the content.
-
-<ExampleTabs name="tour-with-sizes" />
-
 ### Step Types
 
 Each step can be one of four types:
@@ -93,30 +87,17 @@ Each step can be one of four types:
 ### Placement
 
 Set `placement` on a step to control where the tooltip sits relative to its
-target.
+target. When there isn't enough room, the tooltip flips to the other side.
 
 <ExampleTabs name="tour-with-placement" />
 
 ### Spotlight
 
 Use `spotlightOffset` to add space around the target and `spotlightRadius` to
-round the cutout.
+round the cutout. Set `backdrop: false` on a step to keep the rest of the page
+visible, which suits a single step that points out something new.
 
 <ExampleTabs name="tour-with-spotlight" />
-
-### Without Backdrop
-
-Set `backdrop: false` on a step to hide the backdrop for that step.
-
-<ExampleTabs name="tour-without-backdrop" />
-
-### Progress
-
-`Tour.ProgressText` shows the step count. For a percentage, read
-`getProgressPercent()` from `Tour.Context`. This example builds the content by
-hand instead of using the snippet.
-
-<ExampleTabs name="tour-with-progress" />
 
 ### Prevent Interaction
 
@@ -125,12 +106,26 @@ Set `preventInteraction` to stop clicks on the page while the tour is open, and
 
 <ExampleTabs name="tour-prevent-interaction" />
 
-## Patterns
+### Custom Content
 
-### Wait for an Action
+Build the content from the parts instead of the snippet. Read
+`getProgressPercent()` from `Tour.Context` to show progress, and store anything
+else a step needs, like an image, in its `meta`.
 
-Move on only when the user does what the step asks. Use the step's `effect` with
-`waitForEvent` or `waitForElementValue`, and call `next()` when it resolves.
+<ExampleTabs name="tour-with-custom-content" />
+
+### Custom Actions
+
+An action can be a function. It receives `next`, `prev`, `dismiss`, `skip` and
+`goto`, so a step can send people down different paths.
+
+<ExampleTabs name="tour-with-custom-actions" />
+
+### Wait for Action
+
+Move on only when the user does what the step asks. In the step's `effect`, wait
+with `waitForElementValue`, `waitForEvent` or `waitForElement`, then call
+`next()` or `show()` when it resolves.
 
 <ExampleTabs name="tour-wait-for-action" />
 
@@ -143,59 +138,12 @@ moves on first.
 
 <ExampleTabs name="tour-async-step" />
 
-### Branching
+### Start at Step
 
-A custom action receives `next`, `prev`, `dismiss`, `skip` and `goto`. Use
-`goto` to send people down different paths.
+Pass a step id to `tour.start()` to begin there. Track the current step with
+`onStepChange` to let people resume where they left off.
 
-<ExampleTabs name="tour-branching" />
-
-### Checklist
-
-Start the tour at a specific step with `tour.start(stepId)`, and mark items done
-from `onStatusChange`.
-
-<ExampleTabs name="tour-with-checklist" />
-
-### Resume Later
-
-Save the current step in `onStepChange` and pass it to `tour.start()` to pick up
-where the user left off.
-
-<ExampleTabs name="tour-persisted" />
-
-### Don't Show Again
-
-Pass extra content to the snippet as children. Here, a checkbox stops the tour
-from opening next time.
-
-<ExampleTabs name="tour-dont-show-again" />
-
-### Feature Announcement
-
-A single tooltip step works well for pointing out something new.
-
-<ExampleTabs name="tour-feature-announcement" />
-
-### Media
-
-Store anything you need per step in `meta`, then read it with `useTourContext`.
-
-<ExampleTabs name="tour-with-media" />
-
-### Empty State
-
-Start a tour from an empty state and finish it when the first item exists. The
-second step waits for the new element with `waitForElement`.
-
-<ExampleTabs name="tour-empty-state" />
-
-### Routing
-
-Use a step's `effect` to navigate, wait for the target on the new page, then
-call `show()`.
-
-<ExampleTabs name="tour-with-routing" />
+<ExampleTabs name="tour-start-at-step" />
 
 ### Localization
 
@@ -205,11 +153,47 @@ one.
 
 <ExampleTabs name="tour-with-translations" />
 
+### Composition
+
+An onboarding tour in a small dashboard. The first step asks who the workspace
+is for and branches on the answer. A later step switches tabs before it shows,
+then waits for the user to create a project. The tour ends by pointing to the
+next thing to do.
+
+<ExampleTabs name="tour-composition" />
+
+## Guides
+
+### Popups Inside a Step
+
+A select, menu or popover opened from a highlighted element renders above the
+tour. The tour treats clicks in that popup as clicks outside, so set
+`closeOnInteractOutside: false` to keep the tour open.
+
+### Scrolling
+
+Each target is scrolled into view before its step shows. To scroll a custom
+container instead, pass `scrollToTargetFn`. It receives the `target` element and
+the `step`.
+
+### Multi-page Tours
+
+To continue a tour on another page, navigate in the step's `effect`, wait for
+the target with `waitForElement`, then call `show()`. Keep the `useTour` call in
+a layout that stays mounted across pages.
+
 ## Keyboard
 
 Arrow keys move between steps and Escape closes the tour. Turn arrow key
 navigation off with `keyboardNavigation: false`, and Escape with
 `closeOnEscape: false`.
+
+## Accessibility
+
+Each step is a dialog, labelled by its title and described by its description.
+Focus moves into the step when it opens and stays inside it, and returns to
+where it was when the tour ends. Step changes are announced to screen readers.
+Arrow keys don't change steps while focus is in a text field.
 
 ## Callbacks
 
