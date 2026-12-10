@@ -509,6 +509,9 @@ importers:
       react-payment-inputs:
         specifier: 1.2.0
         version: 1.2.0(react@19.2.6)(styled-components@6.1.15(react-dom@19.2.6(react@19.2.6))(react@19.2.6))
+      react-router-dom:
+        specifier: 7.18.5
+        version: 7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       react-spinners:
         specifier: 0.17.1
         version: 0.17.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -10439,11 +10442,28 @@ packages:
       react: 19.2.6
       react-dom: 19.2.6
 
+  react-router-dom@7.18.5:
+    resolution: {integrity: sha512-9HcfDMU6JJ/fp6gJZYGwNE6RknVGS4kBjH1HkNw959mCJi70TVwdipQWv2FEol9uGpi+SZTFtVpJPtEQfayeOw==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      react: 19.2.6
+      react-dom: 19.2.6
+
   react-router@6.30.4:
     resolution: {integrity: sha512-SVUsDe+DybHM/WmYKIVYhZh1o5Dcuf16yM6WjG02Q9XVFMZIJyHYhwrr6bFBXZkVP6z69kNkMyBCujt8FaFLJA==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
       react: 19.2.6
+
+  react-router@7.18.5:
+    resolution: {integrity: sha512-dTgvcXDOrLPrlLHrcZAqWveiK1hMSqN+rGAJzegP8HtmNkfRxOoshGWBNX3ZJ0cZjOHkRdlUJtaIhZMLLyGyPw==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      react: 19.2.6
+      react-dom: 19.2.6
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
 
   react-router@7.18.7:
     resolution: {integrity: sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==}
@@ -22427,10 +22447,24 @@ snapshots:
       react-dom: 19.2.6(react@19.2.6)
       react-router: 6.30.4(react@19.2.6)
 
+  react-router-dom@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+    dependencies:
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
+      react-router: 7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+
   react-router@6.30.4(react@19.2.6):
     dependencies:
       '@remix-run/router': 1.23.3
       react: 19.2.6
+
+  react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+    dependencies:
+      cookie: 1.0.2
+      react: 19.2.6
+      set-cookie-parser: 2.7.0
+    optionalDependencies:
+      react-dom: 19.2.6(react@19.2.6)
 
   react-router@7.18.7(@types/react@19.2.17)(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
     dependencies:
