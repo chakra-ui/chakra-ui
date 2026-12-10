@@ -256,8 +256,8 @@ const docsLinks: NavItem = {
     },
 
     {
-      title: "Hooks",
-      url: "hooks",
+      title: "Utilities",
+      url: "utilities",
       items: [
         {
           title: "Hooks",
@@ -268,7 +268,6 @@ const docsLinks: NavItem = {
         },
       ],
     },
-
     {
       title: "Charts",
       url: "charts",
