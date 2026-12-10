@@ -140,7 +140,9 @@ describe("Tour", () => {
         expect.objectContaining({ status: "skipped" }),
       ),
     )
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    )
   })
 
   test("closes on Escape", async () => {
