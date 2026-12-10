@@ -256,6 +256,16 @@ const docsLinks: NavItem = {
     },
 
     {
+      title: "Utilities",
+      url: "utilities",
+      items: [
+        {
+          title: "Hooks",
+          items: [{ title: "useDisclosure", url: "use-disclosure" }],
+        },
+      ],
+    },
+    {
       title: "Charts",
       url: "charts",
       items: [
