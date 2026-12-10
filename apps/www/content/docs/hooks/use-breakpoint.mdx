@@ -1,0 +1,86 @@
+---
+title: useBreakpoint
+description: Hooks to read the current breakpoint and responsive values
+links:
+  source: hooks/use-breakpoint.ts
+---
+
+The `useBreakpoint` hook returns the name of the current breakpoint based on
+the viewport width. The `useBreakpointValue` hook returns a value for the
+current breakpoint. Use them when a value depends on the screen size in
+JavaScript, for example when a prop does not accept responsive style values.
+
+For styling, prefer
+[responsive style props](/docs/styling/responsive-design) where possible.
+
+## Usage
+
+```tsx
+import { useBreakpoint, useBreakpointValue } from "@chakra-ui/react"
+```
+
+```tsx
+const breakpoint = useBreakpoint()
+const columns = useBreakpointValue({ base: 1, md: 2, lg: 4 })
+```
+
+## Examples
+
+### Responsive value
+
+Pass an object keyed by breakpoint name. The value for the largest matching
+breakpoint is returned. An array also works, with one value per breakpoint in
+order starting from `base`.
+
+```tsx
+const orientation = useBreakpointValue<"horizontal" | "vertical">({
+  base: "horizontal",
+  md: "vertical",
+})
+```
+
+```tsx
+const columns = useBreakpointValue([1, 2, 3, 4])
+```
+
+If no value matches the current breakpoint, `undefined` is returned.
+
+### Current breakpoint
+
+`useBreakpoint` returns the breakpoint name, such as `"base"`, `"md"`, or
+`"lg"`. Pass `breakpoints` to only evaluate some of them.
+
+```tsx
+const breakpoint = useBreakpoint({ breakpoints: ["base", "md", "lg"] })
+```
+
+### Server-side rendering
+
+By default, media queries are evaluated on the client after mount to avoid
+hydration mismatches. During server rendering, `useBreakpoint` returns the
+`fallback` breakpoint, which defaults to `"base"`. Set `fallback` to change
+it, or set `ssr` to `false` to evaluate the media query during the first
+client render.
+
+```tsx
+const breakpoint = useBreakpoint({ fallback: "md" })
+const columns = useBreakpointValue(
+  { base: 1, lg: 4 },
+  { fallback: "lg", ssr: false },
+)
+```
+
+## Options
+
+Both hooks accept these options. `useBreakpointValue` takes them as the second
+argument and does not accept `breakpoints`.
+
+| Option        | Type                        | Default  | Description                                                  |
+| ------------- | --------------------------- | -------- | ------------------------------------------------------------ |
+| `fallback`    | `BreakpointName`            | `"base"` | Breakpoint used when no media query matches or on the server |
+| `ssr`         | `boolean`                   | `true`   | Defer media query evaluation to the client                   |
+| `getWindow`   | `() => Window \| undefined` |          | Custom function to retrieve the `window` object              |
+| `breakpoints` | `BreakpointName[]`          |          | Breakpoints to evaluate, `useBreakpoint` only                |
+
+See [breakpoints](/docs/theming/breakpoints) for the default breakpoint names
+and sizes.
