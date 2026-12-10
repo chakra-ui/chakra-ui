@@ -11,6 +11,9 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     name: Tests
@@ -28,6 +31,11 @@ jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      # changesets/action creates the GitHub releases
+      contents: write
+      # changesets/action opens and updates the "Version Packages" pull request
+      pull-requests: write
     steps:
       - name: Checkout branch
         uses: actions/checkout@v6
