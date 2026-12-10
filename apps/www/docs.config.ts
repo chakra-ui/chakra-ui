@@ -261,7 +261,10 @@ const docsLinks: NavItem = {
       items: [
         {
           title: "Hooks",
-          items: [{ title: "useDisclosure", url: "use-disclosure" }],
+          items: [
+            { title: "useDisclosure", url: "use-disclosure" },
+            { title: "useBreakpoint", url: "use-breakpoint" },
+          ],
         },
       ],
     },
