@@ -8,7 +8,7 @@ export const tourSlotRecipe = defineSlotRecipe({
   className: "chakra-tour",
   base: {
     positioner: {
-      "--tour-z-index": "zIndex.popover",
+      "--tour-z-index": "zIndex.modal",
       "&[data-type=dialog], &[data-type=floating]": {
         display: "flex",
         position: "fixed",
@@ -25,7 +25,7 @@ export const tourSlotRecipe = defineSlotRecipe({
       },
     },
     backdrop: {
-      "--tour-z-index": "zIndex.popover",
+      "--tour-z-index": "zIndex.modal",
       zIndex,
       bg: "blackAlpha.500",
       "&[data-type=floating]": {
@@ -37,7 +37,7 @@ export const tourSlotRecipe = defineSlotRecipe({
       },
     },
     spotlight: {
-      "--tour-z-index": "zIndex.popover",
+      "--tour-z-index": "zIndex.modal",
       zIndex,
       borderWidth: "3px",
       borderColor: "bg.panel",
@@ -49,6 +49,8 @@ export const tourSlotRecipe = defineSlotRecipe({
     content: {
       "--tour-bg": "colors.bg.panel",
       "--tour-mobile-size": "calc(100dvw - 2rem)",
+      "--tour-size": "sizes.sm",
+      "--tour-padding": "spacing.5",
       position: "relative",
       display: "flex",
       flexDirection: "column",
@@ -110,21 +112,5 @@ export const tourSlotRecipe = defineSlotRecipe({
       borderTopWidth: "1px",
       borderLeftWidth: "1px",
     },
-  },
-  variants: {
-    size: {
-      sm: {
-        content: { "--tour-size": "sizes.xs", "--tour-padding": "spacing.4" },
-      },
-      md: {
-        content: { "--tour-size": "sizes.sm", "--tour-padding": "spacing.5" },
-      },
-      lg: {
-        content: { "--tour-size": "sizes.md", "--tour-padding": "spacing.6" },
-      },
-    },
-  },
-  defaultVariants: {
-    size: "md",
   },
 })
