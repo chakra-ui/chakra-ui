@@ -7,7 +7,7 @@ import { LuChevronDown } from "react-icons/lu"
 export const NavigationMenuControlled = () => {
   const [value, setValue] = useState("")
   return (
-    <Stack gap="4" align="flex-start">
+    <Stack gap="4" align="flex-start" minH="sm">
       <Code>value: {JSON.stringify(value)}</Code>
       <NavigationMenu.Root
         value={value}
@@ -27,7 +27,7 @@ export const NavigationMenuControlled = () => {
             </NavigationMenu.Item>
           ))}
         </NavigationMenu.List>
-        <NavigationMenu.ViewportPositioner>
+        <NavigationMenu.ViewportPositioner align="start">
           <NavigationMenu.Viewport />
         </NavigationMenu.ViewportPositioner>
       </NavigationMenu.Root>

@@ -13,7 +13,7 @@ import { LuChevronDown, LuMenu } from "react-icons/lu"
 
 export const NavigationMenuWithMobileDrawer = () => {
   return (
-    <Box>
+    <Box minH={{ md: "sm" }}>
       <NavigationMenu.Root hideBelow="md">
         <NavigationMenu.List>
           {sections.map((section) => (
@@ -33,7 +33,7 @@ export const NavigationMenuWithMobileDrawer = () => {
             </NavigationMenu.Item>
           ))}
         </NavigationMenu.List>
-        <NavigationMenu.ViewportPositioner>
+        <NavigationMenu.ViewportPositioner align="start">
           <NavigationMenu.Viewport />
         </NavigationMenu.ViewportPositioner>
       </NavigationMenu.Root>

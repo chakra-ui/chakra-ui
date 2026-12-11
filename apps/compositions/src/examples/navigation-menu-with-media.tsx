@@ -20,86 +20,88 @@ import {
 
 export const NavigationMenuWithMedia = () => {
   return (
-    <NavigationMenu.Root>
-      <NavigationMenu.List>
-        <NavigationMenu.Item value="platform">
-          <NavigationMenu.Trigger>
-            Platform <LuChevronDown />
-          </NavigationMenu.Trigger>
-          <NavigationMenu.Content>
-            <Flex gap="3" width="2xl">
-              <NavigationMenu.Link href="#" flex="1" p="2">
-                <Image
-                  src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&h=400&q=80"
-                  alt=""
-                  aspectRatio="3/2"
-                  borderRadius="l2"
-                  width="full"
-                />
-                <HStack mt="2">
-                  <Text fontWeight="medium">Workflows 2.0</Text>
-                  <Badge colorPalette="teal" size="sm">
-                    New
-                  </Badge>
-                </HStack>
-                <Text color="fg.muted">
-                  Build multi-step automations with a visual editor.
-                </Text>
-              </NavigationMenu.Link>
-
-              <Stack gap="0" flex="1">
-                {features.map((item) => (
-                  <NavigationMenu.Link key={item.title} href="#">
-                    <HStack gap="3" align="flex-start">
-                      <Square size="8" bg="bg.muted" borderRadius="l2">
-                        <item.icon />
-                      </Square>
-                      <Box>
-                        <Text fontWeight="medium">{item.title}</Text>
-                        <Text color="fg.muted">{item.description}</Text>
-                      </Box>
-                    </HStack>
-                  </NavigationMenu.Link>
-                ))}
-              </Stack>
-            </Flex>
-          </NavigationMenu.Content>
-        </NavigationMenu.Item>
-
-        <NavigationMenu.Item value="stories">
-          <NavigationMenu.Trigger>
-            Stories <LuChevronDown />
-          </NavigationMenu.Trigger>
-          <NavigationMenu.Content>
-            <SimpleGrid columns={2} gap="1" width="lg">
-              {stories.map((story) => (
-                <NavigationMenu.Link key={story.title} href="#">
+    <Box minH="md">
+      <NavigationMenu.Root>
+        <NavigationMenu.List>
+          <NavigationMenu.Item value="platform">
+            <NavigationMenu.Trigger>
+              Platform <LuChevronDown />
+            </NavigationMenu.Trigger>
+            <NavigationMenu.Content>
+              <Flex gap="3" width="2xl">
+                <NavigationMenu.Link href="#" flex="1" p="2">
                   <Image
-                    src={story.image}
+                    src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&h=400&q=80"
                     alt=""
-                    aspectRatio="16/9"
+                    aspectRatio="3/2"
                     borderRadius="l2"
                     width="full"
                   />
-                  <Text fontWeight="medium" mt="1">
-                    {story.title}
+                  <HStack mt="2">
+                    <Text fontWeight="medium">Workflows 2.0</Text>
+                    <Badge colorPalette="teal" size="sm">
+                      New
+                    </Badge>
+                  </HStack>
+                  <Text color="fg.muted">
+                    Build multi-step automations with a visual editor.
                   </Text>
-                  <Text color="fg.muted">{story.date}</Text>
                 </NavigationMenu.Link>
-              ))}
-            </SimpleGrid>
-          </NavigationMenu.Content>
-        </NavigationMenu.Item>
 
-        <NavigationMenu.Item value="pricing">
-          <NavigationMenu.Link href="#">Pricing</NavigationMenu.Link>
-        </NavigationMenu.Item>
-      </NavigationMenu.List>
+                <Stack gap="0" flex="1">
+                  {features.map((item) => (
+                    <NavigationMenu.Link key={item.title} href="#">
+                      <HStack gap="3" align="flex-start">
+                        <Square size="8" bg="bg.muted" borderRadius="l2">
+                          <item.icon />
+                        </Square>
+                        <Box>
+                          <Text fontWeight="medium">{item.title}</Text>
+                          <Text color="fg.muted">{item.description}</Text>
+                        </Box>
+                      </HStack>
+                    </NavigationMenu.Link>
+                  ))}
+                </Stack>
+              </Flex>
+            </NavigationMenu.Content>
+          </NavigationMenu.Item>
 
-      <NavigationMenu.ViewportPositioner>
-        <NavigationMenu.Viewport />
-      </NavigationMenu.ViewportPositioner>
-    </NavigationMenu.Root>
+          <NavigationMenu.Item value="stories">
+            <NavigationMenu.Trigger>
+              Stories <LuChevronDown />
+            </NavigationMenu.Trigger>
+            <NavigationMenu.Content>
+              <SimpleGrid columns={2} gap="1" width="lg">
+                {stories.map((story) => (
+                  <NavigationMenu.Link key={story.title} href="#">
+                    <Image
+                      src={story.image}
+                      alt=""
+                      aspectRatio="16/9"
+                      borderRadius="l2"
+                      width="full"
+                    />
+                    <Text fontWeight="medium" mt="1">
+                      {story.title}
+                    </Text>
+                    <Text color="fg.muted">{story.date}</Text>
+                  </NavigationMenu.Link>
+                ))}
+              </SimpleGrid>
+            </NavigationMenu.Content>
+          </NavigationMenu.Item>
+
+          <NavigationMenu.Item value="pricing">
+            <NavigationMenu.Link href="#">Pricing</NavigationMenu.Link>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+
+        <NavigationMenu.ViewportPositioner align="start">
+          <NavigationMenu.Viewport />
+        </NavigationMenu.ViewportPositioner>
+      </NavigationMenu.Root>
+    </Box>
   )
 }
 
