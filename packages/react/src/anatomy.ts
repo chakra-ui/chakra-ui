@@ -1,23 +1,240 @@
-import { comboboxAnatomy as arkComboboxAnatomy } from "@ark-ui/react"
-import { accordionAnatomy as arkAccordionAnatomy } from "@ark-ui/react/accordion"
 import { createAnatomy } from "@ark-ui/react/anatomy"
-import { clipboardAnatomy as arkClipboardAnatomy } from "@ark-ui/react/clipboard"
-import { colorPickerAnatomy as arkColorPickerAnatomy } from "@ark-ui/react/color-picker"
-import { datePickerAnatomy as arkDatePickerAnatomy } from "@ark-ui/react/date-picker"
-import { dialogAnatomy as arkDialogAnatomy } from "@ark-ui/react/dialog"
-import { editableAnatomy as arkEditableAnatomy } from "@ark-ui/react/editable"
-import { fieldAnatomy as arkFieldAnatomy } from "@ark-ui/react/field"
-import { fieldsetAnatomy as arkFieldsetAnatomy } from "@ark-ui/react/fieldset"
-import { fileUploadAnatomy as arkFileUploadAnatomy } from "@ark-ui/react/file-upload"
-import { listboxAnatomy as arkListboxAnatomy } from "@ark-ui/react/listbox"
-import { menuAnatomy as arkMenuAnatomy } from "@ark-ui/react/menu"
-import { popoverAnatomy as arkPopoverAnatomy } from "@ark-ui/react/popover"
-import { radioGroupAnatomy as arkRadioGroupAnatomy } from "@ark-ui/react/radio-group"
-import { ratingGroupAnatomy as arkRatingGroupAnatomy } from "@ark-ui/react/rating-group"
-import { selectAnatomy as arkSelectAnatomy } from "@ark-ui/react/select"
-import { sliderAnatomy as arkSliderAnatomy } from "@ark-ui/react/slider"
-import { splitterAnatomy as arkSplitterAnatomy } from "@ark-ui/react/splitter"
-import { switchAnatomy as arkSwitchAnatomy } from "@ark-ui/react/switch"
+
+// Ark marks its anatomy modules "use client", so importing them makes them
+// client references in server components. Build them locally instead.
+const arkComboboxAnatomy = createAnatomy("combobox").parts(
+  "root",
+  "clearTrigger",
+  "content",
+  "control",
+  "input",
+  "item",
+  "itemGroup",
+  "itemGroupLabel",
+  "itemIndicator",
+  "itemText",
+  "label",
+  "list",
+  "positioner",
+  "trigger",
+  "empty",
+)
+const arkAccordionAnatomy = createAnatomy("accordion").parts(
+  "root",
+  "item",
+  "itemTrigger",
+  "itemContent",
+  "itemIndicator",
+)
+const arkClipboardAnatomy = createAnatomy("clipboard").parts(
+  "root",
+  "control",
+  "trigger",
+  "indicator",
+  "input",
+  "label",
+)
+const arkColorPickerAnatomy = createAnatomy("color-picker").parts(
+  "root",
+  "label",
+  "control",
+  "trigger",
+  "positioner",
+  "content",
+  "area",
+  "areaThumb",
+  "valueText",
+  "areaBackground",
+  "channelSlider",
+  "channelSliderLabel",
+  "channelSliderTrack",
+  "channelSliderThumb",
+  "channelSliderValueText",
+  "channelInput",
+  "transparencyGrid",
+  "swatchGroup",
+  "swatchTrigger",
+  "swatchIndicator",
+  "swatch",
+  "eyeDropperTrigger",
+  "formatTrigger",
+  "formatSelect",
+  "view",
+)
+const arkDatePickerAnatomy = createAnatomy("date-picker").parts(
+  "clearTrigger",
+  "content",
+  "control",
+  "input",
+  "label",
+  "monthSelect",
+  "nextTrigger",
+  "positioner",
+  "presetTrigger",
+  "prevTrigger",
+  "rangeText",
+  "root",
+  "table",
+  "tableBody",
+  "tableCell",
+  "tableCellTrigger",
+  "tableHead",
+  "tableHeader",
+  "tableRow",
+  "trigger",
+  "view",
+  "viewControl",
+  "viewTrigger",
+  "yearSelect",
+  "view",
+  "valueText",
+)
+const arkDialogAnatomy = createAnatomy("dialog").parts(
+  "trigger",
+  "backdrop",
+  "positioner",
+  "content",
+  "title",
+  "description",
+  "closeTrigger",
+)
+const arkEditableAnatomy = createAnatomy("editable").parts(
+  "root",
+  "area",
+  "label",
+  "preview",
+  "input",
+  "editTrigger",
+  "submitTrigger",
+  "cancelTrigger",
+  "control",
+)
+const arkFieldAnatomy = createAnatomy("field").parts(
+  "root",
+  "errorText",
+  "helperText",
+  "input",
+  "label",
+  "select",
+  "textarea",
+  "requiredIndicator",
+)
+const arkFieldsetAnatomy = createAnatomy("fieldset").parts(
+  "root",
+  "errorText",
+  "helperText",
+  "legend",
+)
+const arkFileUploadAnatomy = createAnatomy("file-upload").parts(
+  "root",
+  "dropzone",
+  "item",
+  "itemDeleteTrigger",
+  "itemGroup",
+  "itemName",
+  "itemPreview",
+  "itemPreviewImage",
+  "itemSizeText",
+  "label",
+  "trigger",
+  "clearTrigger",
+)
+const arkListboxAnatomy = createAnatomy("listbox").parts(
+  "label",
+  "input",
+  "item",
+  "itemText",
+  "itemIndicator",
+  "itemGroup",
+  "itemGroupLabel",
+  "content",
+  "root",
+  "valueText",
+  "empty",
+)
+const arkMenuAnatomy = createAnatomy("menu").parts(
+  "arrow",
+  "arrowTip",
+  "content",
+  "contextTrigger",
+  "indicator",
+  "item",
+  "itemGroup",
+  "itemGroupLabel",
+  "itemIndicator",
+  "itemText",
+  "positioner",
+  "separator",
+  "trigger",
+  "triggerItem",
+)
+const arkPopoverAnatomy = createAnatomy("popover").parts(
+  "arrow",
+  "arrowTip",
+  "anchor",
+  "trigger",
+  "indicator",
+  "positioner",
+  "content",
+  "title",
+  "description",
+  "closeTrigger",
+)
+const arkRadioGroupAnatomy = createAnatomy("radio-group").parts(
+  "root",
+  "label",
+  "item",
+  "itemText",
+  "itemControl",
+  "indicator",
+)
+const arkRatingGroupAnatomy = createAnatomy("rating-group").parts(
+  "root",
+  "label",
+  "item",
+  "control",
+)
+const arkSelectAnatomy = createAnatomy("select").parts(
+  "label",
+  "positioner",
+  "trigger",
+  "indicator",
+  "clearTrigger",
+  "item",
+  "itemText",
+  "itemIndicator",
+  "itemGroup",
+  "itemGroupLabel",
+  "list",
+  "content",
+  "root",
+  "control",
+  "valueText",
+)
+const arkSliderAnatomy = createAnatomy("slider").parts(
+  "root",
+  "label",
+  "thumb",
+  "valueText",
+  "track",
+  "range",
+  "control",
+  "markerGroup",
+  "marker",
+  "draggingIndicator",
+)
+const arkSplitterAnatomy = createAnatomy("splitter").parts(
+  "root",
+  "panel",
+  "resizeTrigger",
+  "resizeTriggerIndicator",
+)
+const arkSwitchAnatomy = createAnatomy("switch").parts(
+  "root",
+  "label",
+  "control",
+  "thumb",
+)
 
 export const accordionAnatomy = arkAccordionAnatomy.extendWith("itemBody")
 
@@ -276,29 +493,190 @@ export const codeBlockAnatomy = createAnatomy("code-block", [
   "collapseText",
 ])
 
-export { treeViewAnatomy } from "@ark-ui/react/tree-view"
-export { dateInputAnatomy } from "@ark-ui/react/date-input"
-export { avatarAnatomy } from "@ark-ui/react/avatar"
-export { checkboxAnatomy } from "@ark-ui/react/checkbox"
-export { collapsibleAnatomy } from "@ark-ui/react/collapsible"
-export { hoverCardAnatomy } from "@ark-ui/react/hover-card"
-export { navigationMenuAnatomy } from "@ark-ui/react/navigation-menu"
-export { numberInputAnatomy } from "@ark-ui/react/number-input"
-export { pinInputAnatomy } from "@ark-ui/react/pin-input"
-export { progressAnatomy } from "@ark-ui/react/progress"
-export { qrCodeAnatomy } from "@ark-ui/react/qr-code"
-export { scrollAreaAnatomy } from "@ark-ui/react/scroll-area"
-export { segmentGroupAnatomy } from "@ark-ui/react/segment-group"
-export { tooltipAnatomy } from "@ark-ui/react/tooltip"
-export { tagsInputAnatomy } from "@ark-ui/react/tags-input"
-export { tourAnatomy } from "@ark-ui/react/tour"
+export const treeViewAnatomy = createAnatomy("tree-view").parts(
+  "branch",
+  "branchContent",
+  "branchControl",
+  "branchIndentGuide",
+  "branchIndicator",
+  "branchText",
+  "branchTrigger",
+  "item",
+  "itemIndicator",
+  "itemText",
+  "label",
+  "nodeCheckbox",
+  "nodeRenameInput",
+  "root",
+  "tree",
+)
+export const dateInputAnatomy = createAnatomy("date-input").parts(
+  "root",
+  "label",
+  "control",
+  "segmentGroup",
+  "segment",
+  "hiddenInput",
+)
+export const avatarAnatomy = createAnatomy("avatar").parts(
+  "root",
+  "image",
+  "fallback",
+)
+export const checkboxAnatomy = createAnatomy("checkbox").parts(
+  "root",
+  "label",
+  "control",
+  "indicator",
+  "group",
+)
+export const collapsibleAnatomy = createAnatomy("collapsible").parts(
+  "root",
+  "trigger",
+  "content",
+  "indicator",
+)
+export const hoverCardAnatomy = createAnatomy("hover-card").parts(
+  "arrow",
+  "arrowTip",
+  "trigger",
+  "positioner",
+  "content",
+)
+export const navigationMenuAnatomy = createAnatomy("navigation-menu").parts(
+  "root",
+  "viewportPositioner",
+  "viewport",
+  "trigger",
+  "content",
+  "list",
+  "item",
+  "link",
+  "indicator",
+  "itemIndicator",
+  "arrow",
+)
+export const numberInputAnatomy = createAnatomy("number-input").parts(
+  "root",
+  "label",
+  "input",
+  "control",
+  "valueText",
+  "incrementTrigger",
+  "decrementTrigger",
+  "scrubber",
+)
+export const pinInputAnatomy = createAnatomy("pin-input").parts(
+  "root",
+  "label",
+  "input",
+  "control",
+)
+export const progressAnatomy = createAnatomy("progress").parts(
+  "root",
+  "label",
+  "track",
+  "range",
+  "valueText",
+  "view",
+  "circle",
+  "circleTrack",
+  "circleRange",
+)
+export const qrCodeAnatomy = createAnatomy("qr-code").parts(
+  "root",
+  "frame",
+  "pattern",
+  "overlay",
+  "downloadTrigger",
+)
+export const scrollAreaAnatomy = createAnatomy("scroll-area").parts(
+  "root",
+  "viewport",
+  "content",
+  "scrollbar",
+  "thumb",
+  "corner",
+)
+export const segmentGroupAnatomy = createAnatomy("segment-group").parts(
+  "root",
+  "label",
+  "item",
+  "itemText",
+  "itemControl",
+  "indicator",
+)
+export const tooltipAnatomy = createAnatomy("tooltip").parts(
+  "trigger",
+  "arrow",
+  "arrowTip",
+  "positioner",
+  "content",
+)
+export const tagsInputAnatomy = createAnatomy("tags-input").parts(
+  "root",
+  "label",
+  "control",
+  "input",
+  "clearTrigger",
+  "item",
+  "itemPreview",
+  "itemInput",
+  "itemText",
+  "itemDeleteTrigger",
+)
+export const tourAnatomy = createAnatomy("tour").parts(
+  "content",
+  "actionTrigger",
+  "closeTrigger",
+  "progressText",
+  "title",
+  "description",
+  "positioner",
+  "arrow",
+  "arrowTip",
+  "backdrop",
+  "spotlight",
+  "control",
+)
 export const splitterAnatomy = arkSplitterAnatomy.extendWith(
   "resizeTriggerSeparator",
   "resizeTriggerIndicator",
 )
-export { carouselAnatomy } from "@ark-ui/react/carousel"
+export const carouselAnatomy = createAnatomy("carousel").parts(
+  "root",
+  "itemGroup",
+  "item",
+  "control",
+  "nextTrigger",
+  "prevTrigger",
+  "indicatorGroup",
+  "indicator",
+  "autoplayTrigger",
+  "progressText",
+  "progressText",
+  "autoplayIndicator",
+)
 
 export const clipboardAnatomy = arkClipboardAnatomy.extendWith("valueText")
 export const listboxAnatomy = arkListboxAnatomy
-export { marqueeAnatomy } from "@ark-ui/react/marquee"
-export { floatingPanelAnatomy } from "@ark-ui/react/floating-panel"
+export const marqueeAnatomy = createAnatomy("marquee").parts(
+  "root",
+  "viewport",
+  "content",
+  "edge",
+  "item",
+)
+export const floatingPanelAnatomy = createAnatomy("floating-panel").parts(
+  "trigger",
+  "positioner",
+  "content",
+  "header",
+  "body",
+  "title",
+  "resizeTrigger",
+  "dragTrigger",
+  "stageTrigger",
+  "closeTrigger",
+  "control",
+)
