@@ -1,0 +1,32 @@
+---
+title: useElementRect
+description: Used to track the size and position of an element.
+links:
+  source: hooks/use-element-rect.ts
+---
+
+<ExampleTabs name="use-element-rect-basic" />
+
+## Usage
+
+The `useElementRect` hook returns a `ref` and the element's size and position.
+It updates when the element resizes.
+
+```tsx
+import { useElementRect } from "@chakra-ui/react"
+```
+
+```tsx
+const { ref, rect } = useElementRect()
+
+return <Box ref={ref}>Width: {rect?.width}</Box>
+```
+
+`rect` is `null` until the element is measured.
+
+## Return value
+
+| Value  | Type                             | Description                         |
+| ------ | -------------------------------- | ----------------------------------- |
+| `ref`  | `RefObject<HTMLElement \| null>` | Attach it to the element to measure |
+| `rect` | `DOMRect \| null`                | The element's size and position     |
