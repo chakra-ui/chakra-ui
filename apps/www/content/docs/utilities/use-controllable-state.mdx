@@ -1,0 +1,42 @@
+---
+title: useControllableState
+description: Used to build components that can be controlled or uncontrolled.
+links:
+  source: hooks/use-controllable-state.ts
+---
+
+<ExampleTabs name="use-controllable-state-basic" />
+
+## Usage
+
+The `useControllableState` hook works like `useState`, but the parent can
+control the value. Chakra components use it to support both `value` and
+`defaultValue`.
+
+```tsx
+import { useControllableState } from "@chakra-ui/react"
+```
+
+```tsx
+const [value, setValue] = useControllableState({
+  value: props.value,
+  defaultValue: props.defaultValue,
+  onChange: props.onValueChange,
+})
+```
+
+When `value` is set, the parent controls it and `setValue` only calls
+`onChange`. Otherwise the hook keeps its own state.
+
+## Options
+
+| Option         | Type                            | Description                                                    |
+| -------------- | ------------------------------- | -------------------------------------------------------------- |
+| `value`        | `T`                             | The controlled value                                           |
+| `defaultValue` | `T \| (() => T)`                | The initial value when uncontrolled                            |
+| `onChange`     | `(value: T) => void`            | Called with the new value                                      |
+| `shouldUpdate` | `(prev: T, next: T) => boolean` | Return `false` to skip an update. Defaults to `prev !== next`. |
+
+## Return value
+
+A `[value, setValue]` pair, like `useState`.

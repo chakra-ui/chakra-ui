@@ -1,0 +1,21 @@
+---
+title: useConst
+description: Used to create a value once and keep it for every render.
+links:
+  source: hooks/use-const.ts
+---
+
+<ExampleTabs name="use-const-basic" />
+
+## Usage
+
+The `useConst` hook creates a value on the first render and returns the same
+value after that. Unlike `useMemo`, it never recomputes it.
+
+```tsx
+import { useConst } from "@chakra-ui/react"
+```
+
+```tsx
+const store = useConst(() => createStore())
+```

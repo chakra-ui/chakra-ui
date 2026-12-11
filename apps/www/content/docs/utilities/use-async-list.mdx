@@ -1,0 +1,73 @@
+---
+title: useAsyncList
+description: Used to load, filter, and paginate a list of items.
+links:
+  source: hooks/use-async-list.ts
+---
+
+<ExampleTabs name="use-async-list-basic" />
+
+## Usage
+
+The `useAsyncList` hook loads items with your `load` function and tracks the
+loading state, errors, and pages.
+
+```tsx
+import { useAsyncList } from "@chakra-ui/react"
+```
+
+```tsx
+const list = useAsyncList({
+  async load({ signal, cursor }) {
+    const res = await fetch(`/api/items?cursor=${cursor ?? ""}`, { signal })
+    const json = await res.json()
+    return { items: json.items, cursor: json.next }
+  },
+})
+```
+
+Return the items, or an object with `items` and the `cursor` for the next page.
+Leave out `cursor` when there are no more pages.
+
+## Examples
+
+### Filtering
+
+Use the `filterText` option to load items that match a search. Changing it loads
+the first page again.
+
+```tsx
+const [query, setQuery] = useState("")
+const list = useAsyncList({ filterText: query, load })
+```
+
+### Dependencies
+
+Use the `dependencies` option to reload the list when other values change, like
+the selected tab.
+
+```tsx
+const list = useAsyncList({ dependencies: [tab], load })
+```
+
+## Options
+
+| Option         | Description                                        |
+| -------------- | -------------------------------------------------- |
+| `load`         | Loads the items for the current filter and cursor. |
+| `filterText`   | The text to filter by. Defaults to `""`.           |
+| `dependencies` | Values that reload the list when they change.      |
+
+## Return value
+
+| Value      | Description                             |
+| ---------- | --------------------------------------- |
+| `items`    | The items loaded so far.                |
+| `loading`  | Whether a load is running.              |
+| `empty`    | Whether there are no items.             |
+| `error`    | The error from the latest load, if any. |
+| `cursor`   | Where the next page starts.             |
+| `hasMore`  | Whether there are more pages.           |
+| `loadMore` | Loads the next page and adds its items. |
+| `reload`   | Loads the first page again.             |
+| `abort`    | Cancels the running load.               |
