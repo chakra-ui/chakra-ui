@@ -19,7 +19,7 @@ export const NavigationMenuWithRtl = () => {
                   {menu.label} <LuChevronDown />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content>
-                  <Stack gap="0" width="2xs">
+                  <Stack gap="0" width="3xs">
                     {menu.links.map((link) => (
                       <NavigationMenu.Link key={link} href="#">
                         <Text>{link}</Text>
