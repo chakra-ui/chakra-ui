@@ -10,7 +10,7 @@ import { LuChevronDown } from "react-icons/lu"
 export const NavigationMenuWithRtl = () => {
   return (
     <LocaleProvider locale="ar-AE">
-      <Box minH="sm">
+      <Box minH="sm" dir="rtl">
         <NavigationMenu.Root>
           <NavigationMenu.List>
             {menus.map((menu) => (
@@ -31,7 +31,7 @@ export const NavigationMenuWithRtl = () => {
             ))}
             <NavigationMenu.Indicator />
           </NavigationMenu.List>
-          <NavigationMenu.ViewportPositioner>
+          <NavigationMenu.ViewportPositioner align="end">
             <NavigationMenu.Viewport />
           </NavigationMenu.ViewportPositioner>
         </NavigationMenu.Root>
