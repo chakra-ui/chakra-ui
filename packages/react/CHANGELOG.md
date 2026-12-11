@@ -1,5 +1,143 @@
 # @chakra-ui/react
 
+## 3.39.0
+
+### Minor Changes
+
+- [#11125](https://github.com/chakra-ui/chakra-ui/pull/11125)
+  [`1765e51`](https://github.com/chakra-ui/chakra-ui/commit/1765e51438b99f9f158f61d1603b000c3c45382c)
+  Thanks [@Adebesin-Cell](https://github.com/Adebesin-Cell)! - **[New]
+  Navigation Menu**: Add a site navigation bar with dropdown panels, an optional
+  shared viewport that resizes between items, and an active indicator.
+
+  ```tsx
+  <NavigationMenu.Root>
+    <NavigationMenu.List>
+      <NavigationMenu.Item value="products">
+        <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
+        <NavigationMenu.Content>
+          <NavigationMenu.Link href="/analytics">Analytics</NavigationMenu.Link>
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item value="pricing">
+        <NavigationMenu.Link href="/pricing">Pricing</NavigationMenu.Link>
+      </NavigationMenu.Item>
+    </NavigationMenu.List>
+    <NavigationMenu.ViewportPositioner>
+      <NavigationMenu.Viewport />
+    </NavigationMenu.ViewportPositioner>
+  </NavigationMenu.Root>
+  ```
+
+- [#10410](https://github.com/chakra-ui/chakra-ui/pull/10410)
+  [`9a2bad0`](https://github.com/chakra-ui/chakra-ui/commit/9a2bad09163c4d11f5a557e483b328544741d4d9)
+  Thanks [@Adebesin-Cell](https://github.com/Adebesin-Cell)! - **[New] Tour**:
+  Add a component that guides users through your interface one highlighted step
+  at a time, with tooltip, dialog, floating and wait steps.
+
+  ```tsx
+  const tour = useTour({ steps })
+
+  <Tour.Root tour={tour}>
+    <Portal>
+      <Tour.Backdrop />
+      <Tour.Spotlight />
+      <Tour.Positioner>
+        <Tour.Content>
+          <Tour.Title />
+          <Tour.Description />
+          <Tour.Control>
+            <Tour.ProgressText />
+            <Tour.Actions>
+              {(actions) =>
+                actions.map((action) => (
+                  <Tour.ActionTrigger key={action.label} action={action}>
+                    {action.label}
+                  </Tour.ActionTrigger>
+                ))
+              }
+            </Tour.Actions>
+          </Tour.Control>
+        </Tour.Content>
+      </Tour.Positioner>
+    </Portal>
+  </Tour.Root>
+  ```
+
+### Patch Changes
+
+- [#11121](https://github.com/chakra-ui/chakra-ui/pull/11121)
+  [`22b76fa`](https://github.com/chakra-ui/chakra-ui/commit/22b76fa46cff0411e37db411727e81ec561bda5c)
+  Thanks [@dfedoryshchev](https://github.com/dfedoryshchev)! - Fix `CodeBlock`
+  dropping the first line's indentation when the code starts indented.
+
+- [#11102](https://github.com/chakra-ui/chakra-ui/pull/11102)
+  [`12c48bb`](https://github.com/chakra-ui/chakra-ui/commit/12c48bb64833bbcf5cfcb18a923f5c9d90387796)
+  Thanks [@dfedoryshchev](https://github.com/dfedoryshchev)! - Fix
+  `highlight.js` code blocks losing token colors and nesting lines when a token
+  spans multiple lines.
+
+- [#11092](https://github.com/chakra-ui/chakra-ui/pull/11092)
+  [`dde99f8`](https://github.com/chakra-ui/chakra-ui/commit/dde99f83a8c8bcdf557ed6baa21b72c14f45bd2d)
+  Thanks [@agnibhaproch-source](https://github.com/agnibhaproch-source)! - Fix
+  recipe merging mutating the source recipe when both define the same nested
+  style.
+
+- [#11118](https://github.com/chakra-ui/chakra-ui/pull/11118)
+  [`2a44440`](https://github.com/chakra-ui/chakra-ui/commit/2a44440ddfabcf60ea4f16a73a1291472fe0f32f)
+  Thanks [@imssurya](https://github.com/imssurya)! - Fix `TreeView.Node`
+  ignoring the `renderBranch` prop. Branch nodes now use `renderBranch` when it
+  is given and fall back to `render` otherwise.
+
+- [#11111](https://github.com/chakra-ui/chakra-ui/pull/11111)
+  [`83a1e3e`](https://github.com/chakra-ui/chakra-ui/commit/83a1e3ee9489835cf63b11a7e7fe631d25d9a1f1)
+  Thanks [@dfedoryshchev](https://github.com/dfedoryshchev)! - Fix `disabled`
+  and `invalid` on `NativeSelect.Root` being ignored inside a `Field.Root`.
+
+- [#11129](https://github.com/chakra-ui/chakra-ui/pull/11129)
+  [`3555358`](https://github.com/chakra-ui/chakra-ui/commit/3555358d25d5479d4f16e5519897dec233e5476d)
+  Thanks [@Adebesin-Cell](https://github.com/Adebesin-Cell)! - Update Ark UI to
+  v5.40.3.
+  - **Rating Group**: Add an `invalid` prop that sets `aria-invalid` on the
+    control. It also picks it up from `Field.Root`.
+  - **Menu**: Add `initialFocusEl` and `finalFocusEl` to choose which element
+    gets focus when the menu opens and closes.
+  - **Color Picker**: Add support for the space-separated color syntax, e.g.
+    `rgb(255 0 0 / 50%)`.
+  - **Combobox**: Add a `highlightedItem` translation for the option announced
+    on highlight.
+  - **Date Input**: Fix segment labels always being announced in English. They
+    now follow `locale`.
+  - **Popover, Menu**: Fix opening one popup while another is open closing both.
+  - **Combobox, Select, Listbox, Menu**: Fix the page scrolling when the
+    highlighted item scrolls into view, and the list jumping to the top while
+    its exit animation plays.
+  - **Combobox**: Fix the input taking focus when the combobox mounts open
+    without `autoFocus`.
+  - **Select**: Fix clicking the label opening the hidden native picker in
+    Chrome.
+  - **Menu**: Fix Enter, Space and the arrow keys opening a disabled menu
+    trigger.
+  - **Checkbox, Switch**: Fix the hidden input staying toggled when a controlled
+    checkbox or switch keeps its value.
+  - **Dialog, Drawer, Popover**: Fix the iOS keyboard not opening for the
+    initially focused field when the content mounts.
+  - **Carousel**: Fix autoplay restarting the page's delay when it resumes on
+    the same page.
+  - **Collapsible**: Fix the trigger staying focusable when the collapsible is
+    disabled.
+  - **Number Input**: Fix fast typing dropping keys.
+  - **Slider**: Fix stepping past `max` with a decimal `step` moving the value
+    down, and the value staying outside the range when `min` or `max` changes.
+  - **Date Picker**: Fix the week number showing `53` instead of `1` for weeks
+    starting in late December.
+  - **File Upload**: Keep the files that fit when a drop or selection exceeds
+    `maxFiles`, and fix `FileUpload.ItemPreviewImage` intermittently failing to
+    load.
+  - **Toast**: Fix the expanded stack collapsing while toasts slide into a
+    dismissed toast's place.
+  - **Tree View**: Fix node checkboxes having no accessible name.
+
 ## 3.38.0
 
 ### Minor Changes
