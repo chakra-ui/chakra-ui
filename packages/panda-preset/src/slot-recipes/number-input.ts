@@ -38,7 +38,6 @@ export const numberInputSlotRecipe = defineSlotRecipe({
         borderColor: "var(--error-color)",
       },
       verticalAlign: "top",
-      pe: "calc(var(--stepper-width) + 0.5rem)",
     },
     control: {
       display: "flex",
@@ -115,57 +114,61 @@ export const numberInputSlotRecipe = defineSlotRecipe({
       xs: {
         root: {
           "--input-height": "sizes.8",
+          "--stepper-width": "sizes.4",
         },
         input: {
           textStyle: "xs",
           px: "2",
           "--input-height": "sizes.8",
+          pe: "calc(var(--stepper-width) + 0.5rem)",
         },
         control: {
           fontSize: "2xs",
-          "--stepper-width": "sizes.4",
         },
       },
       sm: {
         root: {
           "--input-height": "sizes.9",
+          "--stepper-width": "sizes.5",
         },
         input: {
           textStyle: "sm",
           px: "2.5",
           "--input-height": "sizes.9",
+          pe: "calc(var(--stepper-width) + 0.5rem)",
         },
         control: {
           fontSize: "xs",
-          "--stepper-width": "sizes.5",
         },
       },
       md: {
         root: {
           "--input-height": "sizes.10",
+          "--stepper-width": "sizes.6",
         },
         input: {
           textStyle: "sm",
           px: "3",
           "--input-height": "sizes.10",
+          pe: "calc(var(--stepper-width) + 0.5rem)",
         },
         control: {
           fontSize: "sm",
-          "--stepper-width": "sizes.6",
         },
       },
       lg: {
         root: {
           "--input-height": "sizes.11",
+          "--stepper-width": "sizes.6",
         },
         input: {
           textStyle: "md",
           px: "4",
           "--input-height": "sizes.11",
+          pe: "calc(var(--stepper-width) + 0.5rem)",
         },
         control: {
           fontSize: "sm",
-          "--stepper-width": "sizes.6",
         },
       },
     },
