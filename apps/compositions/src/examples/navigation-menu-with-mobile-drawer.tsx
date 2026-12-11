@@ -33,7 +33,7 @@ export const NavigationMenuWithMobileDrawer = () => {
             </NavigationMenu.Item>
           ))}
         </NavigationMenu.List>
-        <NavigationMenu.ViewportPositioner>
+        <NavigationMenu.ViewportPositioner align="start">
           <NavigationMenu.Viewport />
         </NavigationMenu.ViewportPositioner>
       </NavigationMenu.Root>

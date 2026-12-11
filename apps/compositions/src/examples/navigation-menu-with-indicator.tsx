@@ -21,7 +21,7 @@ export const NavigationMenuWithIndicator = () => {
         <NavigationMenu.Indicator />
       </NavigationMenu.List>
 
-      <NavigationMenu.ViewportPositioner>
+      <NavigationMenu.ViewportPositioner align="start">
         <NavigationMenu.Viewport />
       </NavigationMenu.ViewportPositioner>
     </NavigationMenu.Root>
