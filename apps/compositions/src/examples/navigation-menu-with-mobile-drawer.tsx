@@ -14,7 +14,7 @@ import { LuChevronDown, LuMenu } from "react-icons/lu"
 export const NavigationMenuWithMobileDrawer = () => {
   return (
     <Box>
-      <NavigationMenu.Root hideBelow="md">
+      <NavigationMenu.Root hideBelow="md" minH="sm">
         <NavigationMenu.List>
           {sections.map((section) => (
             <NavigationMenu.Item key={section.label} value={section.label}>
