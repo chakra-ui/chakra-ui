@@ -48,8 +48,9 @@ export type {
   ConfigRecipeSlots,
 } from "./generated/recipes.gen"
 export type { ColorPalette, Token, Tokens } from "./generated/token.gen"
-export * from "./provider"
-export * from "./recipe-props"
+export { ChakraProvider, useChakraContext } from "./provider"
+export type { ChakraProviderProps } from "./provider"
+export { RecipePropsProvider, useParentRecipeProps } from "./recipe-props"
 export type * from "./recipe.types"
 export { createSystem, isValidSystem } from "./system"
 export type {
@@ -59,6 +60,12 @@ export type {
   Token as TokenInterface,
   ThemingConfig,
 } from "./types"
-export * from "./use-recipe"
-export * from "./use-slot-recipe"
-export * from "./use-token"
+export { useRecipe } from "./use-recipe"
+export type { RecipeKey, UseRecipeOptions } from "./use-recipe"
+export { useSlotRecipe } from "./use-slot-recipe"
+export type {
+  SlotRecipeKey,
+  SlotRecipeFn,
+  UseSlotRecipeOptions,
+} from "./use-slot-recipe"
+export { useToken } from "./use-token"

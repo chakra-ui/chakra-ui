@@ -1,6 +1,6 @@
 "use client"
 
-import { Children, forwardRef } from "react"
+import { forwardRef } from "react"
 import {
   type ConditionalValue,
   type HTMLChakraProps,
@@ -43,8 +43,6 @@ const baseStyle = defineStyle({
 export const AspectRatio = forwardRef<HTMLDivElement, AspectRatioProps>(
   function AspectRatio(props, ref) {
     const { ratio = 4 / 3, children, className, ...rest } = props
-    const child = Children.only(children)
-
     return (
       <chakra.div
         ref={ref}
@@ -59,7 +57,7 @@ export const AspectRatio = forwardRef<HTMLDivElement, AspectRatioProps>(
         {...rest}
         css={[baseStyle, props.css]}
       >
-        {child}
+        {children}
       </chakra.div>
     )
   },
