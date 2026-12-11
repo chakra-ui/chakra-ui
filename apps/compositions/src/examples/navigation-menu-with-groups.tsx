@@ -11,7 +11,7 @@ import { LuArrowRight, LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuWithGroups = () => {
   return (
-    <NavigationMenu.Root>
+    <NavigationMenu.Root minH="md">
       <NavigationMenu.List>
         <NavigationMenu.Item value="solutions">
           <NavigationMenu.Trigger>

@@ -5,7 +5,7 @@ import { NavigationMenu } from "@chakra-ui/react"
 export const NavigationMenuWithCurrentLink = () => {
   const pathname = "/pricing"
   return (
-    <NavigationMenu.Root>
+    <NavigationMenu.Root minH="sm">
       <NavigationMenu.List>
         {links.map((link) => (
           <NavigationMenu.Item key={link.href} value={link.href}>

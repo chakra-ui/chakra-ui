@@ -3,7 +3,7 @@ import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuWithoutViewport = () => {
   return (
-    <NavigationMenu.Root>
+    <NavigationMenu.Root minH="sm">
       <NavigationMenu.List>
         {menus.map((menu) => (
           <NavigationMenu.Item key={menu.value} value={menu.value}>

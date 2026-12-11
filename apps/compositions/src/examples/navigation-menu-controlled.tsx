@@ -10,6 +10,7 @@ export const NavigationMenuControlled = () => {
     <Stack gap="4" align="flex-start">
       <Code>value: {JSON.stringify(value)}</Code>
       <NavigationMenu.Root
+        minH="sm"
         value={value}
         onValueChange={(e) => setValue(e.value)}
       >

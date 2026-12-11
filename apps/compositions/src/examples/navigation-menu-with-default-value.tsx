@@ -5,7 +5,7 @@ import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuWithDefaultValue = () => {
   return (
-    <NavigationMenu.Root defaultValue="features">
+    <NavigationMenu.Root minH="sm" defaultValue="features">
       <NavigationMenu.List>
         {["features", "company"].map((item) => (
           <NavigationMenu.Item key={item} value={item}>

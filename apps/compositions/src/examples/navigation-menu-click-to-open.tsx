@@ -3,7 +3,7 @@ import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuClickToOpen = () => {
   return (
-    <NavigationMenu.Root disableHoverTrigger>
+    <NavigationMenu.Root minH="sm" disableHoverTrigger>
       <NavigationMenu.List>
         {menus.map((menu) => (
           <NavigationMenu.Item key={menu.value} value={menu.value}>

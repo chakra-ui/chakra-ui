@@ -9,7 +9,6 @@ import { StackblitzButton } from "./stackblitz-button"
 interface Props {
   name: string
   scope?: "examples" | "ui"
-  minH?: string
 }
 
 function formatComponentName(name: string) {
@@ -105,7 +104,7 @@ export const Example = (props: Props) => {
 }
 
 export const ExampleTabs = (props: Props) => {
-  const { name, scope = "examples", minH } = props
+  const { name, scope = "examples" } = props
   if (!name) return null
   return (
     <Tabs.Root
@@ -127,12 +126,7 @@ export const ExampleTabs = (props: Props) => {
         )}
       </Tabs.List>
       <Tabs.ContentGroup borderWidth="1px" rounded="md" overflow="hidden">
-        <Tabs.Content
-          value="preview"
-          mt="0!"
-          padding={{ base: "6", sm: "10" }}
-          minH={minH}
-        >
+        <Tabs.Content value="preview" mt="0!" padding={{ base: "6", sm: "10" }}>
           <ErrorBoundary>
             <ExamplePreview name={name} scope={scope} />
           </ErrorBoundary>

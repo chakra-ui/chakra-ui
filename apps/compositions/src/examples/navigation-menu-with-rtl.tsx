@@ -4,7 +4,7 @@ import { LuChevronDown } from "react-icons/lu"
 export const NavigationMenuWithRtl = () => {
   return (
     <LocaleProvider locale="ar-AE">
-      <NavigationMenu.Root>
+      <NavigationMenu.Root minH="sm">
         <NavigationMenu.List>
           {menus.map((menu) => (
             <NavigationMenu.Item key={menu.value} value={menu.value}>

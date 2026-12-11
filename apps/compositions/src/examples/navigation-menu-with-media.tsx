@@ -20,7 +20,7 @@ import {
 
 export const NavigationMenuWithMedia = () => {
   return (
-    <NavigationMenu.Root>
+    <NavigationMenu.Root minH="md">
       <NavigationMenu.List>
         <NavigationMenu.Item value="platform">
           <NavigationMenu.Trigger>

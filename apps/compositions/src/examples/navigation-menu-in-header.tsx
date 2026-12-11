@@ -1,5 +1,6 @@
 import {
   Avatar,
+  Box,
   Button,
   Flex,
   HStack,
@@ -11,58 +12,60 @@ import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuInHeader = () => {
   return (
-    <Flex
-      as="header"
-      align="center"
-      justify="space-between"
-      gap="6"
-      px="4"
-      py="2"
-      borderBottomWidth="1px"
-    >
-      <HStack gap="1.5" fontWeight="semibold">
-        <ChakraLogo />
-        Chakra UI
-      </HStack>
+    <Box minH="sm">
+      <Flex
+        as="header"
+        align="center"
+        justify="space-between"
+        gap="6"
+        px="4"
+        py="2"
+        borderBottomWidth="1px"
+      >
+        <HStack gap="1.5" fontWeight="semibold">
+          <ChakraLogo />
+          Chakra UI
+        </HStack>
 
-      <NavigationMenu.Root>
-        <NavigationMenu.List>
-          <NavigationMenu.Item value="product">
-            <NavigationMenu.Trigger>
-              Product <LuChevronDown />
-            </NavigationMenu.Trigger>
-            <NavigationMenu.Content>
-              <Stack gap="0" width="2xs">
-                {product.map((item) => (
-                  <NavigationMenu.Link key={item.title} href="#">
-                    <Text fontWeight="medium">{item.title}</Text>
-                    <Text color="fg.muted">{item.description}</Text>
-                  </NavigationMenu.Link>
-                ))}
-              </Stack>
-            </NavigationMenu.Content>
-          </NavigationMenu.Item>
-          <NavigationMenu.Item value="customers">
-            <NavigationMenu.Link href="#">Customers</NavigationMenu.Link>
-          </NavigationMenu.Item>
-          <NavigationMenu.Item value="pricing">
-            <NavigationMenu.Link href="#">Pricing</NavigationMenu.Link>
-          </NavigationMenu.Item>
-        </NavigationMenu.List>
-        <NavigationMenu.ViewportPositioner align="start">
-          <NavigationMenu.Viewport />
-        </NavigationMenu.ViewportPositioner>
-      </NavigationMenu.Root>
+        <NavigationMenu.Root>
+          <NavigationMenu.List>
+            <NavigationMenu.Item value="product">
+              <NavigationMenu.Trigger>
+                Product <LuChevronDown />
+              </NavigationMenu.Trigger>
+              <NavigationMenu.Content>
+                <Stack gap="0" width="2xs">
+                  {product.map((item) => (
+                    <NavigationMenu.Link key={item.title} href="#">
+                      <Text fontWeight="medium">{item.title}</Text>
+                      <Text color="fg.muted">{item.description}</Text>
+                    </NavigationMenu.Link>
+                  ))}
+                </Stack>
+              </NavigationMenu.Content>
+            </NavigationMenu.Item>
+            <NavigationMenu.Item value="customers">
+              <NavigationMenu.Link href="#">Customers</NavigationMenu.Link>
+            </NavigationMenu.Item>
+            <NavigationMenu.Item value="pricing">
+              <NavigationMenu.Link href="#">Pricing</NavigationMenu.Link>
+            </NavigationMenu.Item>
+          </NavigationMenu.List>
+          <NavigationMenu.ViewportPositioner align="start">
+            <NavigationMenu.Viewport />
+          </NavigationMenu.ViewportPositioner>
+        </NavigationMenu.Root>
 
-      <HStack gap="3">
-        <Button size="sm" variant="ghost">
-          Docs
-        </Button>
-        <Avatar.Root size="xs">
-          <Avatar.Fallback name="Dana Kim" />
-        </Avatar.Root>
-      </HStack>
-    </Flex>
+        <HStack gap="3">
+          <Button size="sm" variant="ghost">
+            Docs
+          </Button>
+          <Avatar.Root size="xs">
+            <Avatar.Fallback name="Dana Kim" />
+          </Avatar.Root>
+        </HStack>
+      </Flex>
+    </Box>
   )
 }
 

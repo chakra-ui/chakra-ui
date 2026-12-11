@@ -2,7 +2,7 @@ import { NavigationMenu, Stack, Text } from "@chakra-ui/react"
 
 export const NavigationMenuWithIndicator = () => {
   return (
-    <NavigationMenu.Root>
+    <NavigationMenu.Root minH="sm">
       <NavigationMenu.List>
         {menus.map((menu) => (
           <NavigationMenu.Item key={menu.value} value={menu.value}>

@@ -3,7 +3,7 @@ import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuBasic = () => {
   return (
-    <NavigationMenu.Root>
+    <NavigationMenu.Root minH="sm">
       <NavigationMenu.List>
         <NavigationMenu.Item value="products">
           <NavigationMenu.Trigger>
