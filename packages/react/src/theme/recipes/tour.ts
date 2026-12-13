@@ -12,9 +12,13 @@ export const tourSlotRecipe = defineSlotRecipe({
       "&[data-type=tooltip]": {
         transitionProperty: "transform",
         transitionDuration: "moderate",
-        transitionTimingFunction: "default",
+        transitionTimingFunction: "ease-out",
       },
-      "&[data-instant]": { transition: "none" },
+      "&[data-instant]": {
+        transition: "none",
+        animationName: "fade-in",
+        animationDuration: "fast",
+      },
       _motionReduce: { transition: "none" },
       "&[data-type=dialog], &[data-type=floating]": {
         display: "flex",
@@ -37,7 +41,7 @@ export const tourSlotRecipe = defineSlotRecipe({
       bg: "blackAlpha.500",
       transitionProperty: "clip-path",
       transitionDuration: "moderate",
-      transitionTimingFunction: "default",
+      transitionTimingFunction: "ease-out",
       "&[data-instant]": { transition: "none" },
       _motionReduce: { transition: "none" },
       "&[data-type=floating]": {
@@ -45,7 +49,7 @@ export const tourSlotRecipe = defineSlotRecipe({
       },
       _open: {
         animationName: "fade-in",
-        animationDuration: "moderate",
+        animationDuration: "fast",
       },
     },
     spotlight: {
@@ -56,7 +60,11 @@ export const tourSlotRecipe = defineSlotRecipe({
       boxShadow: "lg",
       transitionProperty: "left, top, width, height",
       transitionDuration: "moderate",
-      transitionTimingFunction: "default",
+      transitionTimingFunction: "ease-out",
+      "&[data-instant]": {
+        animationName: "fade-in",
+        animationDuration: "fast",
+      },
       _motionReduce: { transition: "none" },
     },
     content: {
@@ -82,7 +90,7 @@ export const tourSlotRecipe = defineSlotRecipe({
       transformOrigin: "var(--transform-origin)",
       _open: {
         animationStyle: "scale-fade-in",
-        animationDuration: "moderate",
+        animationDuration: "fast",
       },
       _closed: {
         animationStyle: "scale-fade-out",

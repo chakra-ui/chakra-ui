@@ -1,11 +1,16 @@
 "use client"
 
 import {
+  AbsoluteCenter,
   Badge,
   Button,
   Card,
   HStack,
-  Progress,
+  ProgressCircle,
+  SimpleGrid,
+  Stat,
+  Switch,
+  Text,
   useTour,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
@@ -17,15 +22,15 @@ export const TourWithSpotlight = () => {
     ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
 
   const tour = useTour({
-    spotlightOffset: { x: 12, y: 12 },
-    spotlightRadius: 16,
+    spotlightOffset: { x: 8, y: 8 },
+    spotlightRadius: 48,
     steps: [
       {
-        id: "usage",
+        id: "requests",
         type: "tooltip",
-        target: target("usage"),
-        title: "Your usage",
-        description: "A roomier, rounded spotlight around the meter.",
+        target: target("requests"),
+        title: "Watch your usage",
+        description: "You've used 77% of this month's requests.",
         actions: [{ label: "Next", action: "next" }],
       },
       {
@@ -34,7 +39,7 @@ export const TourWithSpotlight = () => {
         backdrop: false,
         target: target("top-up"),
         title: "New: auto top-up",
-        description: "This step has no backdrop, so the page stays visible.",
+        description: "Add credits before you run out.",
         actions: [{ label: "Got it", action: "dismiss" }],
       },
     ],
@@ -49,20 +54,65 @@ export const TourWithSpotlight = () => {
         </Button>
       </Card.Header>
       <Card.Body gap="6">
-        <Progress.Root data-tour="usage" value={77}>
-          <HStack justify="space-between">
-            <Progress.Label>API requests</Progress.Label>
-            <Progress.ValueText>3,840 / 5,000</Progress.ValueText>
-          </HStack>
-          <Progress.Track mt="2">
-            <Progress.Range />
-          </Progress.Track>
-        </Progress.Root>
-        <Button size="sm" variant="outline" data-tour="top-up" alignSelf="end">
-          Auto top-up <Badge colorPalette="purple">New</Badge>
-        </Button>
+        <SimpleGrid columns={{ base: 1, md: 3 }} gap="6">
+          {meters.map((meter) => (
+            <HStack key={meter.id} gap="4">
+              <ProgressCircle.Root
+                data-tour={meter.id}
+                size="lg"
+                value={meter.value}
+                colorPalette={meter.color}
+              >
+                <ProgressCircle.Circle>
+                  <ProgressCircle.Track />
+                  <ProgressCircle.Range />
+                </ProgressCircle.Circle>
+                <AbsoluteCenter>
+                  <ProgressCircle.ValueText />
+                </AbsoluteCenter>
+              </ProgressCircle.Root>
+              <Stat.Root>
+                <Stat.Label>{meter.label}</Stat.Label>
+                <Stat.ValueText>{meter.used}</Stat.ValueText>
+              </Stat.Root>
+            </HStack>
+          ))}
+        </SimpleGrid>
+        <HStack justify="space-between" borderTopWidth="1px" pt="4">
+          <Text>
+            Pro plan · $29/month{" "}
+            <Text as="span" color="fg.muted">
+              · Renews January 1
+            </Text>
+          </Text>
+          <Switch.Root data-tour="top-up">
+            <Switch.HiddenInput />
+            <Switch.Control />
+            <Switch.Label>
+              Auto top-up <Badge colorPalette="purple">New</Badge>
+            </Switch.Label>
+          </Switch.Root>
+        </HStack>
       </Card.Body>
       <Tour tour={tour} />
     </Card.Root>
   )
 }
+
+const meters = [
+  {
+    id: "requests",
+    label: "API requests",
+    used: "3,840 / 5,000",
+    value: 77,
+    color: "orange",
+  },
+  {
+    id: "storage",
+    label: "Storage",
+    used: "12 / 50 GB",
+    value: 24,
+    color: "teal",
+  },
+  { id: "seats", label: "Seats", used: "8 / 10", value: 80, color: "purple" },
+]

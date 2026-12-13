@@ -3,51 +3,64 @@
 import {
   Button,
   Card,
-  HStack,
+  Field,
   Input,
-  Stack,
-  Text,
+  TagsInput,
   useTour,
   waitForElement,
   waitForElementValue,
   waitForEvent,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
-import { useRef, useState } from "react"
+import { useRef } from "react"
 
 export const TourWaitForAction = () => {
   const ref = useRef<HTMLDivElement>(null)
-  const target = (id: string) => () =>
-    ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
-
-  const [todos, setTodos] = useState(["Book flights", "Renew passport"])
-  const [draft, setDraft] = useState("")
+  const target = (selector: string) => () =>
+    ref.current?.querySelector<HTMLElement>(selector) ?? null
 
   const tour = useTour({
     closeOnInteractOutside: false,
     steps: [
       {
-        id: "input",
+        id: "name",
         type: "tooltip",
-        target: target("input"),
-        title: "Add a task",
-        description: 'Type "Pack bags" to continue.',
+        target: target("[data-tour=name]"),
+        title: "Name your workspace",
+        description: 'Type "Acme" to continue.',
         effect({ next, show }) {
           show()
           const [promise, cancel] = waitForElementValue(
-            () => target("input")() as HTMLInputElement | null,
-            "Pack bags",
+            () => target("[data-tour=name]")() as HTMLInputElement | null,
+            "Acme",
+            { timeout: Infinity },
           )
           promise.then(next, () => {})
           return cancel
         },
       },
       {
-        id: "add",
+        id: "invite",
         type: "tooltip",
-        target: target("add"),
-        title: "Save it",
-        description: "Click Add to put it on your list.",
+        target: target("[data-tour=invite]"),
+        title: "Invite a teammate",
+        description: "Type an email and press Enter.",
+        effect({ next, show }) {
+          show()
+          const [promise, cancel] = waitForElement(
+            target("[data-scope=tags-input][data-part=item]"),
+            { timeout: Infinity },
+          )
+          promise.then(next, () => {})
+          return cancel
+        },
+      },
+      {
+        id: "create",
+        type: "tooltip",
+        target: target("[data-tour=create]"),
+        title: "Create it",
+        description: "Click Create workspace to finish.",
         effect({ next, show, target }) {
           show()
           const [promise, cancel] = waitForEvent(target, "click")
@@ -55,58 +68,32 @@ export const TourWaitForAction = () => {
           return cancel
         },
       },
-      {
-        id: "added",
-        type: "tooltip",
-        target: target("added"),
-        title: "There it is",
-        description: "This step waited for your task to appear.",
-        effect({ show }) {
-          const [promise, cancel] = waitForElement(target("added"))
-          promise.then(show, () => {})
-          return cancel
-        },
-        actions: [{ label: "Done", action: "dismiss" }],
-      },
     ],
   })
 
   return (
     <Card.Root ref={ref}>
       <Card.Header flexDirection="row" justifyContent="space-between">
-        <Card.Title>Trip to Lisbon</Card.Title>
+        <Card.Title>Create your workspace</Card.Title>
         <Button size="sm" variant="outline" onClick={() => tour.start()}>
           Take the tour
         </Button>
       </Card.Header>
       <Card.Body gap="4">
-        <Stack>
-          {todos.map((todo) => (
-            <Text
-              key={todo}
-              data-tour={todo === "Pack bags" ? "added" : undefined}
-            >
-              {todo}
-            </Text>
-          ))}
-        </Stack>
-        <HStack>
-          <Input
-            data-tour="input"
-            placeholder="New task"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-          />
-          <Button
-            data-tour="add"
-            onClick={() => {
-              setTodos((prev) => [...prev, draft])
-              setDraft("")
-            }}
-          >
-            Add
-          </Button>
-        </HStack>
+        <Field.Root>
+          <Field.Label>Workspace name</Field.Label>
+          <Input data-tour="name" placeholder="Acme" />
+        </Field.Root>
+        <TagsInput.Root data-tour="invite">
+          <TagsInput.Label>Invite teammates</TagsInput.Label>
+          <TagsInput.Control>
+            <TagsInput.Items />
+            <TagsInput.Input placeholder="name@company.com" />
+          </TagsInput.Control>
+        </TagsInput.Root>
+        <Button data-tour="create" alignSelf="flex-end">
+          Create workspace
+        </Button>
       </Card.Body>
       <Tour tour={tour} />
     </Card.Root>

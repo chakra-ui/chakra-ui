@@ -4,8 +4,8 @@ import {
   Button,
   Card,
   HStack,
-  Stack,
-  Text,
+  Image,
+  Steps,
   type TourStep,
   useTour,
 } from "@chakra-ui/react"
@@ -21,16 +21,17 @@ export const TourStartAtStep = () => {
 
   const tour = useTour({
     steps: lessons.map(
-      (lesson): TourStep => ({
+      (lesson, index): TourStep => ({
         id: lesson.id,
         type: "tooltip",
-        placement: "right",
         target: target(lesson.id),
         title: lesson.title,
         description: lesson.description,
         actions: [
           { label: "Back", action: "prev" },
-          { label: "Next", action: "next" },
+          index === lessons.length - 1
+            ? { label: "Done", action: "dismiss" }
+            : { label: "Next", action: "next" },
         ],
       }),
     ),
@@ -61,14 +62,24 @@ export const TourStartAtStep = () => {
           </Button>
         </HStack>
       </Card.Header>
-      <Card.Body>
-        <Stack align="flex-start">
-          {lessons.map((lesson, index) => (
-            <Text key={lesson.id} data-tour={lesson.id}>
-              {index + 1}. {lesson.title}
-            </Text>
-          ))}
-        </Stack>
+      <Card.Body gap="6">
+        <Steps.Root defaultStep={1} count={lessons.length}>
+          <Steps.List>
+            {lessons.map((lesson, index) => (
+              <Steps.Item key={lesson.id} index={index} data-tour={lesson.id}>
+                <Steps.Indicator />
+                <Steps.Title>{lesson.title}</Steps.Title>
+                <Steps.Separator />
+              </Steps.Item>
+            ))}
+          </Steps.List>
+        </Steps.Root>
+        <Image
+          src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&h=400&fit=crop&q=80"
+          alt="Lesson preview"
+          aspectRatio="21/9"
+          rounded="l2"
+        />
       </Card.Body>
       <Tour tour={tour} />
     </Card.Root>
@@ -88,7 +99,7 @@ const lessons = [
   },
   {
     id: "components",
-    title: "Building components",
+    title: "Components",
     description: "Turn tokens into reusable parts.",
   },
 ]

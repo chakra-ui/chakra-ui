@@ -53,81 +53,65 @@ const tour = useTour({ steps })
 
 ### Step Types
 
-Each step can be one of four types:
-
-- `dialog`: centered modal, not attached to any element
-- `tooltip`: points to a target element
-- `floating`: pinned to a corner of the screen, no target
-- `wait`: invisible step that pauses until something happens
+Use the `type` property to set how a step shows: `dialog`, `tooltip`,
+`floating`, or `wait` for a step that pauses until something happens.
 
 <ExampleTabs name="tour-with-step-types" />
 
 ### Placement
 
-Set `placement` on a step to control where the tooltip sits relative to its
-target. When there isn't enough room, the tooltip flips to the other side.
+Use the `placement` property to set where the step sits around its target.
 
 <ExampleTabs name="tour-with-placement" />
 
 ### Spotlight
 
-Use `spotlightOffset` to add space around the target and `spotlightRadius` to
-round the cutout. Set `backdrop: false` on a step to keep the rest of the page
-visible, which suits a single step that points out something new.
+Use `spotlightOffset` and `spotlightRadius` to shape the cutout, and
+`backdrop: false` to hide the backdrop on a step.
 
 <ExampleTabs name="tour-with-spotlight" />
 
 ### Prevent Interaction
 
-Set `preventInteraction` to stop clicks on the page while the tour is open, and
-`closeOnInteractOutside: false` to keep a stray click from ending it.
+Use the `preventInteraction` prop to block clicks on the page while the tour is
+open.
 
 <ExampleTabs name="tour-prevent-interaction" />
 
 ### Custom Content
 
-Build the content from the parts instead of the snippet. Read
-`getProgressPercent()` from `Tour.Context` to show progress, and store anything
-else a step needs, like a tip, in its `meta`.
+Compose the parts directly and read the tour state from `Tour.Context`.
 
 <ExampleTabs name="tour-with-custom-content" />
 
 ### Custom Actions
 
-An action can be a function. It receives `next`, `prev`, `dismiss`, `skip` and
-`goto`, so a step can send people down different paths.
+Pass a function as the `action` to send people to a different step with `goto`.
 
 <ExampleTabs name="tour-with-custom-actions" />
 
 ### Wait for Action
 
-Move on only when the user does what the step asks. In the step's `effect`, wait
-with `waitForElementValue`, `waitForEvent` or `waitForElement`, then call
-`next()` or `show()` when it resolves.
+Use `waitForElementValue`, `waitForEvent` or `waitForElement` in a step's
+`effect` to move on once the user acts.
 
 <ExampleTabs name="tour-wait-for-action" />
 
 ### Async Step
 
-Load data before a step shows. Wrap the request in `waitForPromise`, fill in the
-step with `update`, then call `show()`. Nothing renders until `show()` runs, so
-handle the error case too. The returned `cancel` aborts the request if the tour
-moves on first.
+Use `waitForPromise` in a step's `effect` to load data, then call `show()`.
 
 <ExampleTabs name="tour-async-step" />
 
 ### Start at Step
 
-Pass a step id to `tour.start()` to begin there. Track the current step with
-`onStepChange` to let people resume where they left off.
+Pass a step id to `tour.start()` to begin or resume from that step.
 
 <ExampleTabs name="tour-start-at-step" />
 
 ### Localization
 
-Pass `translations` to change the progress text and the close button label.
-`useTour` reads the reading direction from `LocaleProvider`, so call it inside
-one.
+Use the `translations` prop to change the progress text and close label.
 
 <ExampleTabs name="tour-with-translations" />
 
@@ -135,16 +119,14 @@ one.
 
 ### Popups Inside a Step
 
-A menu, select or popover opened from a highlighted element renders above the
-tour. The tour treats clicks in it as clicks outside, so set
-`closeOnInteractOutside: false` to keep the tour open.
+Set `closeOnInteractOutside: false` to keep the tour open while a menu or
+popover is used.
 
 <ExampleTabs name="tour-with-popup" />
 
 ### Scrolling
 
-Each target is scrolled into view before its step shows. Pass `scrollToTargetFn`
-to control how, like scrolling a feed inside its own container.
+Use the `scrollToTargetFn` prop to control how each target scrolls into view.
 
 <ExampleTabs name="tour-with-scroll-container" />
 
