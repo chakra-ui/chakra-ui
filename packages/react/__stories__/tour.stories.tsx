@@ -23,4 +23,5 @@ export { TourWaitForAction as WaitForAction } from "compositions/examples/tour-w
 export { TourAsyncStep as AsyncStep } from "compositions/examples/tour-async-step"
 export { TourStartAtStep as StartAtStep } from "compositions/examples/tour-start-at-step"
 export { TourWithTranslations as Translations } from "compositions/examples/tour-with-translations"
-export { TourComposition as Composition } from "compositions/examples/tour-composition"
+export { TourWithPopup as Popup } from "compositions/examples/tour-with-popup"
+export { TourWithScrollContainer as ScrollContainer } from "compositions/examples/tour-with-scroll-container"

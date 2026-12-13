@@ -1,13 +1,6 @@
 import { navigationMenuAnatomy } from "../../anatomy"
 import { defineSlotRecipe } from "../../styled-system"
 
-const panel = {
-  bg: "bg.panel",
-  borderRadius: "l3",
-  boxShadow: "lg",
-  outline: "0",
-}
-
 export const navigationMenuSlotRecipe = defineSlotRecipe({
   className: "chakra-navigation-menu",
   slots: navigationMenuAnatomy.keys(),
@@ -89,7 +82,10 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       },
     },
     content: {
-      ...panel,
+      bg: "bg.panel",
+      borderRadius: "l3",
+      boxShadow: "lg",
+      outline: "0",
       p: "3",
       textStyle: "sm",
       position: "absolute",
@@ -121,6 +117,22 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
         "--slide-from-right-distance": "sizes.12",
         "--slide-to-left-distance": "sizes.12",
         "--slide-to-right-distance": "sizes.12",
+        "--slide-from-top-distance": "sizes.8",
+        "--slide-from-bottom-distance": "sizes.8",
+        "--slide-to-top-distance": "sizes.8",
+        "--slide-to-bottom-distance": "sizes.8",
+      },
+      "&[data-orientation=vertical][data-motion=from-start]": {
+        animationName: "fade-in, slide-from-top",
+      },
+      "&[data-orientation=vertical][data-motion=from-end]": {
+        animationName: "fade-in, slide-from-bottom",
+      },
+      "&[data-orientation=vertical][data-motion=to-start]": {
+        animationName: "fade-out, slide-to-top",
+      },
+      "&[data-orientation=vertical][data-motion=to-end]": {
+        animationName: "fade-out, slide-to-bottom",
       },
     },
     viewportPositioner: {
@@ -135,7 +147,10 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       },
     },
     viewport: {
-      ...panel,
+      bg: "bg.panel",
+      borderRadius: "l3",
+      boxShadow: "lg",
+      outline: "0",
       position: "relative",
       overflow: "hidden",
       pointerEvents: "auto",

@@ -1,47 +1,46 @@
 "use client"
 
 import {
-  Box,
   Button,
-  HStack,
-  Image,
+  Card,
+  Checkbox,
   Portal,
+  Progress,
   Stack,
   Text,
   Tour,
   type TourStep,
-  VStack,
   useTour,
 } from "@chakra-ui/react"
 import { CloseButton } from "compositions/ui/close-button"
+import { useRef } from "react"
 
 export const TourWithCustomContent = () => {
-  const tour = useTour({ steps })
+  const ref = useRef<HTMLDivElement>(null)
+  const target = (id: string) => () =>
+    ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
+
+  const tour = useTour({ steps: getSteps(target) })
 
   return (
-    <VStack gap="4" alignItems="stretch" maxW="md">
-      <Button size="sm" alignSelf="flex-start" onClick={() => tour.start()}>
-        Start Tour
-      </Button>
-
-      <Stack gap="3">
-        <Box id="step-create" p="3" borderWidth="1px" borderRadius="md">
-          <Text fontWeight="medium" textStyle="sm">
-            Create Project
-          </Text>
-          <Text textStyle="xs" color="fg.muted">
-            Start a new project from scratch or use a template.
-          </Text>
-        </Box>
-        <Box id="step-invite" p="3" borderWidth="1px" borderRadius="md">
-          <Text fontWeight="medium" textStyle="sm">
-            Invite Team
-          </Text>
-          <Text textStyle="xs" color="fg.muted">
-            Add collaborators by email to start working together.
-          </Text>
-        </Box>
-      </Stack>
+    <Card.Root ref={ref}>
+      <Card.Header flexDirection="row" justifyContent="space-between">
+        <Card.Title data-tour="streak">Today · 12 day streak</Card.Title>
+        <Button size="sm" variant="outline" onClick={() => tour.start()}>
+          Take the tour
+        </Button>
+      </Card.Header>
+      <Card.Body>
+        <Stack data-tour="habits" align="flex-start">
+          {habits.map((habit) => (
+            <Checkbox.Root key={habit}>
+              <Checkbox.HiddenInput />
+              <Checkbox.Control />
+              <Checkbox.Label>{habit}</Checkbox.Label>
+            </Checkbox.Root>
+          ))}
+        </Stack>
+      </Card.Body>
 
       <Tour.Root tour={tour}>
         <Portal>
@@ -55,32 +54,24 @@ export const TourWithCustomContent = () => {
               <Tour.CloseTrigger asChild>
                 <CloseButton size="sm" />
               </Tour.CloseTrigger>
-              <HStack justify="space-between" mb="2" pe="8">
-                <Tour.ProgressText />
-                <Tour.Context>
-                  {(api) => (
-                    <Text textStyle="xs" color="fg.subtle">
-                      {Math.round(api.getProgressPercent())}%
-                    </Text>
-                  )}
-                </Tour.Context>
-              </HStack>
               <Tour.Context>
-                {(api) =>
-                  api.step?.meta?.image && (
-                    <Image
-                      src={api.step.meta.image}
-                      alt=""
-                      aspectRatio="16/9"
-                      objectFit="cover"
-                      rounded="l2"
-                      mb="2"
-                    />
-                  )
-                }
+                {(api) => (
+                  <Progress.Root size="xs" value={api.getProgressPercent()}>
+                    <Progress.Track>
+                      <Progress.Range />
+                    </Progress.Track>
+                  </Progress.Root>
+                )}
               </Tour.Context>
               <Tour.Title />
               <Tour.Description />
+              <Tour.Context>
+                {(api) =>
+                  api.step?.meta?.tip && (
+                    <Text color="fg.muted">Tip: {api.step.meta.tip}</Text>
+                  )
+                }
+              </Tour.Context>
               <Tour.Control>
                 <Tour.Actions>
                   {(actions) =>
@@ -102,45 +93,32 @@ export const TourWithCustomContent = () => {
           </Tour.Positioner>
         </Portal>
       </Tour.Root>
-    </VStack>
+    </Card.Root>
   )
 }
 
-const steps: TourStep[] = [
+const habits = ["Drink water", "Read for 20 minutes", "Walk 6,000 steps"]
+
+type Target = (id: string) => () => HTMLElement | null
+
+const getSteps = (target: Target): TourStep[] => [
   {
-    id: "welcome",
-    type: "dialog",
-    title: "Welcome to your workspace",
-    description: "Here's a quick look at the two things you'll do first.",
-    meta: {
-      image:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=640&q=80",
-    },
+    id: "habits",
+    type: "tooltip",
+    target: target("habits"),
+    title: "Check off habits",
+    description: "Tick a habit when you've done it today.",
+    meta: { tip: "Habits reset at midnight." },
     actions: [{ label: "Next", action: "next" }],
   },
   {
-    id: "create",
+    id: "streak",
     type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#step-create"),
-    placement: "right",
-    title: "Create a Project",
-    description:
-      "Start here. Choose a blank project or pick from one of our starter templates.",
+    target: target("streak"),
+    title: "Keep your streak",
+    description: "Finish every habit to add a day.",
     actions: [
-      { label: "Previous", action: "prev" },
-      { label: "Next", action: "next" },
-    ],
-  },
-  {
-    id: "invite",
-    type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#step-invite"),
-    placement: "right",
-    title: "Invite Your Team",
-    description:
-      "Add team members to collaborate. They'll get an email invite with access to the project.",
-    actions: [
-      { label: "Previous", action: "prev" },
+      { label: "Back", action: "prev" },
       { label: "Done", action: "dismiss" },
     ],
   },

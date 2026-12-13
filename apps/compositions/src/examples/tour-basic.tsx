@@ -2,77 +2,93 @@
 
 import {
   Button,
+  Card,
   HStack,
+  Input,
+  Stack,
+  Text,
   type TourStep,
-  VStack,
   useTour,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
+import { useRef } from "react"
 
 export const TourBasic = () => {
-  const tour = useTour({ steps })
+  const ref = useRef<HTMLDivElement>(null)
+  const target = (id: string) => () =>
+    ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
+
+  const tour = useTour({ steps: getSteps(target) })
 
   return (
-    <VStack gap="4" alignItems="flex-start">
-      <Button size="sm" onClick={() => tour.start()}>
-        Start Tour
-      </Button>
-
-      <HStack gap="3">
-        <Button id="step-upload" variant="outline" size="sm">
-          Upload
-        </Button>
-        <Button id="step-save" variant="outline" size="sm">
-          Save
-        </Button>
-        <Button id="step-share" variant="outline" size="sm">
-          Share
-        </Button>
-      </HStack>
-
+    <Card.Root ref={ref}>
+      <Card.Header flexDirection="row" justifyContent="space-between">
+        <Card.Title>Inbox</Card.Title>
+        <HStack>
+          <Button size="sm" variant="outline" onClick={() => tour.start()}>
+            Take the tour
+          </Button>
+          <Button size="sm" data-tour="compose">
+            Compose
+          </Button>
+        </HStack>
+      </Card.Header>
+      <Card.Body gap="4">
+        <Input data-tour="search" placeholder="Search mail" />
+        <Stack data-tour="emails">
+          <Text fontWeight="medium">Design review moved to Thursday</Text>
+          <Text>Your December invoice is ready</Text>
+          <Text>Re: Offsite agenda</Text>
+        </Stack>
+      </Card.Body>
       <Tour tour={tour} />
-    </VStack>
+    </Card.Root>
   )
 }
 
-const steps: TourStep[] = [
+type Target = (id: string) => () => HTMLElement | null
+
+const getSteps = (target: Target): TourStep[] => [
   {
     id: "welcome",
     type: "dialog",
-    title: "Welcome",
-    description: "Let's take a quick tour of the main actions.",
-    actions: [{ label: "Next", action: "next" }],
+    title: "Welcome to your inbox",
+    description: "A quick look at the basics.",
+    actions: [
+      { label: "Skip", action: "skip" },
+      { label: "Start", action: "next" },
+    ],
   },
   {
-    id: "upload",
+    id: "compose",
     type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#step-upload"),
-    title: "Upload",
-    description: "Use this button to upload your files.",
+    target: target("compose"),
+    title: "Write an email",
+    description: "Start a new message from here.",
     actions: [
-      { label: "Previous", action: "prev" },
+      { label: "Back", action: "prev" },
       { label: "Next", action: "next" },
     ],
   },
   {
-    id: "save",
+    id: "search",
     type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#step-save"),
-    title: "Save",
-    description: "Click here to save your changes.",
+    target: target("search"),
+    title: "Find anything",
+    description: "Search by sender, subject or words in the message.",
     actions: [
-      { label: "Previous", action: "prev" },
+      { label: "Back", action: "prev" },
       { label: "Next", action: "next" },
     ],
   },
   {
-    id: "share",
+    id: "emails",
     type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#step-share"),
-    title: "Share",
-    description: "Share your work with others.",
+    target: target("emails"),
+    title: "Unread mail",
+    description: "New messages stay bold until you open them.",
     actions: [
-      { label: "Previous", action: "prev" },
+      { label: "Back", action: "prev" },
       { label: "Done", action: "dismiss" },
     ],
   },

@@ -2,69 +2,99 @@
 
 import {
   Button,
-  type TourStep,
-  VStack,
+  Card,
+  HStack,
+  Skeleton,
+  Stack,
+  Text,
   useTour,
   waitForPromise,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
+import { useRef, useState } from "react"
 
 export const TourAsyncStep = () => {
-  const tour = useTour({ steps })
+  const ref = useRef<HTMLDivElement>(null)
+  const target = (id: string) => () =>
+    ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
 
-  return (
-    <VStack gap="4" alignItems="flex-start">
-      <Button size="sm" onClick={() => tour.start()}>
-        Start Tour
-      </Button>
-      <Tour tour={tour} />
-    </VStack>
-  )
-}
+  const [summary, setSummary] = useState<"idle" | "loading" | "done">("idle")
 
-// Stands in for a request to your API
-const fetchPlan = (signal: AbortSignal) =>
-  new Promise<{ plan: string; seats: number }>((resolve, reject) => {
-    const id = setTimeout(() => resolve({ plan: "Pro", seats: 12 }), 1000)
-    signal.addEventListener("abort", () => {
-      clearTimeout(id)
-      reject(signal.reason)
+  // Stands in for a request to your API
+  const summarize = (signal: AbortSignal) =>
+    new Promise<void>((resolve, reject) => {
+      setSummary("loading")
+      const id = setTimeout(() => {
+        setSummary("done")
+        resolve()
+      }, 1500)
+      signal.addEventListener("abort", () => {
+        clearTimeout(id)
+        setSummary("idle")
+        reject(signal.reason)
+      })
     })
+
+  const tour = useTour({
+    steps: [
+      {
+        id: "summarize",
+        type: "tooltip",
+        target: target("summarize"),
+        title: "Catch up fast",
+        description: "Summarize turns a long thread into a few lines.",
+        actions: [{ label: "Summarize", action: "next" }],
+      },
+      {
+        id: "summary",
+        type: "tooltip",
+        target: target("summary"),
+        title: "Your summary",
+        description: "This step waited for the summary to load.",
+        effect({ show, dismiss }) {
+          const controller = new AbortController()
+          const [promise, cancel] = waitForPromise(
+            summarize(controller.signal),
+            controller,
+            10_000,
+          )
+          promise.then(show, (error) => {
+            if (error?.name !== "AbortError") dismiss()
+          })
+          return cancel
+        },
+        actions: [{ label: "Done", action: "dismiss" }],
+      },
+    ],
   })
 
-const steps: TourStep[] = [
-  {
-    id: "plan",
-    type: "dialog",
-    title: "Loading your plan…",
-    description: "This takes a second.",
-    effect({ show, update }) {
-      const controller = new AbortController()
-      const [promise, cancel] = waitForPromise(
-        fetchPlan(controller.signal),
-        controller,
-        5000,
-      )
-      promise
-        .then((data) => {
-          update({
-            title: `You're on the ${data.plan} plan`,
-            description: `Your workspace has ${data.seats} seats.`,
-          })
-          show()
-        })
-        .catch(() => {
-          // The tour moved on before the request finished
-          if (controller.signal.aborted) return
-          controller.abort()
-          update({
-            title: "Couldn't load your plan",
-            description: "Check your connection and try again.",
-          })
-          show()
-        })
-      return cancel
-    },
-    actions: [{ label: "Done", action: "dismiss" }],
-  },
-]
+  return (
+    <Card.Root ref={ref}>
+      <Card.Header flexDirection="row" justifyContent="space-between">
+        <Card.Title>Refund request #4821</Card.Title>
+        <HStack>
+          <Button size="sm" variant="outline" onClick={() => tour.start()}>
+            Take the tour
+          </Button>
+          <Button size="sm" data-tour="summarize">
+            Summarize
+          </Button>
+        </HStack>
+      </Card.Header>
+      <Card.Body gap="4">
+        {summary === "loading" && <Skeleton height="10" />}
+        {summary === "done" && (
+          <Text data-tour="summary" bg="bg.muted" p="3" rounded="l2">
+            Charged twice in November. A refund is on its way.
+          </Text>
+        )}
+        <Stack>
+          <Text>Priya: I was charged twice for my November plan.</Text>
+          <Text>Sam: Sorry about that! Checking with billing.</Text>
+          <Text>Sam: Confirmed. Your refund is on its way.</Text>
+        </Stack>
+      </Card.Body>
+      <Tour tour={tour} />
+    </Card.Root>
+  )
+}

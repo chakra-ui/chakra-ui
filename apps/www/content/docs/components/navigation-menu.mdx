@@ -43,6 +43,11 @@ When `NavigationMenu.Viewport` is rendered, the content of every item is shown
 inside it. The viewport resizes to fit the open content, and the content slides
 in from the side of the trigger that was opened.
 
+The viewport's size and position come from Zag as CSS variables:
+`--viewport-width`, `--viewport-height`, `--viewport-x` and `--viewport-y`. The
+recipe animates `width`, `height` and `translate` with them, so a custom style
+can use the same variables.
+
 ## Examples
 
 ### Media
@@ -82,6 +87,13 @@ navigation, where menus opening on hover can feel jumpy.
 
 <ExampleTabs name="navigation-menu-click-to-open" />
 
+### Delays
+
+Set `openDelay` and `closeDelay` in milliseconds. This menu opens right away and
+waits before closing, so moving the pointer into the panel is forgiving.
+
+<ExampleTabs name="navigation-menu-with-delay" />
+
 ### Current Link
 
 Set `current` on the link that matches the current page. It sets
@@ -116,21 +128,12 @@ indicator and the panel all follow the reading direction.
 
 <ExampleTabs name="navigation-menu-with-rtl" />
 
-## Patterns
+### Customization
 
-### Site Header
+Style the parts with style props. Use `_open` on `NavigationMenu.Trigger` and
+`_current` on `NavigationMenu.Link` to style their states.
 
-Place the menu in the middle of a header, between the logo and the account
-actions.
-
-<ExampleTabs name="navigation-menu-in-header" />
-
-### Mobile
-
-The navigation menu is built for pointer and keyboard on wide screens. On small
-screens, hide it and show the same links in a `Drawer`.
-
-<ExampleTabs name="navigation-menu-with-mobile-drawer" />
+<ExampleTabs name="navigation-menu-custom-styles" />
 
 ## Guides
 
@@ -139,25 +142,31 @@ screens, hide it and show the same links in a `Drawer`.
 Use `asChild` to render `NavigationMenu.Link` as your framework's link.
 
 ```tsx
+"use client"
+
 import { NavigationMenu } from "@chakra-ui/react"
 import NextLink from "next/link"
+import { usePathname } from "next/navigation"
 
-;<NavigationMenu.Link asChild current={pathname === "/pricing"}>
-  <NextLink href="/pricing">Pricing</NextLink>
-</NavigationMenu.Link>
+export const PricingLink = () => {
+  const pathname = usePathname()
+  return (
+    <NavigationMenu.Link asChild current={pathname === "/pricing"}>
+      <NextLink href="/pricing">Pricing</NextLink>
+    </NavigationMenu.Link>
+  )
+}
 ```
-
-### Delays
-
-The menu opens on hover after `openDelay` (200ms by default) and closes after
-`closeDelay` (300ms by default). Set `disableHoverTrigger` to open the menu on
-click only.
 
 ## Accessibility
 
-The root renders a `nav` element. Arrow keys move focus between the triggers and
-links in the list. Enter or Space opens a trigger's content, and Tab moves focus
-into it. Escape closes the content and keeps focus on the trigger.
+- **Root** renders a `nav` element.
+- **List** moves focus between triggers and links with the arrow keys, following
+  the `orientation`.
+- **Trigger** opens its content with Enter or Space, and sets `aria-expanded`.
+- **Content** receives focus with Tab once open. Escape closes it and returns
+  focus to the trigger.
+- **Link** with `current` sets `aria-current="page"`.
 
 ## Props
 

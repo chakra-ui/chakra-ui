@@ -9,6 +9,13 @@ export const tourSlotRecipe = defineSlotRecipe({
   base: {
     positioner: {
       "--tour-z-index": "zIndex.modal",
+      "&[data-type=tooltip]": {
+        transitionProperty: "transform",
+        transitionDuration: "moderate",
+        transitionTimingFunction: "default",
+      },
+      "&[data-instant]": { transition: "none" },
+      _motionReduce: { transition: "none" },
       "&[data-type=dialog], &[data-type=floating]": {
         display: "flex",
         position: "fixed",
@@ -28,12 +35,17 @@ export const tourSlotRecipe = defineSlotRecipe({
       "--tour-z-index": "zIndex.modal",
       zIndex,
       bg: "blackAlpha.500",
+      transitionProperty: "clip-path",
+      transitionDuration: "moderate",
+      transitionTimingFunction: "default",
+      "&[data-instant]": { transition: "none" },
+      _motionReduce: { transition: "none" },
       "&[data-type=floating]": {
         position: "fixed",
       },
       _open: {
         animationName: "fade-in",
-        animationDuration: "slow",
+        animationDuration: "moderate",
       },
     },
     spotlight: {
@@ -45,6 +57,7 @@ export const tourSlotRecipe = defineSlotRecipe({
       transitionProperty: "left, top, width, height",
       transitionDuration: "moderate",
       transitionTimingFunction: "default",
+      _motionReduce: { transition: "none" },
     },
     content: {
       "--tour-bg": "colors.bg.panel",

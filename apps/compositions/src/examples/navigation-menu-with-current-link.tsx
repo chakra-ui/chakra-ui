@@ -1,30 +1,28 @@
-"use client"
-
-import { NavigationMenu } from "@chakra-ui/react"
+import { Flex, HStack, NavigationMenu } from "@chakra-ui/react"
+import { ChakraLogo } from "compositions/lib/chakra-logo"
 
 export const NavigationMenuWithCurrentLink = () => {
-  const pathname = "/pricing"
   return (
-    <NavigationMenu.Root>
-      <NavigationMenu.List>
-        {links.map((link) => (
-          <NavigationMenu.Item key={link.href} value={link.href}>
-            <NavigationMenu.Link
-              href={link.href}
-              current={pathname === link.href}
-              onClick={(e) => e.preventDefault()}
-            >
-              {link.label}
+    <HStack as="header" gap="6">
+      <HStack gap="1.5" fontWeight="semibold">
+        <ChakraLogo /> Chakra UI
+      </HStack>
+
+      <NavigationMenu.Root>
+        <NavigationMenu.List>
+          <NavigationMenu.Item value="home">
+            <NavigationMenu.Link href="#">Home</NavigationMenu.Link>
+          </NavigationMenu.Item>
+          <NavigationMenu.Item value="pricing">
+            <NavigationMenu.Link href="#" current>
+              Pricing
             </NavigationMenu.Link>
           </NavigationMenu.Item>
-        ))}
-      </NavigationMenu.List>
-    </NavigationMenu.Root>
+          <NavigationMenu.Item value="blog">
+            <NavigationMenu.Link href="#">Blog</NavigationMenu.Link>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+      </NavigationMenu.Root>
+    </HStack>
   )
 }
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/blog", label: "Blog" },
-]

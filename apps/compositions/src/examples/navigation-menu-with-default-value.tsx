@@ -1,30 +1,59 @@
-"use client"
-
-import { Box, NavigationMenu, Text } from "@chakra-ui/react"
+import { Box, HStack, NavigationMenu, Stack, Text } from "@chakra-ui/react"
+import { ChakraLogo } from "compositions/lib/chakra-logo"
 import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuWithDefaultValue = () => {
   return (
-    <Box minH="sm">
-      <NavigationMenu.Root defaultValue="features">
-        <NavigationMenu.List>
-          {["features", "company"].map((item) => (
-            <NavigationMenu.Item key={item} value={item}>
-              <NavigationMenu.Trigger textTransform="capitalize">
-                {item} <LuChevronDown />
+    <Box minH="52">
+      <HStack as="header" gap="6">
+        <HStack gap="1.5" fontWeight="semibold">
+          <ChakraLogo /> Chakra UI
+        </HStack>
+
+        <NavigationMenu.Root defaultValue="features">
+          <NavigationMenu.List>
+            <NavigationMenu.Item value="features">
+              <NavigationMenu.Trigger>
+                Features <LuChevronDown />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
-                <Text width="2xs" p="2">
-                  Content for {item}
-                </Text>
+                <Stack gap="0" width="2xs">
+                  <NavigationMenu.Link href="#">
+                    <Text fontWeight="medium">Dashboards</Text>
+                    <Text color="fg.muted">See every metric in one place</Text>
+                  </NavigationMenu.Link>
+                  <NavigationMenu.Link href="#">
+                    <Text fontWeight="medium">Alerts</Text>
+                    <Text color="fg.muted">Know when numbers move</Text>
+                  </NavigationMenu.Link>
+                </Stack>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
-          ))}
-        </NavigationMenu.List>
-        <NavigationMenu.ViewportPositioner align="start">
-          <NavigationMenu.Viewport />
-        </NavigationMenu.ViewportPositioner>
-      </NavigationMenu.Root>
+
+            <NavigationMenu.Item value="company">
+              <NavigationMenu.Trigger>
+                Company <LuChevronDown />
+              </NavigationMenu.Trigger>
+              <NavigationMenu.Content>
+                <Stack gap="0" width="2xs">
+                  <NavigationMenu.Link href="#">
+                    <Text fontWeight="medium">About</Text>
+                    <Text color="fg.muted">Who we are</Text>
+                  </NavigationMenu.Link>
+                  <NavigationMenu.Link href="#">
+                    <Text fontWeight="medium">Careers</Text>
+                    <Text color="fg.muted">We're hiring</Text>
+                  </NavigationMenu.Link>
+                </Stack>
+              </NavigationMenu.Content>
+            </NavigationMenu.Item>
+          </NavigationMenu.List>
+
+          <NavigationMenu.ViewportPositioner align="start">
+            <NavigationMenu.Viewport />
+          </NavigationMenu.ViewportPositioner>
+        </NavigationMenu.Root>
+      </HStack>
     </Box>
   )
 }

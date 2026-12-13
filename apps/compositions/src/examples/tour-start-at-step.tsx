@@ -2,66 +2,93 @@
 
 import {
   Button,
-  Code,
+  Card,
   HStack,
+  Stack,
+  Text,
   type TourStep,
-  VStack,
   useTour,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 export const TourStartAtStep = () => {
+  const ref = useRef<HTMLDivElement>(null)
+  const target = (id: string) => () =>
+    ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
+
   const [lastStep, setLastStep] = useState<string | null>(null)
+
   const tour = useTour({
-    steps,
+    steps: lessons.map(
+      (lesson): TourStep => ({
+        id: lesson.id,
+        type: "tooltip",
+        placement: "right",
+        target: target(lesson.id),
+        title: lesson.title,
+        description: lesson.description,
+        actions: [
+          { label: "Back", action: "prev" },
+          { label: "Next", action: "next" },
+        ],
+      }),
+    ),
     onStepChange: ({ stepId }) => setLastStep(stepId),
   })
 
   return (
-    <VStack gap="4" alignItems="flex-start">
-      <HStack>
-        <Button size="sm" onClick={() => tour.start()}>
-          Start
-        </Button>
-        <Button size="sm" variant="outline" onClick={() => tour.start("share")}>
-          Start at Share
-        </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={!lastStep}
-          onClick={() => tour.start(lastStep ?? undefined)}
-        >
-          Resume
-        </Button>
-      </HStack>
-      <Code>last step: {lastStep ?? "none"}</Code>
-      <HStack gap="3">
-        {steps.map((step) => (
-          <Button
-            key={step.id}
-            id={`start-${step.id}`}
-            variant="outline"
-            size="sm"
-          >
-            {step.title}
+    <Card.Root ref={ref}>
+      <Card.Header flexDirection="row" justifyContent="space-between">
+        <Card.Title>Intro to design systems</Card.Title>
+        <HStack>
+          <Button size="sm" variant="outline" onClick={() => tour.start()}>
+            Take the tour
           </Button>
-        ))}
-      </HStack>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => tour.start("tokens")}
+          >
+            Start at lesson 2
+          </Button>
+          <Button
+            size="sm"
+            disabled={!lastStep}
+            onClick={() => tour.start(lastStep ?? undefined)}
+          >
+            Resume
+          </Button>
+        </HStack>
+      </Card.Header>
+      <Card.Body>
+        <Stack align="flex-start">
+          {lessons.map((lesson, index) => (
+            <Text key={lesson.id} data-tour={lesson.id}>
+              {index + 1}. {lesson.title}
+            </Text>
+          ))}
+        </Stack>
+      </Card.Body>
       <Tour tour={tour} />
-    </VStack>
+    </Card.Root>
   )
 }
 
-const steps: TourStep[] = ["files", "share", "settings"].map((id, index) => ({
-  id,
-  type: "tooltip",
-  target: () => document.querySelector<HTMLElement>(`#start-${id}`),
-  title: id[0].toUpperCase() + id.slice(1),
-  description: `Step ${index + 1} of 3.`,
-  actions: [
-    { label: "Previous", action: "prev" },
-    { label: "Next", action: "next" },
-  ],
-}))
+const lessons = [
+  {
+    id: "why",
+    title: "Why design systems",
+    description: "What a shared system saves your team.",
+  },
+  {
+    id: "tokens",
+    title: "Design tokens",
+    description: "Colors, spacing and type as named values.",
+  },
+  {
+    id: "components",
+    title: "Building components",
+    description: "Turn tokens into reusable parts.",
+  },
+]

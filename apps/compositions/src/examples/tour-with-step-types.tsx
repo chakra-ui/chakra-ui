@@ -1,83 +1,99 @@
 "use client"
 
 import {
+  Badge,
   Button,
+  Card,
   HStack,
+  SimpleGrid,
+  Stack,
   Text,
-  type TourStep,
-  VStack,
   useTour,
+  waitForElement,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
+import { useRef, useState } from "react"
 
 export const TourWithStepTypes = () => {
-  const tour = useTour({ steps })
+  const ref = useRef<HTMLDivElement>(null)
+  const target = (id: string) => () =>
+    ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
+
+  const [added, setAdded] = useState(false)
+
+  const tour = useTour({
+    steps: [
+      {
+        id: "welcome",
+        type: "dialog",
+        title: "Your week at a glance",
+        description: "Every meeting lives on this calendar.",
+        actions: [{ label: "Next", action: "next" }],
+      },
+      {
+        id: "new-event",
+        type: "tooltip",
+        target: target("new-event"),
+        title: "Add an event",
+        description: "Press Got it, then click New event.",
+        actions: [{ label: "Got it", action: "next" }],
+      },
+      {
+        id: "wait",
+        type: "wait",
+        title: "",
+        description: "",
+        effect({ next }) {
+          const [promise, cancel] = waitForElement(target("event"))
+          promise.then(next, () => {})
+          return cancel
+        },
+      },
+      {
+        id: "tip",
+        type: "floating",
+        title: "Tip",
+        description: "Drag an event to another day to move it.",
+        actions: [{ label: "Done", action: "dismiss" }],
+      },
+    ],
+  })
 
   return (
-    <VStack gap="4" alignItems="flex-start">
-      <Button size="sm" onClick={() => tour.start()}>
-        Start Tour
-      </Button>
-
-      <HStack gap="3">
-        <Button id="step-feature" variant="outline" size="sm">
-          Feature
-        </Button>
-        <Button id="step-continue" variant="outline" size="sm">
-          Continue
-        </Button>
-      </HStack>
-
-      {tour.step?.type === "wait" && (
-        <Text textStyle="sm" color="fg.muted">
-          Click the "Continue" button to proceed...
-        </Text>
-      )}
-
+    <Card.Root ref={ref}>
+      <Card.Header flexDirection="row" justifyContent="space-between">
+        <Card.Title>This week</Card.Title>
+        <HStack>
+          <Button size="sm" variant="outline" onClick={() => tour.start()}>
+            Take the tour
+          </Button>
+          <Button
+            size="sm"
+            data-tour="new-event"
+            onClick={() => setAdded(true)}
+          >
+            New event
+          </Button>
+        </HStack>
+      </Card.Header>
+      <Card.Body>
+        <SimpleGrid columns={5} gap="2">
+          {days.map((day) => (
+            <Stack key={day} minH="20">
+              <Text color="fg.muted">{day}</Text>
+              {day === "Mon" && <Badge>Standup</Badge>}
+              {day === "Thu" && added && (
+                <Badge data-tour="event" colorPalette="teal">
+                  Focus time
+                </Badge>
+              )}
+            </Stack>
+          ))}
+        </SimpleGrid>
+      </Card.Body>
       <Tour tour={tour} />
-    </VStack>
+    </Card.Root>
   )
 }
 
-const steps: TourStep[] = [
-  {
-    id: "intro",
-    type: "dialog",
-    title: "Dialog Step",
-    description:
-      "This is a dialog step. It appears in the center and is not attached to any element.",
-    actions: [{ label: "Next", action: "next" }],
-  },
-  {
-    id: "tooltip",
-    type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#step-feature"),
-    title: "Tooltip Step",
-    description:
-      "This is a tooltip step. It points to a specific element on the page.",
-    actions: [
-      { label: "Previous", action: "prev" },
-      { label: "Next", action: "next" },
-    ],
-  },
-  {
-    id: "wait",
-    type: "wait",
-    title: "Wait Step",
-    description: "This step pauses the tour until the user takes an action.",
-    effect: ({ next }) => {
-      const btn = document.querySelector<HTMLElement>("#step-continue")
-      const handler = () => next()
-      btn?.addEventListener("click", handler, { once: true })
-      return () => btn?.removeEventListener("click", handler)
-    },
-  },
-  {
-    id: "floating",
-    type: "floating",
-    title: "Floating Step",
-    description:
-      "This is a floating step. It appears in a fixed position without targeting any element.",
-    actions: [{ label: "Done", action: "dismiss" }],
-  },
-]
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
