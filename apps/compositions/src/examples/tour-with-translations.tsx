@@ -17,7 +17,6 @@ export const TourWithTranslations = () => (
   </LocaleProvider>
 )
 
-// useTour reads the direction from LocaleProvider, so call it inside one
 const BankApp = () => {
   const ref = useRef<HTMLDivElement>(null)
   const target = (id: string) => () =>

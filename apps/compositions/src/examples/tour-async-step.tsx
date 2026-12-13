@@ -21,7 +21,6 @@ export const TourAsyncStep = () => {
 
   const [image, setImage] = useState<"idle" | "loading" | "done">("idle")
 
-  // Stands in for a request to your API
   const generate = (signal: AbortSignal) =>
     new Promise<void>((resolve, reject) => {
       setImage("loading")
