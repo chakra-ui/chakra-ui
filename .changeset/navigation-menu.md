@@ -4,13 +4,16 @@
 ---
 
 **[New] Navigation Menu**: Add a site navigation bar with dropdown panels, an
-optional shared viewport that resizes between items, and an active indicator.
+optional shared viewport that resizes between items, an active indicator, and a
+trigger indicator that rotates when its panel opens.
 
 ```tsx
 <NavigationMenu.Root>
   <NavigationMenu.List>
     <NavigationMenu.Item value="products">
-      <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
+      <NavigationMenu.Trigger>
+        Products <NavigationMenu.TriggerIndicator />
+      </NavigationMenu.Trigger>
       <NavigationMenu.Content>
         <NavigationMenu.Link href="/analytics">Analytics</NavigationMenu.Link>
       </NavigationMenu.Content>

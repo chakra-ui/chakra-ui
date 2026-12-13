@@ -1,4 +1,4 @@
-import { Flex, HStack, NavigationMenu } from "@chakra-ui/react"
+import { HStack, NavigationMenu } from "@chakra-ui/react"
 import { ChakraLogo } from "compositions/lib/chakra-logo"
 
 export const NavigationMenuWithCurrentLink = () => {

@@ -1,6 +1,5 @@
 import { Box, HStack, NavigationMenu, Stack, Text } from "@chakra-ui/react"
 import { ChakraLogo } from "compositions/lib/chakra-logo"
-import { LuGithub } from "react-icons/lu"
 
 export const NavigationMenuWithIndicator = () => {
   return (

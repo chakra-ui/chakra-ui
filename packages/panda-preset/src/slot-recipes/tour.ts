@@ -19,6 +19,19 @@ export const tourSlotRecipe = defineSlotRecipe({
   base: {
     positioner: {
       "--tour-z-index": "zIndex.modal",
+      "&[data-type=tooltip]": {
+        transitionProperty: "transform",
+        transitionDuration: "moderate",
+        transitionTimingFunction: "ease-out",
+      },
+      "&[data-instant]": {
+        transition: "none",
+        animationName: "fade-in",
+        animationDuration: "fast",
+      },
+      _motionReduce: {
+        transition: "none",
+      },
       "&[data-type=dialog], &[data-type=floating]": {
         display: "flex",
         position: "fixed",
@@ -38,12 +51,21 @@ export const tourSlotRecipe = defineSlotRecipe({
       "--tour-z-index": "zIndex.modal",
       zIndex: "calc(var(--tour-z-index) + var(--tour-layer, 0))",
       bg: "blackAlpha.500",
+      transitionProperty: "clip-path",
+      transitionDuration: "moderate",
+      transitionTimingFunction: "ease-out",
+      "&[data-instant]": {
+        transition: "none",
+      },
+      _motionReduce: {
+        transition: "none",
+      },
       "&[data-type=floating]": {
         position: "fixed",
       },
       _open: {
         animationName: "fade-in",
-        animationDuration: "slow",
+        animationDuration: "fast",
       },
     },
     spotlight: {
@@ -54,7 +76,14 @@ export const tourSlotRecipe = defineSlotRecipe({
       boxShadow: "lg",
       transitionProperty: "left, top, width, height",
       transitionDuration: "moderate",
-      transitionTimingFunction: "default",
+      transitionTimingFunction: "ease-out",
+      "&[data-instant]": {
+        animationName: "fade-in",
+        animationDuration: "fast",
+      },
+      _motionReduce: {
+        transition: "none",
+      },
     },
     content: {
       "--tour-bg": "colors.bg.panel",
@@ -79,7 +108,7 @@ export const tourSlotRecipe = defineSlotRecipe({
       transformOrigin: "var(--transform-origin)",
       _open: {
         animationStyle: "scale-fade-in",
-        animationDuration: "moderate",
+        animationDuration: "fast",
       },
       _closed: {
         animationStyle: "scale-fade-out",
