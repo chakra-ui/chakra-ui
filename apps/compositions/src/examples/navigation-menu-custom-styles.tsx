@@ -20,18 +20,14 @@ export const NavigationMenuCustomStyles = () => {
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Features</Text>
-                      <Text color="fg.muted">Everything in the box</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Integrations</Text>
-                      <Text color="fg.muted">Connect the tools you use</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
+                  {product.map((item) => (
+                    <NavigationMenu.Link key={item.title} href="#">
+                      <Stack gap="0.5">
+                        <Text fontWeight="medium">{item.title}</Text>
+                        <Text color="fg.muted">{item.description}</Text>
+                      </Stack>
+                    </NavigationMenu.Link>
+                  ))}
                 </Stack>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
@@ -58,3 +54,8 @@ export const NavigationMenuCustomStyles = () => {
     </Box>
   )
 }
+
+const product = [
+  { title: "Features", description: "Everything in the box" },
+  { title: "Integrations", description: "Connect the tools you use" },
+]

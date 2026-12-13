@@ -51,54 +51,19 @@ export const NavigationMenuWithMedia = () => {
                   </NavigationMenu.Link>
 
                   <Stack gap="0" flex="1">
-                    <NavigationMenu.Link href="#">
-                      <HStack gap="3" align="flex-start">
-                        <Square size="8" bg="bg.muted" borderRadius="l2">
-                          <LuChartLine />
-                        </Square>
-                        <Box>
-                          <Text fontWeight="medium">Insights</Text>
-                          <Text color="fg.muted">
-                            Dashboards for every team
-                          </Text>
-                        </Box>
-                      </HStack>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <HStack gap="3" align="flex-start">
-                        <Square size="8" bg="bg.muted" borderRadius="l2">
-                          <LuWorkflow />
-                        </Square>
-                        <Box>
-                          <Text fontWeight="medium">Automations</Text>
-                          <Text color="fg.muted">Run work on a schedule</Text>
-                        </Box>
-                      </HStack>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <HStack gap="3" align="flex-start">
-                        <Square size="8" bg="bg.muted" borderRadius="l2">
-                          <LuPlug />
-                        </Square>
-                        <Box>
-                          <Text fontWeight="medium">Integrations</Text>
-                          <Text color="fg.muted">Connect 200+ tools</Text>
-                        </Box>
-                      </HStack>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <HStack gap="3" align="flex-start">
-                        <Square size="8" bg="bg.muted" borderRadius="l2">
-                          <LuShieldCheck />
-                        </Square>
-                        <Box>
-                          <Text fontWeight="medium">Security</Text>
-                          <Text color="fg.muted">
-                            SSO, audit logs and roles
-                          </Text>
-                        </Box>
-                      </HStack>
-                    </NavigationMenu.Link>
+                    {features.map((item) => (
+                      <NavigationMenu.Link key={item.title} href="#">
+                        <HStack gap="3" align="flex-start">
+                          <Square size="8" bg="bg.muted" borderRadius="l2">
+                            <item.icon />
+                          </Square>
+                          <Box>
+                            <Text fontWeight="medium">{item.title}</Text>
+                            <Text color="fg.muted">{item.description}</Text>
+                          </Box>
+                        </HStack>
+                      </NavigationMenu.Link>
+                    ))}
                   </Stack>
                 </Flex>
               </NavigationMenu.Content>
@@ -110,36 +75,21 @@ export const NavigationMenuWithMedia = () => {
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <SimpleGrid columns={2} gap="1" width="lg">
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Image
-                        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=480&h=270&q=80"
-                        alt=""
-                        aspectRatio="16/9"
-                        borderRadius="l2"
-                        width="full"
-                      />
-                      <Text fontWeight="medium" mt="1">
-                        How Acme cut reporting time in half
-                      </Text>
-                      <Text color="fg.muted">Nov 28</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Image
-                        src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=480&h=270&q=80"
-                        alt=""
-                        aspectRatio="16/9"
-                        borderRadius="l2"
-                        width="full"
-                      />
-                      <Text fontWeight="medium" mt="1">
-                        Scaling support to 40 countries
-                      </Text>
-                      <Text color="fg.muted">Nov 12</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
+                  {stories.map((story) => (
+                    <NavigationMenu.Link key={story.title} href="#">
+                      <Stack gap="1">
+                        <Image
+                          src={story.image}
+                          alt=""
+                          aspectRatio="16/9"
+                          borderRadius="l2"
+                          width="full"
+                        />
+                        <Text fontWeight="medium">{story.title}</Text>
+                        <Text color="fg.muted">{story.date}</Text>
+                      </Stack>
+                    </NavigationMenu.Link>
+                  ))}
                 </SimpleGrid>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
@@ -157,3 +107,37 @@ export const NavigationMenuWithMedia = () => {
     </Box>
   )
 }
+
+const features = [
+  {
+    icon: LuChartLine,
+    title: "Insights",
+    description: "Dashboards for every team",
+  },
+  {
+    icon: LuWorkflow,
+    title: "Automations",
+    description: "Run work on a schedule",
+  },
+  { icon: LuPlug, title: "Integrations", description: "Connect 200+ tools" },
+  {
+    icon: LuShieldCheck,
+    title: "Security",
+    description: "SSO, audit logs and roles",
+  },
+]
+
+const stories = [
+  {
+    title: "How Acme cut reporting time in half",
+    date: "Nov 28",
+    image:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=480&h=270&q=80",
+  },
+  {
+    title: "Scaling support to 40 countries",
+    date: "Nov 12",
+    image:
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=480&h=270&q=80",
+  },
+]

@@ -21,21 +21,21 @@ export const NavigationMenuVertical = () => {
                   <Text px="3" color="fg.muted">
                     Active
                   </Text>
-                  <NavigationMenu.Link href="#">
-                    Website redesign
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">Mobile app</NavigationMenu.Link>
+                  {active.map((link) => (
+                    <NavigationMenu.Link key={link} href="#">
+                      {link}
+                    </NavigationMenu.Link>
+                  ))}
                 </Stack>
                 <Stack gap="0">
                   <Text px="3" color="fg.muted">
                     Archived
                   </Text>
-                  <NavigationMenu.Link href="#">
-                    Q3 campaign
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    Brand refresh
-                  </NavigationMenu.Link>
+                  {archived.map((link) => (
+                    <NavigationMenu.Link key={link} href="#">
+                      {link}
+                    </NavigationMenu.Link>
+                  ))}
                 </Stack>
               </SimpleGrid>
             </NavigationMenu.Content>
@@ -47,8 +47,11 @@ export const NavigationMenuVertical = () => {
             </NavigationMenu.Trigger>
             <NavigationMenu.Content>
               <Stack gap="0" width="2xs">
-                <NavigationMenu.Link href="#">Members</NavigationMenu.Link>
-                <NavigationMenu.Link href="#">Roles</NavigationMenu.Link>
+                {team.map((link) => (
+                  <NavigationMenu.Link key={link} href="#">
+                    {link}
+                  </NavigationMenu.Link>
+                ))}
               </Stack>
             </NavigationMenu.Content>
           </NavigationMenu.Item>
@@ -65,3 +68,9 @@ export const NavigationMenuVertical = () => {
     </Box>
   )
 }
+
+const active = ["Website redesign", "Mobile app"]
+
+const archived = ["Q3 campaign", "Brand refresh"]
+
+const team = ["Members", "Roles"]

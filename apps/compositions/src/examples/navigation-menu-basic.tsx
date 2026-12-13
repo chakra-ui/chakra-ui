@@ -25,32 +25,14 @@ export const NavigationMenuBasic = () => {
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <SimpleGrid columns={2} width="lg">
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Analytics</Text>
-                      <Text color="fg.muted">
-                        Track what matters to your team
-                      </Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Automations</Text>
-                      <Text color="fg.muted">Run work on a schedule</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Reports</Text>
-                      <Text color="fg.muted">Share results with anyone</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Integrations</Text>
-                      <Text color="fg.muted">Connect the tools you use</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
+                  {products.map((item) => (
+                    <NavigationMenu.Link key={item.title} href="#">
+                      <Stack gap="0.5">
+                        <Text fontWeight="medium">{item.title}</Text>
+                        <Text color="fg.muted">{item.description}</Text>
+                      </Stack>
+                    </NavigationMenu.Link>
+                  ))}
                 </SimpleGrid>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
@@ -61,24 +43,14 @@ export const NavigationMenuBasic = () => {
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Docs</Text>
-                      <Text color="fg.muted">Guides and API reference</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Blog</Text>
-                      <Text color="fg.muted">Product news and stories</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Changelog</Text>
-                      <Text color="fg.muted">See what shipped</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
+                  {resources.map((item) => (
+                    <NavigationMenu.Link key={item.title} href="#">
+                      <Stack gap="0.5">
+                        <Text fontWeight="medium">{item.title}</Text>
+                        <Text color="fg.muted">{item.description}</Text>
+                      </Stack>
+                    </NavigationMenu.Link>
+                  ))}
                 </Stack>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
@@ -103,3 +75,16 @@ export const NavigationMenuBasic = () => {
     </Box>
   )
 }
+
+const products = [
+  { title: "Analytics", description: "Track what matters to your team" },
+  { title: "Automations", description: "Run work on a schedule" },
+  { title: "Reports", description: "Share results with anyone" },
+  { title: "Integrations", description: "Connect the tools you use" },
+]
+
+const resources = [
+  { title: "Docs", description: "Guides and API reference" },
+  { title: "Blog", description: "Product news and stories" },
+  { title: "Changelog", description: "See what shipped" },
+]

@@ -27,75 +27,25 @@ export const NavigationMenuWithGroups = () => {
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <SimpleGrid columns={3} gap="2" width="lg">
-                  <Stack gap="1">
-                    <HStack
-                      px="3"
-                      gap="1.5"
-                      textStyle="xs"
-                      fontWeight="medium"
-                      color="fg.subtle"
-                    >
-                      <LuUsers />
-                      By team
-                    </HStack>
-                    <NavigationMenu.Link href="#">
-                      <Text>Engineering</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>Design</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>Marketing</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>Support</Text>
-                    </NavigationMenu.Link>
-                  </Stack>
-                  <Stack gap="1">
-                    <HStack
-                      px="3"
-                      gap="1.5"
-                      textStyle="xs"
-                      fontWeight="medium"
-                      color="fg.subtle"
-                    >
-                      <LuBuilding2 />
-                      By size
-                    </HStack>
-                    <NavigationMenu.Link href="#">
-                      <Text>Startups</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>Mid-market</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>Enterprise</Text>
-                    </NavigationMenu.Link>
-                  </Stack>
-                  <Stack gap="1">
-                    <HStack
-                      px="3"
-                      gap="1.5"
-                      textStyle="xs"
-                      fontWeight="medium"
-                      color="fg.subtle"
-                    >
-                      <LuFactory />
-                      By industry
-                    </HStack>
-                    <NavigationMenu.Link href="#">
-                      <Text>Fintech</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>Healthcare</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>Education</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>Retail</Text>
-                    </NavigationMenu.Link>
-                  </Stack>
+                  {groups.map((group) => (
+                    <Stack key={group.title} gap="1">
+                      <HStack
+                        px="3"
+                        gap="1.5"
+                        textStyle="xs"
+                        fontWeight="medium"
+                        color="fg.subtle"
+                      >
+                        <group.icon />
+                        {group.title}
+                      </HStack>
+                      {group.links.map((link) => (
+                        <NavigationMenu.Link key={link} href="#">
+                          <Text>{link}</Text>
+                        </NavigationMenu.Link>
+                      ))}
+                    </Stack>
+                  ))}
                 </SimpleGrid>
                 <Separator my="2" />
                 <Flex justify="space-between" align="center" px="3" py="1">
@@ -121,3 +71,21 @@ export const NavigationMenuWithGroups = () => {
     </Box>
   )
 }
+
+const groups = [
+  {
+    title: "By team",
+    icon: LuUsers,
+    links: ["Engineering", "Design", "Marketing", "Support"],
+  },
+  {
+    title: "By size",
+    icon: LuBuilding2,
+    links: ["Startups", "Mid-market", "Enterprise"],
+  },
+  {
+    title: "By industry",
+    icon: LuFactory,
+    links: ["Fintech", "Healthcare", "Education", "Retail"],
+  },
+]

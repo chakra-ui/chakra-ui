@@ -11,51 +11,20 @@ export const NavigationMenuWithIndicator = () => {
 
         <NavigationMenu.Root>
           <NavigationMenu.List>
-            <NavigationMenu.Item value="learn">
-              <NavigationMenu.Trigger>Learn</NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Text>Tutorials</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Courses</Text>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
-
-            <NavigationMenu.Item value="build">
-              <NavigationMenu.Trigger>Build</NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Text>Templates</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Examples</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>CLI</Text>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
-
-            <NavigationMenu.Item value="connect">
-              <NavigationMenu.Trigger>Connect</NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Text>Discord</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>GitHub</Text>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
-
+            {items.map((item) => (
+              <NavigationMenu.Item key={item.value} value={item.value}>
+                <NavigationMenu.Trigger>{item.label}</NavigationMenu.Trigger>
+                <NavigationMenu.Content>
+                  <Stack gap="0" width="2xs">
+                    {item.links.map((link) => (
+                      <NavigationMenu.Link key={link} href="#">
+                        <Text>{link}</Text>
+                      </NavigationMenu.Link>
+                    ))}
+                  </Stack>
+                </NavigationMenu.Content>
+              </NavigationMenu.Item>
+            ))}
             <NavigationMenu.Indicator />
           </NavigationMenu.List>
 
@@ -67,3 +36,9 @@ export const NavigationMenuWithIndicator = () => {
     </Box>
   )
 }
+
+const items = [
+  { value: "learn", label: "Learn", links: ["Tutorials", "Courses"] },
+  { value: "build", label: "Build", links: ["Templates", "Examples", "CLI"] },
+  { value: "connect", label: "Connect", links: ["Discord", "GitHub"] },
+]

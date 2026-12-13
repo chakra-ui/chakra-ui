@@ -11,40 +11,22 @@ export const NavigationMenuClickToOpen = () => {
 
         <NavigationMenu.Root disableHoverTrigger>
           <NavigationMenu.List>
-            <NavigationMenu.Item value="projects">
-              <NavigationMenu.Trigger>
-                Projects <NavigationMenu.TriggerIndicator />
-              </NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Text>All projects</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Archived</Text>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
-
-            <NavigationMenu.Item value="team">
-              <NavigationMenu.Trigger>
-                Team <NavigationMenu.TriggerIndicator />
-              </NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Text>Members</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Roles</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Invites</Text>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
+            {items.map((item) => (
+              <NavigationMenu.Item key={item.value} value={item.value}>
+                <NavigationMenu.Trigger>
+                  {item.label} <NavigationMenu.TriggerIndicator />
+                </NavigationMenu.Trigger>
+                <NavigationMenu.Content>
+                  <Stack gap="0" width="2xs">
+                    {item.links.map((link) => (
+                      <NavigationMenu.Link key={link} href="#">
+                        <Text>{link}</Text>
+                      </NavigationMenu.Link>
+                    ))}
+                  </Stack>
+                </NavigationMenu.Content>
+              </NavigationMenu.Item>
+            ))}
           </NavigationMenu.List>
 
           <NavigationMenu.ViewportPositioner align="start">
@@ -55,3 +37,8 @@ export const NavigationMenuClickToOpen = () => {
     </Box>
   )
 }
+
+const items = [
+  { value: "projects", label: "Projects", links: ["All projects", "Archived"] },
+  { value: "team", label: "Team", links: ["Members", "Roles", "Invites"] },
+]

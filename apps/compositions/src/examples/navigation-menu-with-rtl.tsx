@@ -19,41 +19,22 @@ export const NavigationMenuWithRtl = () => {
 
           <NavigationMenu.Root>
             <NavigationMenu.List>
-              <NavigationMenu.Item value="products">
-                <NavigationMenu.Trigger>
-                  المنتجات <NavigationMenu.TriggerIndicator />
-                </NavigationMenu.Trigger>
-                <NavigationMenu.Content>
-                  <Stack gap="0" width="3xs">
-                    <NavigationMenu.Link href="#">
-                      <Text>التحليلات</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>التقارير</Text>
-                    </NavigationMenu.Link>
-                  </Stack>
-                </NavigationMenu.Content>
-              </NavigationMenu.Item>
-
-              <NavigationMenu.Item value="company">
-                <NavigationMenu.Trigger>
-                  الشركة <NavigationMenu.TriggerIndicator />
-                </NavigationMenu.Trigger>
-                <NavigationMenu.Content>
-                  <Stack gap="0" width="3xs">
-                    <NavigationMenu.Link href="#">
-                      <Text>من نحن</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>الوظائف</Text>
-                    </NavigationMenu.Link>
-                    <NavigationMenu.Link href="#">
-                      <Text>تواصل</Text>
-                    </NavigationMenu.Link>
-                  </Stack>
-                </NavigationMenu.Content>
-              </NavigationMenu.Item>
-
+              {items.map((item) => (
+                <NavigationMenu.Item key={item.value} value={item.value}>
+                  <NavigationMenu.Trigger>
+                    {item.label} <NavigationMenu.TriggerIndicator />
+                  </NavigationMenu.Trigger>
+                  <NavigationMenu.Content>
+                    <Stack gap="0" width="3xs">
+                      {item.links.map((link) => (
+                        <NavigationMenu.Link key={link} href="#">
+                          <Text>{link}</Text>
+                        </NavigationMenu.Link>
+                      ))}
+                    </Stack>
+                  </NavigationMenu.Content>
+                </NavigationMenu.Item>
+              ))}
               <NavigationMenu.Indicator />
             </NavigationMenu.List>
 
@@ -66,3 +47,8 @@ export const NavigationMenuWithRtl = () => {
     </LocaleProvider>
   )
 }
+
+const items = [
+  { value: "products", label: "المنتجات", links: ["التحليلات", "التقارير"] },
+  { value: "company", label: "الشركة", links: ["من نحن", "الوظائف", "تواصل"] },
+]

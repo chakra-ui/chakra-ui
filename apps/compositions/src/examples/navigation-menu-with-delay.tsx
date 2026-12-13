@@ -11,43 +11,22 @@ export const NavigationMenuWithDelay = () => {
 
         <NavigationMenu.Root openDelay={0} closeDelay={600}>
           <NavigationMenu.List>
-            <NavigationMenu.Item value="shop">
-              <NavigationMenu.Trigger>
-                Shop <NavigationMenu.TriggerIndicator />
-              </NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Text>New arrivals</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Best sellers</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Gift cards</Text>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
-
-            <NavigationMenu.Item value="help">
-              <NavigationMenu.Trigger>
-                Help <NavigationMenu.TriggerIndicator />
-              </NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Text>Shipping</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Returns</Text>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Text>Contact us</Text>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
+            {items.map((item) => (
+              <NavigationMenu.Item key={item.value} value={item.value}>
+                <NavigationMenu.Trigger>
+                  {item.label} <NavigationMenu.TriggerIndicator />
+                </NavigationMenu.Trigger>
+                <NavigationMenu.Content>
+                  <Stack gap="0" width="2xs">
+                    {item.links.map((link) => (
+                      <NavigationMenu.Link key={link} href="#">
+                        <Text>{link}</Text>
+                      </NavigationMenu.Link>
+                    ))}
+                  </Stack>
+                </NavigationMenu.Content>
+              </NavigationMenu.Item>
+            ))}
           </NavigationMenu.List>
 
           <NavigationMenu.ViewportPositioner align="start">
@@ -58,3 +37,16 @@ export const NavigationMenuWithDelay = () => {
     </Box>
   )
 }
+
+const items = [
+  {
+    value: "shop",
+    label: "Shop",
+    links: ["New arrivals", "Best sellers", "Gift cards"],
+  },
+  {
+    value: "help",
+    label: "Help",
+    links: ["Shipping", "Returns", "Contact us"],
+  },
+]

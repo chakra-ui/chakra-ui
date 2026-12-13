@@ -11,51 +11,25 @@ export const NavigationMenuWithDefaultValue = () => {
 
         <NavigationMenu.Root defaultValue="features">
           <NavigationMenu.List>
-            <NavigationMenu.Item value="features">
-              <NavigationMenu.Trigger>
-                Features <NavigationMenu.TriggerIndicator />
-              </NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Dashboards</Text>
-                      <Text color="fg.muted">
-                        See every metric in one place
-                      </Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Alerts</Text>
-                      <Text color="fg.muted">Know when numbers move</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
-
-            <NavigationMenu.Item value="company">
-              <NavigationMenu.Trigger>
-                Company <NavigationMenu.TriggerIndicator />
-              </NavigationMenu.Trigger>
-              <NavigationMenu.Content>
-                <Stack gap="0" width="2xs">
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">About</Text>
-                      <Text color="fg.muted">Who we are</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                  <NavigationMenu.Link href="#">
-                    <Stack gap="0.5">
-                      <Text fontWeight="medium">Careers</Text>
-                      <Text color="fg.muted">We're hiring</Text>
-                    </Stack>
-                  </NavigationMenu.Link>
-                </Stack>
-              </NavigationMenu.Content>
-            </NavigationMenu.Item>
+            {items.map((item) => (
+              <NavigationMenu.Item key={item.value} value={item.value}>
+                <NavigationMenu.Trigger>
+                  {item.label} <NavigationMenu.TriggerIndicator />
+                </NavigationMenu.Trigger>
+                <NavigationMenu.Content>
+                  <Stack gap="0" width="2xs">
+                    {item.links.map((link) => (
+                      <NavigationMenu.Link key={link.title} href="#">
+                        <Stack gap="0.5">
+                          <Text fontWeight="medium">{link.title}</Text>
+                          <Text color="fg.muted">{link.description}</Text>
+                        </Stack>
+                      </NavigationMenu.Link>
+                    ))}
+                  </Stack>
+                </NavigationMenu.Content>
+              </NavigationMenu.Item>
+            ))}
           </NavigationMenu.List>
 
           <NavigationMenu.ViewportPositioner align="start">
@@ -66,3 +40,22 @@ export const NavigationMenuWithDefaultValue = () => {
     </Box>
   )
 }
+
+const items = [
+  {
+    value: "features",
+    label: "Features",
+    links: [
+      { title: "Dashboards", description: "See every metric in one place" },
+      { title: "Alerts", description: "Know when numbers move" },
+    ],
+  },
+  {
+    value: "company",
+    label: "Company",
+    links: [
+      { title: "About", description: "Who we are" },
+      { title: "Careers", description: "We're hiring" },
+    ],
+  },
+]
