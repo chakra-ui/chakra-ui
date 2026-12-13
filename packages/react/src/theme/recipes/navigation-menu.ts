@@ -6,6 +6,7 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
   slots: navigationMenuAnatomy.keys(),
   base: {
     root: {
+      "--navigation-menu-bg": "colors.bg.panel",
       "--navigation-menu-z-index": "zIndex.dropdown",
       "--navigation-menu-gap": "spacing.2",
       position: "relative",
@@ -59,13 +60,11 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
     },
     link: {
       display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      alignItems: "flex-start",
-      gap: "0.5",
+      alignItems: "center",
+      gap: "2",
       minH: "9",
       px: "3",
-      py: "2",
+      py: "1.5",
       textStyle: "sm",
       fontWeight: "medium",
       borderRadius: "l2",
@@ -80,7 +79,7 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       _disabled: { layerStyle: "disabled" },
     },
     content: {
-      bg: "bg.panel",
+      bg: "var(--navigation-menu-bg)",
       borderRadius: "l3",
       boxShadow: "lg",
       outline: "0",
@@ -90,7 +89,7 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       width: "max-content",
       top: "calc(100% + var(--navigation-menu-gap))",
       insetStart: "0",
-      zIndex: "var(--navigation-menu-z-index)",
+      zIndex: "calc(var(--navigation-menu-z-index) + var(--layer-index, 0))",
       _open: { animationStyle: "slide-fade-in", animationDuration: "fast" },
       _closed: {
         animationStyle: "slide-fade-out",
@@ -136,14 +135,14 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       top: "100%",
       left: "0",
       pointerEvents: "none",
-      zIndex: "var(--navigation-menu-z-index)",
+      zIndex: "calc(var(--navigation-menu-z-index) + var(--layer-index, 0))",
       _vertical: {
         top: "0",
         left: "100%",
       },
     },
     viewport: {
-      bg: "bg.panel",
+      bg: "var(--navigation-menu-bg)",
       borderRadius: "l3",
       boxShadow: "lg",
       outline: "0",
@@ -183,6 +182,18 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       transitionTimingFunction: "ease-out",
       _open: { animationName: "fade-in", animationDuration: "fast" },
       _closed: { animationName: "fade-out", animationDuration: "faster" },
+    },
+    itemIndicator: {
+      bg: "colorPalette.solid",
+      borderRadius: "full",
+      _horizontal: { height: "0.5", width: "full" },
+      _vertical: { width: "0.5", height: "full" },
+    },
+    arrow: {
+      boxSize: "2.5",
+      bg: "var(--navigation-menu-bg)",
+      rotate: "45deg",
+      borderTopLeftRadius: "l1",
     },
   },
 })

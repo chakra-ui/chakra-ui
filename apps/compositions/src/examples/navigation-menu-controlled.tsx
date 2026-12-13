@@ -26,12 +26,18 @@ export const NavigationMenuControlled = () => {
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Dashboards</Text>
-                    <Text color="fg.muted">See every metric in one place</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Dashboards</Text>
+                      <Text color="fg.muted">
+                        See every metric in one place
+                      </Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Alerts</Text>
-                    <Text color="fg.muted">Know when numbers move</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Alerts</Text>
+                      <Text color="fg.muted">Know when numbers move</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                 </Stack>
               </NavigationMenu.Content>
@@ -44,12 +50,16 @@ export const NavigationMenuControlled = () => {
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">About</Text>
-                    <Text color="fg.muted">Who we are</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">About</Text>
+                      <Text color="fg.muted">Who we are</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Careers</Text>
-                    <Text color="fg.muted">We're hiring</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Careers</Text>
+                      <Text color="fg.muted">We're hiring</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                 </Stack>
               </NavigationMenu.Content>

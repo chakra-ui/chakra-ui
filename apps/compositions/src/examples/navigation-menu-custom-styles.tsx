@@ -21,12 +21,16 @@ export const NavigationMenuCustomStyles = () => {
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Features</Text>
-                    <Text color="fg.muted">Everything in the box</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Features</Text>
+                      <Text color="fg.muted">Everything in the box</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Integrations</Text>
-                    <Text color="fg.muted">Connect the tools you use</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Integrations</Text>
+                      <Text color="fg.muted">Connect the tools you use</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                 </Stack>
               </NavigationMenu.Content>

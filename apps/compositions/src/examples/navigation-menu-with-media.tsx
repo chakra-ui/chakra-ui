@@ -30,22 +30,24 @@ export const NavigationMenuWithMedia = () => {
               <NavigationMenu.Content>
                 <Flex gap="3" width="lg">
                   <NavigationMenu.Link href="#" flex="1" p="2">
-                    <Image
-                      src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&h=400&q=80"
-                      alt=""
-                      aspectRatio="16/10"
-                      borderRadius="l2"
-                      width="full"
-                    />
-                    <HStack mt="2">
-                      <Text fontWeight="medium">Workflows 2.0</Text>
-                      <Badge colorPalette="teal" size="sm">
-                        New
-                      </Badge>
-                    </HStack>
-                    <Text color="fg.muted">
-                      Build multi-step automations with a visual editor.
-                    </Text>
+                    <Stack gap="0.5">
+                      <Image
+                        src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&h=400&q=80"
+                        alt=""
+                        aspectRatio="16/10"
+                        borderRadius="l2"
+                        width="full"
+                      />
+                      <HStack mt="2">
+                        <Text fontWeight="medium">Workflows 2.0</Text>
+                        <Badge colorPalette="teal" size="sm">
+                          New
+                        </Badge>
+                      </HStack>
+                      <Text color="fg.muted">
+                        Build multi-step automations with a visual editor.
+                      </Text>
+                    </Stack>
                   </NavigationMenu.Link>
 
                   <Stack gap="0" flex="1">
@@ -109,30 +111,34 @@ export const NavigationMenuWithMedia = () => {
               <NavigationMenu.Content>
                 <SimpleGrid columns={2} gap="1" width="lg">
                   <NavigationMenu.Link href="#">
-                    <Image
-                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=480&h=270&q=80"
-                      alt=""
-                      aspectRatio="16/9"
-                      borderRadius="l2"
-                      width="full"
-                    />
-                    <Text fontWeight="medium" mt="1">
-                      How Acme cut reporting time in half
-                    </Text>
-                    <Text color="fg.muted">Nov 28</Text>
+                    <Stack gap="0.5">
+                      <Image
+                        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=480&h=270&q=80"
+                        alt=""
+                        aspectRatio="16/9"
+                        borderRadius="l2"
+                        width="full"
+                      />
+                      <Text fontWeight="medium" mt="1">
+                        How Acme cut reporting time in half
+                      </Text>
+                      <Text color="fg.muted">Nov 28</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Image
-                      src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=480&h=270&q=80"
-                      alt=""
-                      aspectRatio="16/9"
-                      borderRadius="l2"
-                      width="full"
-                    />
-                    <Text fontWeight="medium" mt="1">
-                      Scaling support to 40 countries
-                    </Text>
-                    <Text color="fg.muted">Nov 12</Text>
+                    <Stack gap="0.5">
+                      <Image
+                        src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=480&h=270&q=80"
+                        alt=""
+                        aspectRatio="16/9"
+                        borderRadius="l2"
+                        width="full"
+                      />
+                      <Text fontWeight="medium" mt="1">
+                        Scaling support to 40 countries
+                      </Text>
+                      <Text color="fg.muted">Nov 12</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                 </SimpleGrid>
               </NavigationMenu.Content>

@@ -26,22 +26,30 @@ export const NavigationMenuBasic = () => {
               <NavigationMenu.Content>
                 <SimpleGrid columns={2} width="lg">
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Analytics</Text>
-                    <Text color="fg.muted">
-                      Track what matters to your team
-                    </Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Analytics</Text>
+                      <Text color="fg.muted">
+                        Track what matters to your team
+                      </Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Automations</Text>
-                    <Text color="fg.muted">Run work on a schedule</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Automations</Text>
+                      <Text color="fg.muted">Run work on a schedule</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Reports</Text>
-                    <Text color="fg.muted">Share results with anyone</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Reports</Text>
+                      <Text color="fg.muted">Share results with anyone</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Integrations</Text>
-                    <Text color="fg.muted">Connect the tools you use</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Integrations</Text>
+                      <Text color="fg.muted">Connect the tools you use</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                 </SimpleGrid>
               </NavigationMenu.Content>
@@ -54,16 +62,22 @@ export const NavigationMenuBasic = () => {
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Docs</Text>
-                    <Text color="fg.muted">Guides and API reference</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Docs</Text>
+                      <Text color="fg.muted">Guides and API reference</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Blog</Text>
-                    <Text color="fg.muted">Product news and stories</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Blog</Text>
+                      <Text color="fg.muted">Product news and stories</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                   <NavigationMenu.Link href="#">
-                    <Text fontWeight="medium">Changelog</Text>
-                    <Text color="fg.muted">See what shipped</Text>
+                    <Stack gap="0.5">
+                      <Text fontWeight="medium">Changelog</Text>
+                      <Text color="fg.muted">See what shipped</Text>
+                    </Stack>
                   </NavigationMenu.Link>
                 </Stack>
               </NavigationMenu.Content>
