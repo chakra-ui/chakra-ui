@@ -1,52 +1,77 @@
-import { Box, NavigationMenu, SimpleGrid, Text } from "@chakra-ui/react"
-import { LuChevronDown } from "react-icons/lu"
+import {
+  Box,
+  Button,
+  HStack,
+  NavigationMenu,
+  SimpleGrid,
+  Stack,
+  Text,
+} from "@chakra-ui/react"
+import { ChakraLogo } from "compositions/lib/chakra-logo"
 
 export const NavigationMenuBasic = () => {
   return (
-    <Box minH="sm">
-      <NavigationMenu.Root>
-        <NavigationMenu.List>
-          <NavigationMenu.Item value="products">
-            <NavigationMenu.Trigger>
-              Products <LuChevronDown />
-            </NavigationMenu.Trigger>
-            <NavigationMenu.Content>
-              <SimpleGrid columns={2} width="lg">
-                {products.map((item) => (
-                  <NavigationMenu.Link key={item.title} href="#">
-                    <Text fontWeight="medium">{item.title}</Text>
-                    <Text color="fg.muted">{item.description}</Text>
-                  </NavigationMenu.Link>
-                ))}
-              </SimpleGrid>
-            </NavigationMenu.Content>
-          </NavigationMenu.Item>
+    <Box minH="64">
+      <HStack as="header" gap="6">
+        <HStack gap="1.5" fontWeight="semibold">
+          <ChakraLogo /> Chakra UI
+        </HStack>
 
-          <NavigationMenu.Item value="resources">
-            <NavigationMenu.Trigger>
-              Resources <LuChevronDown />
-            </NavigationMenu.Trigger>
-            <NavigationMenu.Content>
-              <SimpleGrid columns={1} width="2xs">
-                {resources.map((item) => (
-                  <NavigationMenu.Link key={item.title} href="#">
-                    <Text fontWeight="medium">{item.title}</Text>
-                    <Text color="fg.muted">{item.description}</Text>
-                  </NavigationMenu.Link>
-                ))}
-              </SimpleGrid>
-            </NavigationMenu.Content>
-          </NavigationMenu.Item>
+        <NavigationMenu.Root>
+          <NavigationMenu.List>
+            <NavigationMenu.Item value="products">
+              <NavigationMenu.Trigger>
+                Products <NavigationMenu.TriggerIndicator />
+              </NavigationMenu.Trigger>
+              <NavigationMenu.Content>
+                <SimpleGrid columns={2} width="lg">
+                  {products.map((item) => (
+                    <NavigationMenu.Link key={item.title} href="#">
+                      <Stack gap="0.5">
+                        <Text fontWeight="medium">{item.title}</Text>
+                        <Text color="fg.muted">{item.description}</Text>
+                      </Stack>
+                    </NavigationMenu.Link>
+                  ))}
+                </SimpleGrid>
+              </NavigationMenu.Content>
+            </NavigationMenu.Item>
 
-          <NavigationMenu.Item value="pricing">
-            <NavigationMenu.Link href="#">Pricing</NavigationMenu.Link>
-          </NavigationMenu.Item>
-        </NavigationMenu.List>
+            <NavigationMenu.Item value="resources">
+              <NavigationMenu.Trigger>
+                Resources <NavigationMenu.TriggerIndicator />
+              </NavigationMenu.Trigger>
+              <NavigationMenu.Content>
+                <Stack gap="0" width="2xs">
+                  {resources.map((item) => (
+                    <NavigationMenu.Link key={item.title} href="#">
+                      <Stack gap="0.5">
+                        <Text fontWeight="medium">{item.title}</Text>
+                        <Text color="fg.muted">{item.description}</Text>
+                      </Stack>
+                    </NavigationMenu.Link>
+                  ))}
+                </Stack>
+              </NavigationMenu.Content>
+            </NavigationMenu.Item>
 
-        <NavigationMenu.ViewportPositioner align="start">
-          <NavigationMenu.Viewport />
-        </NavigationMenu.ViewportPositioner>
-      </NavigationMenu.Root>
+            <NavigationMenu.Item value="pricing">
+              <NavigationMenu.Link href="#">Pricing</NavigationMenu.Link>
+            </NavigationMenu.Item>
+          </NavigationMenu.List>
+
+          <NavigationMenu.ViewportPositioner align="start">
+            <NavigationMenu.Viewport />
+          </NavigationMenu.ViewportPositioner>
+        </NavigationMenu.Root>
+
+        <HStack gap="2" ms="auto">
+          <Button size="sm" variant="ghost">
+            Sign in
+          </Button>
+          <Button size="sm">Get started</Button>
+        </HStack>
+      </HStack>
     </Box>
   )
 }

@@ -1,70 +1,118 @@
 "use client"
 
 import {
+  AbsoluteCenter,
   Badge,
   Button,
   Card,
   HStack,
-  type TourStep,
-  VStack,
+  ProgressCircle,
+  SimpleGrid,
+  Stat,
+  Switch,
+  Text,
   useTour,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
-import { LuSparkles } from "react-icons/lu"
+import { useRef } from "react"
 
 export const TourWithSpotlight = () => {
+  const ref = useRef<HTMLDivElement>(null)
+  const target = (id: string) => () =>
+    ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
+
   const tour = useTour({
-    steps,
-    spotlightOffset: { x: 16, y: 16 },
-    spotlightRadius: 24,
+    spotlightOffset: { x: 8, y: 8 },
+    spotlightRadius: 48,
+    steps: [
+      {
+        id: "requests",
+        type: "tooltip",
+        target: target("requests"),
+        title: "Watch your usage",
+        description: "You've used 77% of this month's requests.",
+        actions: [{ label: "Next", action: "next" }],
+      },
+      {
+        id: "top-up",
+        type: "tooltip",
+        backdrop: false,
+        target: target("top-up"),
+        title: "New: auto top-up",
+        description: "Add credits before you run out.",
+        actions: [{ label: "Got it", action: "dismiss" }],
+      },
+    ],
   })
 
   return (
-    <VStack gap="6" alignItems="flex-start">
-      <Button size="sm" onClick={() => tour.start()}>
-        Start Tour
-      </Button>
-      <Card.Root id="spotlight-card" size="sm" maxW="xs">
-        <Card.Body>
-          <Card.Title>Usage this month</Card.Title>
-          <Card.Description>1,284 requests of 5,000</Card.Description>
-        </Card.Body>
-      </Card.Root>
-      <HStack>
-        <Button variant="outline" size="sm">
-          Inbox
+    <Card.Root ref={ref}>
+      <Card.Header flexDirection="row" justifyContent="space-between">
+        <Card.Title>Billing</Card.Title>
+        <Button size="sm" variant="outline" onClick={() => tour.start()}>
+          Take the tour
         </Button>
-        <Button id="spotlight-ai" variant="outline" size="sm">
-          <LuSparkles /> Ask AI
-          <Badge size="xs" colorPalette="purple" variant="solid">
-            New
-          </Badge>
-        </Button>
-      </HStack>
+      </Card.Header>
+      <Card.Body gap="6">
+        <SimpleGrid columns={{ base: 1, md: 3 }} gap="6">
+          {meters.map((meter) => (
+            <HStack key={meter.id} gap="4">
+              <ProgressCircle.Root
+                data-tour={meter.id}
+                size="lg"
+                value={meter.value}
+                colorPalette={meter.color}
+              >
+                <ProgressCircle.Circle>
+                  <ProgressCircle.Track />
+                  <ProgressCircle.Range />
+                </ProgressCircle.Circle>
+                <AbsoluteCenter>
+                  <ProgressCircle.ValueText />
+                </AbsoluteCenter>
+              </ProgressCircle.Root>
+              <Stat.Root>
+                <Stat.Label>{meter.label}</Stat.Label>
+                <Stat.ValueText>{meter.used}</Stat.ValueText>
+              </Stat.Root>
+            </HStack>
+          ))}
+        </SimpleGrid>
+        <HStack justify="space-between" borderTopWidth="1px" pt="4">
+          <Text>
+            Pro plan · $29/month{" "}
+            <Text as="span" color="fg.muted">
+              · Renews January 1
+            </Text>
+          </Text>
+          <Switch.Root data-tour="top-up">
+            <Switch.HiddenInput />
+            <Switch.Control />
+            <Switch.Label>
+              Auto top-up <Badge colorPalette="purple">New</Badge>
+            </Switch.Label>
+          </Switch.Root>
+        </HStack>
+      </Card.Body>
       <Tour tour={tour} />
-    </VStack>
+    </Card.Root>
   )
 }
 
-const steps: TourStep[] = [
+const meters = [
   {
-    id: "card",
-    type: "tooltip",
-    placement: "right",
-    target: () => document.querySelector<HTMLElement>("#spotlight-card"),
-    title: "Roomier spotlight",
-    description:
-      "spotlightOffset adds space around the target and spotlightRadius rounds the cutout.",
-    actions: [{ label: "Next", action: "next" }],
+    id: "requests",
+    label: "API requests",
+    used: "3,840 / 5,000",
+    value: 77,
+    color: "orange",
   },
   {
-    id: "ai",
-    type: "tooltip",
-    backdrop: false,
-    target: () => document.querySelector<HTMLElement>("#spotlight-ai"),
-    title: "Ask AI is here",
-    description:
-      "This step has no backdrop, so the rest of the page stays visible.",
-    actions: [{ label: "Got it", action: "dismiss" }],
+    id: "storage",
+    label: "Storage",
+    used: "12 / 50 GB",
+    value: 24,
+    color: "teal",
   },
+  { id: "seats", label: "Seats", used: "8 / 10", value: 80, color: "purple" },
 ]

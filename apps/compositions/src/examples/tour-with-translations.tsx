@@ -2,66 +2,74 @@
 
 import {
   Button,
+  Card,
   HStack,
   LocaleProvider,
-  type TourStep,
-  VStack,
+  Stat,
   useTour,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
+import { useRef } from "react"
 
 export const TourWithTranslations = () => (
   <LocaleProvider locale="ar-AE">
-    <Demo />
+    <BankApp />
   </LocaleProvider>
 )
 
-// useTour reads the direction from LocaleProvider, so call it inside one
-const Demo = () => {
+const BankApp = () => {
+  const ref = useRef<HTMLDivElement>(null)
+  const target = (id: string) => () =>
+    ref.current?.querySelector<HTMLElement>(`[data-tour="${id}"]`) ?? null
+
   const tour = useTour({
-    steps,
     translations: {
       progressText: ({ current, total }) => `${current + 1} من ${total}`,
       close: "إغلاق الجولة",
     },
+    steps: [
+      {
+        id: "balance",
+        type: "tooltip",
+        target: target("balance"),
+        title: "رصيدك",
+        description: "يتحدث رصيدك فور وصول أي دفعة.",
+        actions: [{ label: "التالي", action: "next" }],
+      },
+      {
+        id: "transfer",
+        type: "tooltip",
+        target: target("transfer"),
+        title: "تحويل الأموال",
+        description: "أرسل المال إلى أي حساب في ثوانٍ.",
+        actions: [
+          { label: "السابق", action: "prev" },
+          { label: "تم", action: "dismiss" },
+        ],
+      },
+    ],
   })
 
   return (
-    <VStack gap="4" alignItems="flex-start" dir="rtl">
-      <Button size="sm" onClick={() => tour.start()}>
-        ابدأ الجولة
-      </Button>
-      <HStack gap="3">
-        <Button id="rtl-inbox" variant="outline" size="sm">
-          البريد
+    <Card.Root ref={ref} dir="rtl">
+      <Card.Header flexDirection="row" justifyContent="space-between">
+        <Card.Title>الحساب الجاري</Card.Title>
+        <Button size="sm" variant="outline" onClick={() => tour.start()}>
+          ابدأ الجولة
         </Button>
-        <Button id="rtl-settings" variant="outline" size="sm">
-          الإعدادات
-        </Button>
-      </HStack>
+      </Card.Header>
+      <Card.Body>
+        <HStack justify="space-between">
+          <Stat.Root data-tour="balance">
+            <Stat.Label>الرصيد المتاح</Stat.Label>
+            <Stat.ValueText>٢٤٬٨٥٠ د.إ</Stat.ValueText>
+          </Stat.Root>
+          <Button size="sm" data-tour="transfer">
+            تحويل
+          </Button>
+        </HStack>
+      </Card.Body>
       <Tour tour={tour} />
-    </VStack>
+    </Card.Root>
   )
 }
-
-const steps: TourStep[] = [
-  {
-    id: "inbox",
-    type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#rtl-inbox"),
-    title: "البريد الوارد",
-    description: "تجد هنا كل رسائلك الجديدة.",
-    actions: [{ label: "التالي", action: "next" }],
-  },
-  {
-    id: "settings",
-    type: "tooltip",
-    target: () => document.querySelector<HTMLElement>("#rtl-settings"),
-    title: "الإعدادات",
-    description: "غيّر تفضيلاتك من هنا.",
-    actions: [
-      { label: "السابق", action: "prev" },
-      { label: "تم", action: "dismiss" },
-    ],
-  },
-]

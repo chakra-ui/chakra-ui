@@ -166,4 +166,73 @@ describe("NavigationMenu", () => {
     expect(base.viewport.width).toBe("var(--viewport-width)")
     expect(base.indicator.left).toBe("0")
   })
+
+  test("trigger indicator follows its own item's open state", async () => {
+    const { user } = render(
+      <NavigationMenu.Root disableHoverTrigger>
+        <NavigationMenu.List>
+          <NavigationMenu.Item value="products">
+            <NavigationMenu.Trigger>
+              Products <NavigationMenu.TriggerIndicator data-testid="a" />
+            </NavigationMenu.Trigger>
+            <NavigationMenu.Content>Analytics</NavigationMenu.Content>
+          </NavigationMenu.Item>
+          <NavigationMenu.Item value="resources">
+            <NavigationMenu.Trigger>
+              Resources <NavigationMenu.TriggerIndicator data-testid="b" />
+            </NavigationMenu.Trigger>
+            <NavigationMenu.Content>Docs</NavigationMenu.Content>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+      </NavigationMenu.Root>,
+    )
+    expect(screen.getByTestId("a")).toHaveAttribute("data-state", "closed")
+    expect(screen.getByTestId("a")).toHaveAttribute(
+      "data-orientation",
+      "horizontal",
+    )
+
+    await user.click(trigger("Products"))
+    await waitFor(() =>
+      expect(screen.getByTestId("a")).toHaveAttribute("data-state", "open"),
+    )
+    expect(screen.getByTestId("b")).toHaveAttribute("data-state", "closed")
+  })
+
+  test("trigger indicator takes the root orientation", () => {
+    render(
+      <NavigationMenu.Root orientation="vertical">
+        <NavigationMenu.List>
+          <NavigationMenu.Item value="products">
+            <NavigationMenu.Trigger>
+              Products <NavigationMenu.TriggerIndicator data-testid="a" />
+            </NavigationMenu.Trigger>
+          </NavigationMenu.Item>
+        </NavigationMenu.List>
+      </NavigationMenu.Root>,
+    )
+    expect(screen.getByTestId("a")).toHaveAttribute(
+      "data-orientation",
+      "vertical",
+    )
+  })
+
+  test("marks content inside the viewport", async () => {
+    const { user, unmount } = render(<Demo disableHoverTrigger />)
+    await user.click(trigger("Products"))
+    const inViewport = (await screen.findByText("Analytics")).closest(
+      "[data-part=content]",
+    )
+    expect(inViewport).toHaveAttribute("data-viewport")
+    unmount()
+
+    const { user: user2 } = render(
+      <Demo disableHoverTrigger viewport={false} />,
+    )
+    await user2.click(trigger("Products"))
+    const standalone = (await screen.findByText("Analytics")).closest(
+      "[data-part=content]",
+    )
+    expect(standalone).not.toHaveAttribute("data-viewport")
+  })
 })

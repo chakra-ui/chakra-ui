@@ -894,7 +894,7 @@ export type MenuVariantMap = {
 
 // NavigationMenu
 
-export type NavigationMenuSlot = "root" | "viewportPositioner" | "viewport" | "trigger" | "content" | "list" | "item" | "link" | "indicator" | "itemIndicator" | "arrow"
+export type NavigationMenuSlot = "root" | "viewportPositioner" | "viewport" | "trigger" | "content" | "list" | "item" | "link" | "indicator" | "itemIndicator" | "arrow" | "triggerIndicator"
 
 export interface NavigationMenuVariant {}
 
