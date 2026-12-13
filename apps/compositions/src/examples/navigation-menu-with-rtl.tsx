@@ -7,7 +7,6 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { ChakraLogo } from "compositions/lib/chakra-logo"
-import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuWithRtl = () => {
   return (
@@ -22,7 +21,7 @@ export const NavigationMenuWithRtl = () => {
             <NavigationMenu.List>
               <NavigationMenu.Item value="products">
                 <NavigationMenu.Trigger>
-                  المنتجات <LuChevronDown />
+                  المنتجات <NavigationMenu.TriggerIndicator />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content>
                   <Stack gap="0" width="3xs">
@@ -38,7 +37,7 @@ export const NavigationMenuWithRtl = () => {
 
               <NavigationMenu.Item value="company">
                 <NavigationMenu.Trigger>
-                  الشركة <LuChevronDown />
+                  الشركة <NavigationMenu.TriggerIndicator />
                 </NavigationMenu.Trigger>
                 <NavigationMenu.Content>
                   <Stack gap="0" width="3xs">

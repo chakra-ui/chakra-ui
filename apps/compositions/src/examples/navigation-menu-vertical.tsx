@@ -1,5 +1,4 @@
 import { Box, NavigationMenu, SimpleGrid, Stack, Text } from "@chakra-ui/react"
-import { LuChevronRight } from "react-icons/lu"
 
 export const NavigationMenuVertical = () => {
   return (
@@ -13,8 +12,8 @@ export const NavigationMenuVertical = () => {
           </NavigationMenu.Item>
 
           <NavigationMenu.Item value="projects">
-            <NavigationMenu.Trigger justifyContent="space-between">
-              Projects <LuChevronRight />
+            <NavigationMenu.Trigger>
+              Projects <NavigationMenu.TriggerIndicator />
             </NavigationMenu.Trigger>
             <NavigationMenu.Content>
               <SimpleGrid columns={2} gap="4" width="md">
@@ -43,8 +42,8 @@ export const NavigationMenuVertical = () => {
           </NavigationMenu.Item>
 
           <NavigationMenu.Item value="team">
-            <NavigationMenu.Trigger justifyContent="space-between">
-              Team <LuChevronRight />
+            <NavigationMenu.Trigger>
+              Team <NavigationMenu.TriggerIndicator />
             </NavigationMenu.Trigger>
             <NavigationMenu.Content>
               <Stack gap="0" width="2xs">

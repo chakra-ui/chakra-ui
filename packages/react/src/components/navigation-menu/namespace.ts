@@ -11,6 +11,7 @@ export {
   NavigationMenuRoot as Root,
   NavigationMenuRootProvider as RootProvider,
   NavigationMenuTrigger as Trigger,
+  NavigationMenuTriggerIndicator as TriggerIndicator,
   NavigationMenuViewport as Viewport,
   NavigationMenuViewportPositioner as ViewportPositioner,
 } from "./navigation-menu"
@@ -26,6 +27,7 @@ export type {
   NavigationMenuRootProps as RootProps,
   NavigationMenuRootProviderProps as RootProviderProps,
   NavigationMenuTriggerProps as TriggerProps,
+  NavigationMenuTriggerIndicatorProps as TriggerIndicatorProps,
   NavigationMenuViewportProps as ViewportProps,
   NavigationMenuViewportPositionerProps as ViewportPositionerProps,
   NavigationMenuValueChangeDetails as ValueChangeDetails,

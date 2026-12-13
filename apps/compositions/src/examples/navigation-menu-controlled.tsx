@@ -3,7 +3,6 @@
 import { Code, HStack, NavigationMenu, Stack, Text } from "@chakra-ui/react"
 import { ChakraLogo } from "compositions/lib/chakra-logo"
 import { useState } from "react"
-import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuControlled = () => {
   const [value, setValue] = useState("")
@@ -22,7 +21,7 @@ export const NavigationMenuControlled = () => {
           <NavigationMenu.List>
             <NavigationMenu.Item value="features">
               <NavigationMenu.Trigger>
-                Features <LuChevronDown />
+                Features <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
@@ -40,7 +39,7 @@ export const NavigationMenuControlled = () => {
 
             <NavigationMenu.Item value="company">
               <NavigationMenu.Trigger>
-                Company <LuChevronDown />
+                Company <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">

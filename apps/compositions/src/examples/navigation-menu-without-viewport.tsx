@@ -1,6 +1,5 @@
 import { Box, HStack, NavigationMenu, Stack, Text } from "@chakra-ui/react"
 import { ChakraLogo } from "compositions/lib/chakra-logo"
-import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuWithoutViewport = () => {
   return (
@@ -14,7 +13,7 @@ export const NavigationMenuWithoutViewport = () => {
           <NavigationMenu.List>
             <NavigationMenu.Item value="shop">
               <NavigationMenu.Trigger>
-                Shop <LuChevronDown />
+                Shop <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
@@ -30,7 +29,7 @@ export const NavigationMenuWithoutViewport = () => {
 
             <NavigationMenu.Item value="help">
               <NavigationMenu.Trigger>
-                Help <LuChevronDown />
+                Help <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">

@@ -1,6 +1,5 @@
 import { Box, HStack, NavigationMenu, Stack, Text } from "@chakra-ui/react"
 import { ChakraLogo } from "compositions/lib/chakra-logo"
-import { LuChevronDown } from "react-icons/lu"
 
 export const NavigationMenuClickToOpen = () => {
   return (
@@ -14,7 +13,7 @@ export const NavigationMenuClickToOpen = () => {
           <NavigationMenu.List>
             <NavigationMenu.Item value="projects">
               <NavigationMenu.Trigger>
-                Projects <LuChevronDown />
+                Projects <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">
@@ -30,7 +29,7 @@ export const NavigationMenuClickToOpen = () => {
 
             <NavigationMenu.Item value="team">
               <NavigationMenu.Trigger>
-                Team <LuChevronDown />
+                Team <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Stack gap="0" width="2xs">

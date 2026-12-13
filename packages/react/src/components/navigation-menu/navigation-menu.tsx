@@ -1,13 +1,19 @@
 "use client"
 
 import type { Assign } from "@ark-ui/react"
-import { NavigationMenu as ArkNavigationMenu } from "@ark-ui/react/navigation-menu"
+import {
+  NavigationMenu as ArkNavigationMenu,
+  useNavigationMenuContext,
+} from "@ark-ui/react/navigation-menu"
+import { forwardRef } from "react"
+import { createContext } from "../../create-context"
 import {
   type HTMLChakraProps,
   type SlotRecipeProps,
   type UnstyledProp,
   createSlotRecipeContext,
 } from "../../styled-system"
+import { ChevronDownIcon } from "../icons"
 
 ////////////////////////////////////////////////////////////////////////////////////
 
@@ -81,10 +87,57 @@ export interface NavigationMenuItemProps
     HTMLChakraProps<"div", ArkNavigationMenu.ItemBaseProps>,
     UnstyledProp {}
 
-export const NavigationMenuItem = withContext<
+const [ItemValueProvider, useItemValue] = createContext<string | undefined>({
+  name: "NavigationMenuItemValueContext",
+  strict: false,
+})
+
+const StyledItem = withContext<HTMLDivElement, NavigationMenuItemProps>(
+  ArkNavigationMenu.Item,
+  "item",
+  { forwardAsChild: true },
+)
+
+export const NavigationMenuItem = forwardRef<
   HTMLDivElement,
   NavigationMenuItemProps
->(ArkNavigationMenu.Item, "item", { forwardAsChild: true })
+>(function NavigationMenuItem(props, ref) {
+  return (
+    <ItemValueProvider value={props.value}>
+      <StyledItem ref={ref} {...props} />
+    </ItemValueProvider>
+  )
+})
+
+////////////////////////////////////////////////////////////////////////////////////
+
+export interface NavigationMenuTriggerIndicatorProps
+  extends HTMLChakraProps<"span">, UnstyledProp {}
+
+const StyledTriggerIndicator = withContext<
+  HTMLSpanElement,
+  NavigationMenuTriggerIndicatorProps
+>("span", "triggerIndicator")
+
+export const NavigationMenuTriggerIndicator = forwardRef<
+  HTMLSpanElement,
+  NavigationMenuTriggerIndicatorProps
+>(function NavigationMenuTriggerIndicator(props, ref) {
+  const api = useNavigationMenuContext()
+  const value = useItemValue()
+  const open = value != null && api.value === value
+  return (
+    <StyledTriggerIndicator
+      ref={ref}
+      aria-hidden
+      data-state={open ? "open" : "closed"}
+      data-orientation={api.orientation}
+      {...props}
+    >
+      {props.children ?? <ChevronDownIcon />}
+    </StyledTriggerIndicator>
+  )
+})
 
 ////////////////////////////////////////////////////////////////////////////////////
 
@@ -105,10 +158,25 @@ export interface NavigationMenuContentProps
     HTMLChakraProps<"div", ArkNavigationMenu.ContentBaseProps>,
     UnstyledProp {}
 
-export const NavigationMenuContent = withContext<
+const StyledContent = withContext<HTMLDivElement, NavigationMenuContentProps>(
+  ArkNavigationMenu.Content,
+  "content",
+  { forwardAsChild: true },
+)
+
+export const NavigationMenuContent = forwardRef<
   HTMLDivElement,
   NavigationMenuContentProps
->(ArkNavigationMenu.Content, "content", { forwardAsChild: true })
+>(function NavigationMenuContent(props, ref) {
+  const api = useNavigationMenuContext()
+  return (
+    <StyledContent
+      ref={ref}
+      data-viewport={api.isViewportRendered ? "" : undefined}
+      {...props}
+    />
+  )
+})
 
 ////////////////////////////////////////////////////////////////////////////////////
 

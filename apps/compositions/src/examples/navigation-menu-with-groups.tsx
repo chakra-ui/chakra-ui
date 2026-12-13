@@ -9,13 +9,7 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { ChakraLogo } from "compositions/lib/chakra-logo"
-import {
-  LuArrowRight,
-  LuBuilding2,
-  LuChevronDown,
-  LuFactory,
-  LuUsers,
-} from "react-icons/lu"
+import { LuArrowRight, LuBuilding2, LuFactory, LuUsers } from "react-icons/lu"
 
 export const NavigationMenuWithGroups = () => {
   return (
@@ -29,7 +23,7 @@ export const NavigationMenuWithGroups = () => {
           <NavigationMenu.List>
             <NavigationMenu.Item value="solutions">
               <NavigationMenu.Trigger>
-                Solutions <LuChevronDown />
+                Solutions <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <SimpleGrid columns={3} gap="2" width="lg">

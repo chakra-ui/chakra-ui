@@ -11,13 +11,7 @@ import {
   Text,
 } from "@chakra-ui/react"
 import { ChakraLogo } from "compositions/lib/chakra-logo"
-import {
-  LuChartLine,
-  LuChevronDown,
-  LuPlug,
-  LuShieldCheck,
-  LuWorkflow,
-} from "react-icons/lu"
+import { LuChartLine, LuPlug, LuShieldCheck, LuWorkflow } from "react-icons/lu"
 
 export const NavigationMenuWithMedia = () => {
   return (
@@ -31,7 +25,7 @@ export const NavigationMenuWithMedia = () => {
           <NavigationMenu.List>
             <NavigationMenu.Item value="platform">
               <NavigationMenu.Trigger>
-                Platform <LuChevronDown />
+                Platform <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <Flex gap="3" width="lg">
@@ -110,7 +104,7 @@ export const NavigationMenuWithMedia = () => {
 
             <NavigationMenu.Item value="stories">
               <NavigationMenu.Trigger>
-                Stories <LuChevronDown />
+                Stories <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
                 <SimpleGrid columns={2} gap="1" width="lg">
