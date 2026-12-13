@@ -50,6 +50,7 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       display: "inline-flex",
       ms: "auto",
       transition: "rotate 0.2s",
+      _icon: { width: "1em", height: "1em" },
       _horizontal: {
         _open: { rotate: "180deg" },
       },
