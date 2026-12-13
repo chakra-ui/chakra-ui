@@ -48,13 +48,14 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
     triggerIndicator: {
       display: "inline-flex",
       ms: "auto",
-      transitionProperty: "rotate",
-      transitionDuration: "moderate",
-      _motionReduce: { transition: "none" },
-      _icon: { boxSize: "4" },
-      "&[data-orientation=horizontal][data-state=open]": { rotate: "180deg" },
-      "&[data-orientation=vertical]": { rotate: "-90deg" },
-      "&[data-orientation=vertical][data-state=open]": { rotate: "0deg" },
+      transition: "rotate 0.2s",
+      _horizontal: {
+        _open: { rotate: "180deg" },
+      },
+      _vertical: {
+        rotate: "-90deg",
+        _open: { rotate: "0deg" },
+      },
     },
     link: {
       display: "flex",
@@ -119,17 +120,15 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
         "--slide-to-top-distance": "sizes.8",
         "--slide-to-bottom-distance": "sizes.8",
       },
-      "&[data-orientation=vertical][data-motion=from-start]": {
-        animationName: "fade-in, slide-from-top",
-      },
-      "&[data-orientation=vertical][data-motion=from-end]": {
-        animationName: "fade-in, slide-from-bottom",
-      },
-      "&[data-orientation=vertical][data-motion=to-start]": {
-        animationName: "fade-out, slide-to-top",
-      },
-      "&[data-orientation=vertical][data-motion=to-end]": {
-        animationName: "fade-out, slide-to-bottom",
+      _vertical: {
+        "&[data-motion=from-start]": {
+          animationName: "fade-in, slide-from-top",
+        },
+        "&[data-motion=from-end]": {
+          animationName: "fade-in, slide-from-bottom",
+        },
+        "&[data-motion=to-start]": { animationName: "fade-out, slide-to-top" },
+        "&[data-motion=to-end]": { animationName: "fade-out, slide-to-bottom" },
       },
     },
     viewportPositioner: {
