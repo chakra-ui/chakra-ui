@@ -38,102 +38,83 @@ import { NavigationMenu } from "@chakra-ui/react"
 </NavigationMenu.Root>
 ```
 
-Every `NavigationMenu.Item` needs a unique `value`. An item holds either a
-trigger with its content, or a single link.
+Each `NavigationMenu.Item` needs a unique `value` and holds either a trigger
+with content, or a link.
 
-When `NavigationMenu.Viewport` is rendered, the content of every item is shown
-inside it. The viewport resizes to fit the open content, and the content slides
-in from the side of the trigger that was opened.
-
-The viewport's size and position come from Zag as CSS variables:
-`--viewport-width`, `--viewport-height`, `--viewport-x` and `--viewport-y`. The
-recipe animates `width`, `height` and `translate` with them, so a custom style
-can use the same variables.
+The viewport's size comes from Zag as `--viewport-width` and
+`--viewport-height`.
 
 ## Examples
 
 ### Media
 
-Links can hold any content. Compose `Image`, `Badge` and icons inside
-`NavigationMenu.Link` to build richer panels, like a featured release next to a
-list of features, or recent stories with thumbnails.
+Compose images, badges and icons inside `NavigationMenu.Link` for richer panels.
 
 <ExampleTabs name="navigation-menu-with-media" />
 
 ### Groups
 
-Split a large panel into labelled columns, and add a footer row for a call to
-action. This is the common "mega menu" layout on marketing sites.
+Split a large panel into labelled columns for a mega menu.
 
 <ExampleTabs name="navigation-menu-with-groups" />
 
 ### Without Viewport
 
-Leave out `NavigationMenu.Viewport` to show each panel under the list on its
-own, without the shared resizing panel. This suits short menus where the panels
-are close in size.
+Leave out `NavigationMenu.Viewport` to show each panel under its own trigger.
 
 <ExampleTabs name="navigation-menu-without-viewport" />
 
 ### Indicator
 
-Add `NavigationMenu.Indicator` inside the list to show a bar under the open
-trigger. It moves between triggers as the open item changes.
+Use `NavigationMenu.Indicator` to show a bar under the open trigger.
 
 <ExampleTabs name="navigation-menu-with-indicator" />
 
 ### Click to Open
 
-Set `disableHoverTrigger` to open content on click only. This suits app
-navigation, where menus opening on hover can feel jumpy.
+Use the `disableHoverTrigger` prop to open content on click only.
 
 <ExampleTabs name="navigation-menu-click-to-open" />
 
 ### Delays
 
-Set `openDelay` and `closeDelay` in milliseconds. This menu opens right away and
-waits before closing, so moving the pointer into the panel is forgiving.
+Use the `openDelay` and `closeDelay` props to change the hover timing.
 
 <ExampleTabs name="navigation-menu-with-delay" />
 
 ### Current Link
 
-Set `current` on the link that matches the current page. It sets
-`aria-current="page"` for assistive technology and `data-current` for styling.
+Use the `current` prop to mark the link for the current page.
 
 <ExampleTabs name="navigation-menu-with-current-link" />
 
 ### Vertical
 
-Set `orientation="vertical"` for a sidebar. Arrow keys follow the orientation,
-so up and down move between items.
+Use `orientation="vertical"` for a sidebar.
 
 <ExampleTabs name="navigation-menu-vertical" />
 
 ### Default Value
 
-Use `defaultValue` to open an item on first render.
+Use the `defaultValue` prop to open an item on first render.
 
 <ExampleTabs name="navigation-menu-with-default-value" />
 
 ### Controlled
 
-Use `value` and `onValueChange` to control which item is open. The value is an
-empty string when every item is closed.
+Use the `value` and `onValueChange` props to control the open item.
 
 <ExampleTabs name="navigation-menu-controlled" />
 
 ### RTL
 
-Wrap the menu in `LocaleProvider` with a right-to-left locale. The list, the
-indicator and the panel all follow the reading direction.
+Wrap the menu in a `LocaleProvider` with a right-to-left locale.
 
 <ExampleTabs name="navigation-menu-with-rtl" />
 
 ### Customization
 
-Style the parts with style props. Use `_open` on `NavigationMenu.Trigger` and
-`_current` on `NavigationMenu.Link` to style their states.
+Use style props on the parts, with `_open` and `_current` for their states.
 
 <ExampleTabs name="navigation-menu-custom-styles" />
 
