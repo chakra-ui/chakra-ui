@@ -189,14 +189,21 @@ currencies with different decimal and thousands separators (e.g., `1.523,30` vs
 `1,523.30`).
 
 ```tsx
-const [value, setValue] = useState("0")
+import { NumberInput } from "@chakra-ui/react"
+import { useState } from "react"
 
-<NumberInput.Root
-  value={value}
-  onValueChange={(details) => setValue(details.value)}
->
-  {/* ... */}
-</NumberInput.Root>
+function ControlledNumberInput() {
+  const [value, setValue] = useState("0")
+
+  return (
+    <NumberInput.Root
+      value={value}
+      onValueChange={(details) => setValue(details.value)}
+    >
+      <NumberInput.Input />
+    </NumberInput.Root>
+  )
+}
 ```
 
 If you need a numeric value for form submission, use `NumberInput.Context` to
