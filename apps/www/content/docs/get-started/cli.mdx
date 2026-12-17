@@ -28,6 +28,10 @@ pnpm add -D @chakra-ui/cli
 bun add -d @chakra-ui/cli
 ```
 
+```bash [vlt]
+vlt install -D @chakra-ui/cli
+```
+
 :::
 
 :::warning
@@ -97,7 +101,8 @@ types, `typegen` is optional.
 Add `typegen` to the `postinstall` or `prepare` script of the frontend
 application that uses Chakra UI. This keeps types generated:
 
-- After `npm install` / `pnpm install` / `bun install` (local development)
+- After `npm install` / `pnpm install` / `bun install` / `vlt install` (local
+  development)
 - During CI/CD when dependencies are installed before build
 - In production builds when running `npm ci` or similar
 
