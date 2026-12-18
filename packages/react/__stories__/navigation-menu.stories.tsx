@@ -24,4 +24,6 @@ export { NavigationMenuClickToOpen as ClickToOpen } from "compositions/examples/
 export { NavigationMenuWithGroups as Groups } from "compositions/examples/navigation-menu-with-groups"
 export { NavigationMenuWithRtl as Rtl } from "compositions/examples/navigation-menu-with-rtl"
 export { NavigationMenuWithDelay as WithDelay } from "compositions/examples/navigation-menu-with-delay"
+export { NavigationMenuWithVariants as Variants } from "compositions/examples/navigation-menu-with-variants"
+export { NavigationMenuWithSizes as Sizes } from "compositions/examples/navigation-menu-with-sizes"
 export { NavigationMenuCustomStyles as Customization } from "compositions/examples/navigation-menu-custom-styles"
