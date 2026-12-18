@@ -210,17 +210,26 @@ If you need a numeric value for form submission, use `NumberInput.Context` to
 access `valueAsNumber`:
 
 ```tsx
-<NumberInput.Root
-  value={value}
-  onValueChange={(details) => setValue(details.value)}
->
-  <NumberInput.Input />
-  <NumberInput.Context>
-    {(context) => (
-      <input type="hidden" name="amount" value={context.valueAsNumber} />
-    )}
-  </NumberInput.Context>
-</NumberInput.Root>
+import { NumberInput } from "@chakra-ui/react"
+import { useState } from "react"
+
+function AmountInput() {
+  const [value, setValue] = useState("0")
+
+  return (
+    <NumberInput.Root
+      value={value}
+      onValueChange={(details) => setValue(details.value)}
+    >
+      <NumberInput.Input />
+      <NumberInput.Context>
+        {(context) => (
+          <input type="hidden" name="amount" value={context.valueAsNumber} />
+        )}
+      </NumberInput.Context>
+    </NumberInput.Root>
+  )
+}
 ```
 
 ## Props
