@@ -5,7 +5,8 @@
 
 **[New] Navigation Menu**: Add a site navigation bar with dropdown panels, an
 optional shared viewport that resizes between items, an active indicator, and a
-trigger indicator that rotates when its panel opens.
+trigger indicator that rotates when its panel opens. Comes with `subtle`,
+`solid` and `plain` variants and `sm`, `md` and `lg` sizes.
 
 ```tsx
 <NavigationMenu.Root>

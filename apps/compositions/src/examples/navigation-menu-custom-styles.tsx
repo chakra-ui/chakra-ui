@@ -9,13 +9,10 @@ export const NavigationMenuCustomStyles = () => {
           <ChakraLogo /> Chakra UI
         </HStack>
 
-        <NavigationMenu.Root>
+        <NavigationMenu.Root variant="solid" colorPalette="teal">
           <NavigationMenu.List>
             <NavigationMenu.Item value="product">
-              <NavigationMenu.Trigger
-                rounded="full"
-                _open={{ bg: "teal.solid", color: "teal.contrast" }}
-              >
+              <NavigationMenu.Trigger>
                 Product <NavigationMenu.TriggerIndicator />
               </NavigationMenu.Trigger>
               <NavigationMenu.Content>
@@ -33,20 +30,13 @@ export const NavigationMenuCustomStyles = () => {
             </NavigationMenu.Item>
 
             <NavigationMenu.Item value="pricing">
-              <NavigationMenu.Link
-                href="#"
-                current
-                rounded="full"
-                _current={{ bg: "teal.solid", color: "teal.contrast" }}
-              >
+              <NavigationMenu.Link href="#" current>
                 Pricing
               </NavigationMenu.Link>
             </NavigationMenu.Item>
 
             <NavigationMenu.Item value="blog">
-              <NavigationMenu.Link href="#" rounded="full">
-                Blog
-              </NavigationMenu.Link>
+              <NavigationMenu.Link href="#">Blog</NavigationMenu.Link>
             </NavigationMenu.Item>
           </NavigationMenu.List>
         </NavigationMenu.Root>
