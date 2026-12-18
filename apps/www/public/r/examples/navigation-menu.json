@@ -35,7 +35,7 @@
     },
     {
       "name": "navigation-menu-custom-styles",
-      "content": "export const NavigationMenuCustomStyles = () => {\n  return (\n    <Box minH=\"52\">\n      <HStack as=\"header\" gap=\"6\">\n        <HStack gap=\"1.5\" fontWeight=\"semibold\">\n          <ChakraLogo /> Chakra UI\n        </HStack>\n\n        <NavigationMenu.Root>\n          <NavigationMenu.List>\n            <NavigationMenu.Item value=\"product\">\n              <NavigationMenu.Trigger\n                rounded=\"full\"\n                _open={{ bg: \"teal.solid\", color: \"teal.contrast\" }}\n              >\n                Product <NavigationMenu.TriggerIndicator />\n              </NavigationMenu.Trigger>\n              <NavigationMenu.Content>\n                <Stack gap=\"0\" width=\"2xs\">\n                  {product.map((item) => (\n                    <NavigationMenu.Link key={item.title} href=\"#\">\n                      <Stack gap=\"0.5\">\n                        <Text fontWeight=\"medium\">{item.title}</Text>\n                        <Text color=\"fg.muted\">{item.description}</Text>\n                      </Stack>\n                    </NavigationMenu.Link>\n                  ))}\n                </Stack>\n              </NavigationMenu.Content>\n            </NavigationMenu.Item>\n\n            <NavigationMenu.Item value=\"pricing\">\n              <NavigationMenu.Link\n                href=\"#\"\n                current\n                rounded=\"full\"\n                _current={{ bg: \"teal.solid\", color: \"teal.contrast\" }}\n              >\n                Pricing\n              </NavigationMenu.Link>\n            </NavigationMenu.Item>\n\n            <NavigationMenu.Item value=\"blog\">\n              <NavigationMenu.Link href=\"#\" rounded=\"full\">\n                Blog\n              </NavigationMenu.Link>\n            </NavigationMenu.Item>\n          </NavigationMenu.List>\n        </NavigationMenu.Root>\n      </HStack>\n    </Box>\n  )\n}\n\nconst product = [\n  { title: \"Features\", description: \"Everything in the box\" },\n  { title: \"Integrations\", description: \"Connect the tools you use\" },\n]\n",
+      "content": "export const NavigationMenuCustomStyles = () => {\n  return (\n    <Box minH=\"52\">\n      <HStack as=\"header\" gap=\"6\">\n        <HStack gap=\"1.5\" fontWeight=\"semibold\">\n          <ChakraLogo /> Chakra UI\n        </HStack>\n\n        <NavigationMenu.Root variant=\"solid\" colorPalette=\"teal\">\n          <NavigationMenu.List>\n            <NavigationMenu.Item value=\"product\">\n              <NavigationMenu.Trigger>\n                Product <NavigationMenu.TriggerIndicator />\n              </NavigationMenu.Trigger>\n              <NavigationMenu.Content>\n                <Stack gap=\"0\" width=\"2xs\">\n                  {product.map((item) => (\n                    <NavigationMenu.Link key={item.title} href=\"#\">\n                      <Stack gap=\"0.5\">\n                        <Text fontWeight=\"medium\">{item.title}</Text>\n                        <Text color=\"fg.muted\">{item.description}</Text>\n                      </Stack>\n                    </NavigationMenu.Link>\n                  ))}\n                </Stack>\n              </NavigationMenu.Content>\n            </NavigationMenu.Item>\n\n            <NavigationMenu.Item value=\"pricing\">\n              <NavigationMenu.Link href=\"#\" current>\n                Pricing\n              </NavigationMenu.Link>\n            </NavigationMenu.Item>\n\n            <NavigationMenu.Item value=\"blog\">\n              <NavigationMenu.Link href=\"#\">Blog</NavigationMenu.Link>\n            </NavigationMenu.Item>\n          </NavigationMenu.List>\n        </NavigationMenu.Root>\n      </HStack>\n    </Box>\n  )\n}\n\nconst product = [\n  { title: \"Features\", description: \"Everything in the box\" },\n  { title: \"Integrations\", description: \"Connect the tools you use\" },\n]\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Box, HStack, NavigationMenu, Stack, Text } from \"@chakra-ui/react\"",
@@ -127,6 +127,24 @@
       "importPaths": [
         "import {\n  Box,\n  HStack,\n  LocaleProvider,\n  NavigationMenu,\n  Stack,\n  Text,\n} from \"@chakra-ui/react\"",
         "import { ChakraLogo } from \"compositions/lib/chakra-logo\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\""
+    },
+    {
+      "name": "navigation-menu-with-sizes",
+      "content": "export const NavigationMenuWithSizes = () => {\n  return (\n    <Stack gap=\"6\">\n      <For each={[\"sm\", \"md\", \"lg\"]}>\n        {(size) => (\n          <NavigationMenu.Root key={size} size={size}>\n            <NavigationMenu.List>\n              {links.map((link) => (\n                <NavigationMenu.Item key={link.value} value={link.value}>\n                  <NavigationMenu.Link href=\"#\" current={link.current}>\n                    {link.label}\n                  </NavigationMenu.Link>\n                </NavigationMenu.Item>\n              ))}\n            </NavigationMenu.List>\n          </NavigationMenu.Root>\n        )}\n      </For>\n    </Stack>\n  )\n}\n\nconst links = [\n  { value: \"home\", label: \"Home\" },\n  { value: \"pricing\", label: \"Pricing\", current: true },\n  { value: \"blog\", label: \"Blog\" },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { For, NavigationMenu, Stack } from \"@chakra-ui/react\""
+      ],
+      "importPath": "import { NavigationMenu } from \"@chakra-ui/react\""
+    },
+    {
+      "name": "navigation-menu-with-variants",
+      "content": "export const NavigationMenuWithVariants = () => {\n  return (\n    <Stack gap=\"6\">\n      <For each={[\"subtle\", \"solid\", \"plain\"]}>\n        {(variant) => (\n          <NavigationMenu.Root key={variant} variant={variant}>\n            <NavigationMenu.List>\n              {links.map((link) => (\n                <NavigationMenu.Item key={link.value} value={link.value}>\n                  <NavigationMenu.Link href=\"#\" current={link.current}>\n                    {link.label}\n                  </NavigationMenu.Link>\n                </NavigationMenu.Item>\n              ))}\n            </NavigationMenu.List>\n          </NavigationMenu.Root>\n        )}\n      </For>\n    </Stack>\n  )\n}\n\nconst links = [\n  { value: \"home\", label: \"Home\" },\n  { value: \"pricing\", label: \"Pricing\", current: true },\n  { value: \"blog\", label: \"Blog\" },\n]\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { For, NavigationMenu, Stack } from \"@chakra-ui/react\""
       ],
       "importPath": "import { NavigationMenu } from \"@chakra-ui/react\""
     },

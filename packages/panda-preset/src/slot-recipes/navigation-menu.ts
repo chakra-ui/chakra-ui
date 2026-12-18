@@ -39,9 +39,6 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
     },
     trigger: {
       display: "flex",
-      h: "9",
-      px: "3",
-      textStyle: "sm",
       alignItems: "center",
       gap: "1",
       fontWeight: "medium",
@@ -54,12 +51,6 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       transitionProperty: "common",
       transitionDuration: "moderate",
       focusVisibleRing: "inside",
-      _hover: {
-        bg: "bg.muted",
-      },
-      _open: {
-        bg: "bg.muted",
-      },
       _disabled: {
         layerStyle: "disabled",
       },
@@ -88,10 +79,6 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       display: "flex",
       alignItems: "center",
       gap: "2",
-      minH: "9",
-      px: "3",
-      py: "1.5",
-      textStyle: "sm",
       fontWeight: "medium",
       borderRadius: "l2",
       color: "fg",
@@ -100,13 +87,6 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       transitionProperty: "common",
       transitionDuration: "moderate",
       focusVisibleRing: "inside",
-      _hover: {
-        bg: "bg.muted",
-      },
-      _current: {
-        bg: "colorPalette.subtle",
-        color: "colorPalette.fg",
-      },
       _disabled: {
         layerStyle: "disabled",
       },
@@ -256,5 +236,125 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       rotate: "45deg",
       borderTopLeftRadius: "l1",
     },
+  },
+
+  variants: {
+    variant: {
+      subtle: {
+        trigger: {
+          _hover: {
+            bg: "bg.muted",
+          },
+          _open: {
+            bg: "bg.muted",
+          },
+        },
+        link: {
+          _hover: {
+            bg: "bg.muted",
+          },
+          _current: {
+            bg: "colorPalette.subtle",
+            color: "colorPalette.fg",
+          },
+        },
+      },
+      solid: {
+        trigger: {
+          _hover: {
+            bg: "bg.muted",
+          },
+          _open: {
+            bg: "colorPalette.solid",
+            color: "colorPalette.contrast",
+            _hover: {
+              bg: "colorPalette.solid",
+            },
+          },
+        },
+        link: {
+          _hover: {
+            bg: "bg.muted",
+          },
+          _current: {
+            bg: "colorPalette.solid",
+            color: "colorPalette.contrast",
+            _hover: {
+              bg: "colorPalette.solid",
+            },
+          },
+        },
+      },
+      plain: {
+        trigger: {
+          color: "fg.muted",
+          _hover: {
+            color: "fg",
+          },
+          _open: {
+            color: "fg",
+          },
+        },
+        link: {
+          color: "fg.muted",
+          _hover: {
+            color: "fg",
+          },
+          _current: {
+            color: "colorPalette.fg",
+            _hover: {
+              color: "colorPalette.fg",
+            },
+          },
+        },
+      },
+    },
+
+    size: {
+      sm: {
+        trigger: {
+          h: "8",
+          px: "2.5",
+          textStyle: "xs",
+        },
+        link: {
+          minH: "8",
+          px: "2.5",
+          py: "1",
+          textStyle: "xs",
+        },
+      },
+      md: {
+        trigger: {
+          h: "9",
+          px: "3",
+          textStyle: "sm",
+        },
+        link: {
+          minH: "9",
+          px: "3",
+          py: "1.5",
+          textStyle: "sm",
+        },
+      },
+      lg: {
+        trigger: {
+          h: "10",
+          px: "4",
+          textStyle: "md",
+        },
+        link: {
+          minH: "10",
+          px: "4",
+          py: "2",
+          textStyle: "md",
+        },
+      },
+    },
+  },
+
+  defaultVariants: {
+    variant: "subtle",
+    size: "md",
   },
 })

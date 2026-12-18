@@ -42,9 +42,22 @@ Each `NavigationMenu.Item` needs a unique `value` and holds either a trigger
 with content, or a link.
 
 The viewport's size comes from Zag as `--viewport-width` and
-`--viewport-height`.
+`--viewport-height`. Its offset comes from Zag too, as `--viewport-x` in a
+horizontal menu and `--viewport-y` in a vertical one.
 
 ## Examples
+
+### Variants
+
+Use the `variant` prop to change how the open trigger and current link look.
+
+<ExampleTabs name="navigation-menu-with-variants" />
+
+### Sizes
+
+Use the `size` prop to change the size of the triggers and links.
+
+<ExampleTabs name="navigation-menu-with-sizes" />
 
 ### Media
 
@@ -114,7 +127,8 @@ Wrap the menu in a `LocaleProvider` with a right-to-left locale.
 
 ### Customization
 
-Use style props on the parts, with `_open` and `_current` for their states.
+Pair a `variant` with a `colorPalette` to restyle the menu without styling each
+part.
 
 <ExampleTabs name="navigation-menu-custom-styles" />
 

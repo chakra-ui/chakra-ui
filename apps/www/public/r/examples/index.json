@@ -684,6 +684,8 @@
   "navigation-menu-with-indicator",
   "navigation-menu-with-media",
   "navigation-menu-with-rtl",
+  "navigation-menu-with-sizes",
+  "navigation-menu-with-variants",
   "navigation-menu-without-viewport",
   "number-input-basic",
   "number-input-closed-component",
