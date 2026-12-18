@@ -94,7 +94,9 @@ function adjust(value: string | null | undefined) {
 
 function sort(breakpoints: Record<string, string>): Entries {
   const entries = Object.entries(breakpoints).sort(([, minA], [, minB]) => {
-    return parseInt(minA, 10) < parseInt(minB, 10) ? -1 : 1
+    const a = parseFloat(toPx(minA) ?? minA)
+    const b = parseFloat(toPx(minB) ?? minB)
+    return a - b
   })
 
   return entries.map(([name, min], index, entries) => {
