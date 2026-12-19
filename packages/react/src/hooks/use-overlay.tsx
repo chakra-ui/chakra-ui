@@ -113,6 +113,13 @@ export function createOverlay<TProps extends Dict, TReturn = unknown>(
   }
 
   const open = (id: string, props: TProps) => {
+    // opening an id that is still registered replaces its entry, so settle
+    // what the replaced entry still owes before its callbacks are dropped
+    if (map.has(id)) {
+      settlePending(id)
+      exitPromises.delete(id)
+    }
+
     const overlayProps = {
       ...options?.props,
       ...props,
@@ -156,6 +163,11 @@ export function createOverlay<TProps extends Dict, TReturn = unknown>(
     }
 
     publish()
+
+    // a second close during the exit shares the first exit promise, since
+    // replacing its callback would leave the first promise pending
+    const pendingExit = exitPromises.get(id)
+    if (pendingExit && prevProps.setExitComplete) return pendingExit
 
     const exitPromise = new Promise<void>((resolve) => {
       const overlay = get(id) as CreateOverlayProps<TReturn> & TProps
