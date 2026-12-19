@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useCallbackRef } from "./use-callback-ref"
 
 type MediaQueryCallback = (event: MediaQueryListEvent) => void
 
@@ -26,7 +25,6 @@ export function useMediaQuery(
   options: UseMediaQueryOptions = {},
 ): boolean[] {
   const { fallback: _fallback = [], ssr = true, getWindow } = options
-  const getWin = useCallbackRef(getWindow)
 
   const queries = Array.isArray(query) ? query : [query]
   const queryKey = JSON.stringify(queries)
@@ -44,7 +42,7 @@ export function useMediaQuery(
   })
 
   useEffect(() => {
-    const win = getWin() ?? window
+    const win = getWindow?.() ?? window
     setValue((prev) => {
       const current = queries.map((query) => {
         const { media, matches } = win.matchMedia(query)
@@ -75,7 +73,7 @@ export function useMediaQuery(
     return () => cleanups.forEach((fn) => fn())
 
     // eslint-disable-next-line
-  }, [getWin, queryKey])
+  }, [getWindow, queryKey])
 
   return value.map((item) => item.matches)
 }

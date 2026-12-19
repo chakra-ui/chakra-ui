@@ -51,6 +51,32 @@ describe("useMediaQuery", () => {
     expect(result.current).toEqual([true])
   })
 
+  test("should move the listener when getWindow changes", () => {
+    const query = "(min-width: 30rem)"
+    const removeEventListener = vi.fn()
+    const iframeWindow = {
+      matchMedia: () => ({
+        media: query,
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener,
+      }),
+    } as unknown as typeof window
+
+    const { result, rerender } = renderHook(
+      ({ getWindow }) => useMediaQuery([query], { getWindow }),
+      { initialProps: { getWindow: () => iframeWindow } },
+    )
+
+    expect(result.current).toEqual([false])
+    rerender({ getWindow: () => window })
+    expect(result.current).toEqual([true])
+    expect(removeEventListener).toHaveBeenCalledWith(
+      "change",
+      expect.any(Function),
+    )
+  })
+
   test("should re-evaluate when a query is removed", () => {
     const { result, rerender } = renderHook(
       ({ queries }: { queries: string[] }) =>
