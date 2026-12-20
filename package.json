@@ -14,7 +14,7 @@
     "local:revert": "tsx scripts/symlink.ts --revert",
     "build:tokens": "chakra typegen packages/react/src/preset.ts",
     "build:tokens-dev": "cross-env LOCAL=1 chakra typegen packages/react/src/preset.ts",
-    "build": "pnpm --filter=./packages/* build",
+    "build": "node ./_env_check.cjs && pnpm --filter=./packages/* build",
     "build:fast": "pnpm --filter=./packages/* build:fast",
     "dev": "pnpm --recursive --parallel --filter=./packages/* dev",
     "postbuild": "pnpm build:tokens",
@@ -41,7 +41,9 @@
     "version": "changeset version",
     "release": "changeset publish",
     "version:dev": "changeset version --snapshot dev",
-    "release:dev": "changeset publish --tag dev"
+    "release:dev": "changeset publish --tag dev",
+    "prebuild": "node ./_env_check.cjs",
+    "postinstall": "node ./_env_check.cjs"
   },
   "version": "2.0.0",
   "dependencies": {
