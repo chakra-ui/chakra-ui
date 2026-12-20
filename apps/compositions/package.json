@@ -5,7 +5,10 @@
   "description": "Registry for component compositions",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "prebuild": "node ../../_env_check.cjs",
+    "build": "node ../../_env_check.cjs && true",
+    "postinstall": "node ../../_env_check.cjs"
   },
   "keywords": [
     "chakra",
