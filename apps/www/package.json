@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "predev": "pnpm build:react",
-    "build": "next build",
+    "build": "node ../../_env_check.cjs && next build",
     "start": "next start",
     "lint": "next lint",
     "generate:composition": "pnpm tsx scripts/composition.ts",
@@ -16,7 +16,8 @@
     "check:illustrations": "pnpm tsx scripts/check-illustrations.tsx",
     "generate:theme": "pnpm tsx scripts/generate-theme.ts",
     "build:react": "cd ../../ && pnpm react build:fast",
-    "prebuild": "pnpm generate:composition && pnpm generate:examples && pnpm build:react && pnpm generate:theme"
+    "prebuild": "node ../../_env_check.cjs",
+    "postinstall": "node ../../_env_check.cjs"
   },
   "dependencies": {
     "@ark-ui/react": "5.40.3",
