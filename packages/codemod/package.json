@@ -54,7 +54,7 @@
     "html-element-attributes": "3.5.0",
     "package-manager-detector": "1.10.0",
     "picocolors": "1.1.1",
-    "prettier": "3.8.3",
+    "prettier": "3.10.3",
     "semver": "7.8.6",
     "ts-morph": "28.0.0"
   },
