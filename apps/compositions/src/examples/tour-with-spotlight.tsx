@@ -73,7 +73,7 @@ export const TourWithSpotlight = () => {
               </ProgressCircle.Root>
               <Stat.Root>
                 <Stat.Label>{meter.label}</Stat.Label>
-                <Stat.ValueText whiteSpace="nowrap">
+                <Stat.ValueText alignItems="baseline" whiteSpace="nowrap">
                   {meter.used} <Stat.ValueUnit>/ {meter.total}</Stat.ValueUnit>
                 </Stat.ValueText>
               </Stat.Root>
