@@ -54,7 +54,7 @@ export const TourWithSpotlight = () => {
         </Button>
       </Card.Header>
       <Card.Body gap="6">
-        <SimpleGrid columns={{ base: 1, md: 3 }} gap="6">
+        <SimpleGrid minChildWidth="12rem" gap="6">
           {meters.map((meter) => (
             <HStack key={meter.id} gap="4">
               <ProgressCircle.Root
@@ -73,12 +73,20 @@ export const TourWithSpotlight = () => {
               </ProgressCircle.Root>
               <Stat.Root>
                 <Stat.Label>{meter.label}</Stat.Label>
-                <Stat.ValueText>{meter.used}</Stat.ValueText>
+                <Stat.ValueText whiteSpace="nowrap">
+                  {meter.used} <Stat.ValueUnit>/ {meter.total}</Stat.ValueUnit>
+                </Stat.ValueText>
               </Stat.Root>
             </HStack>
           ))}
         </SimpleGrid>
-        <HStack justify="space-between" borderTopWidth="1px" pt="4">
+        <HStack
+          justify="space-between"
+          wrap="wrap"
+          gap="3"
+          borderTopWidth="1px"
+          pt="4"
+        >
           <Text>
             Pro plan · $29/month{" "}
             <Text as="span" color="fg.muted">
@@ -88,7 +96,7 @@ export const TourWithSpotlight = () => {
           <Switch.Root data-tour="top-up">
             <Switch.HiddenInput />
             <Switch.Control />
-            <Switch.Label>
+            <Switch.Label whiteSpace="nowrap">
               Auto top-up <Badge colorPalette="purple">New</Badge>
             </Switch.Label>
           </Switch.Root>
@@ -103,16 +111,25 @@ const meters = [
   {
     id: "requests",
     label: "API requests",
-    used: "3,840 / 5,000",
+    used: "3,840",
+    total: "5,000",
     value: 77,
     color: "orange",
   },
   {
     id: "storage",
     label: "Storage",
-    used: "12 / 50 GB",
+    used: "12",
+    total: "50 GB",
     value: 24,
     color: "teal",
   },
-  { id: "seats", label: "Seats", used: "8 / 10", value: 80, color: "purple" },
+  {
+    id: "seats",
+    label: "Seats",
+    used: "8",
+    total: "10",
+    value: 80,
+    color: "purple",
+  },
 ]
