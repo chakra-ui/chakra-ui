@@ -67,6 +67,7 @@ import { MarkAnatomy } from "./mark"
 import { MarqueeAnatomy } from "./marquee"
 import { MenuAnatomy } from "./menu"
 import { NativeSelectAnatomy } from "./native-select"
+import { NavigationMenuAnatomy } from "./navigation-menu"
 import { NumberInputAnatomy } from "./number-input"
 import { OverlayManagerAnatomy } from "./overlay-manager"
 import { PaginationAnatomy } from "./pagination"
@@ -111,6 +112,7 @@ import { TimelineAnatomy } from "./timeline"
 import { ToastAnatomy } from "./toast"
 import { ToggleTipAnatomy } from "./toggle-tip"
 import { TooltipAnatomy } from "./tooltip"
+import { TourAnatomy } from "./tour"
 import { TreeViewAnatomy } from "./tree-view"
 import { VisuallyHiddenAnatomy } from "./visually-hidden"
 import { WrapAnatomy } from "./wrap"
@@ -182,6 +184,7 @@ export const allComponents = {
   alert: AlertAnatomy,
   avatar: AvatarAnatomy,
   badge: BadgeAnatomy,
+  "navigation-menu": NavigationMenuAnatomy,
   "number-input": NumberInputAnatomy,
   input: InputAnatomy,
   "pin-input": PinInputAnatomy,
@@ -229,6 +232,7 @@ export const allComponents = {
   "tags-input": TagsInputAnatomy,
   theme: ThemeAnatomy,
   "toggle-tip": ToggleTipAnatomy,
+  tour: TourAnatomy,
   "tree-view": TreeViewAnatomy,
   wrap: WrapAnatomy,
 }
