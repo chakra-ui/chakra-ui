@@ -14,10 +14,10 @@ import {
 } from "@chakra-ui/react"
 import { createContext, useContext, useMemo } from "react"
 import type {
+  DefaultTooltipContentProps,
   LabelProps,
   LegendPayload,
   LegendProps,
-  TooltipPayloadEntry as Payload,
   TooltipContentProps,
 } from "recharts"
 import {
@@ -204,6 +204,10 @@ export function ChartLegend(props: ChartLegendProps) {
 
 ////////////////////////////////////////////////////////////////////////////////////
 
+type TooltipPayloadItem = NonNullable<
+  DefaultTooltipContentProps<string, string>["payload"]
+>[number]
+
 export interface ChartTooltipProps extends Partial<
   TooltipContentProps<string | number, string>
 > {
@@ -218,7 +222,7 @@ export interface ChartTooltipProps extends Partial<
     value: any,
     name: any,
   ) => React.ReactNode | [React.ReactNode, React.ReactNode]
-  render?: (item: Payload<string, string>) => React.ReactNode
+  render?: (item: TooltipPayloadItem) => React.ReactNode
 }
 
 export function ChartTooltip(props: ChartTooltipProps) {
