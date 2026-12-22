@@ -240,7 +240,8 @@ export interface TreeViewNodeProps<T = TreeNode> {
 export function TreeViewNode<T extends TreeNode = TreeNode>(
   props: TreeViewNodeProps<T>,
 ): React.ReactNode {
-  const { render, indentGuide, branchProps, branchContentProps } = props
+  const { render, renderBranch, indentGuide, branchProps, branchContentProps } =
+    props
   const tree = useTreeViewContext()
 
   const renderNode = (node: T, indexPath: number[]) => (
@@ -254,7 +255,7 @@ export function TreeViewNode<T extends TreeNode = TreeNode>(
           if (nodeState.isBranch) {
             return (
               <TreeViewBranch {...branchProps}>
-                {render({ node, indexPath, nodeState })}
+                {(renderBranch ?? render)({ node, indexPath, nodeState })}
                 <TreeViewBranchContent {...branchContentProps}>
                   {indentGuide}
                   {tree.collection

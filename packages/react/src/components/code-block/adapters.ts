@@ -142,7 +142,7 @@ export function createHighlightJsAdapter<T extends HighlightJsHighlighterBase>(
           (meta?.addedLineNumbers?.length ?? 0) > 0 ||
           (meta?.removedLineNumbers?.length ?? 0) > 0
 
-        const result = ctx.highlight(code.trim(), {
+        const result = ctx.highlight(code, {
           language,
           ...highlightOptions,
         })

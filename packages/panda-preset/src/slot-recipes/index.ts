@@ -30,6 +30,7 @@ import { listboxSlotRecipe } from "./listbox"
 import { marqueeSlotRecipe } from "./marquee"
 import { menuSlotRecipe } from "./menu"
 import { nativeSelectSlotRecipe } from "./native-select"
+import { navigationMenuSlotRecipe } from "./navigation-menu"
 import { numberInputSlotRecipe } from "./number-input"
 import { pinInputSlotRecipe } from "./pin-input"
 import { popoverSlotRecipe } from "./popover"
@@ -55,6 +56,7 @@ import { tagsInputSlotRecipe } from "./tags-input"
 import { timelineSlotRecipe } from "./timeline"
 import { toastSlotRecipe } from "./toast"
 import { tooltipSlotRecipe } from "./tooltip"
+import { tourSlotRecipe } from "./tour"
 import { treeViewSlotRecipe } from "./tree-view"
 
 export const slotRecipes = {
@@ -84,6 +86,7 @@ export const slotRecipes = {
   list: listSlotRecipe,
   listbox: listboxSlotRecipe,
   menu: menuSlotRecipe,
+  navigationMenu: navigationMenuSlotRecipe,
   nativeSelect: nativeSelectSlotRecipe,
   numberInput: numberInputSlotRecipe,
   pinInput: pinInputSlotRecipe,
@@ -109,6 +112,7 @@ export const slotRecipes = {
   tagsInput: tagsInputSlotRecipe,
   toast: toastSlotRecipe,
   tooltip: tooltipSlotRecipe,
+  tour: tourSlotRecipe,
   status: statusSlotRecipe,
   timeline: timelineSlotRecipe,
   colorPicker: colorPickerSlotRecipe,

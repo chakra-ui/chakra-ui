@@ -1,0 +1,184 @@
+---
+title: Navigation Menu
+description: A site navigation bar with dropdown panels for groups of links.
+links:
+  source: components/navigation-menu
+  storybook: components-navigation-menu--basic
+  recipe: navigation-menu
+  ark: https://ark-ui.com/docs/components/navigation-menu
+---
+
+<ExampleTabs name="navigation-menu-basic" />
+
+## Usage
+
+```jsx
+import { NavigationMenu } from "@chakra-ui/react"
+```
+
+```jsx
+<NavigationMenu.Root>
+  <NavigationMenu.List>
+    <NavigationMenu.Item value="products">
+      <NavigationMenu.Trigger>
+        <NavigationMenu.TriggerIndicator />
+      </NavigationMenu.Trigger>
+      <NavigationMenu.Content>
+        <NavigationMenu.Link />
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+    <NavigationMenu.Item value="pricing">
+      <NavigationMenu.Link />
+    </NavigationMenu.Item>
+    <NavigationMenu.Indicator />
+  </NavigationMenu.List>
+  <NavigationMenu.ViewportPositioner>
+    <NavigationMenu.Viewport />
+  </NavigationMenu.ViewportPositioner>
+</NavigationMenu.Root>
+```
+
+Each `NavigationMenu.Item` needs a unique `value` and holds either a trigger
+with content, or a link.
+
+The viewport's size comes from Zag as `--viewport-width` and
+`--viewport-height`. Its offset comes from Zag too, as `--viewport-x` in a
+horizontal menu and `--viewport-y` in a vertical one.
+
+## Examples
+
+### Variants
+
+Use the `variant` prop to change how the open trigger and current link look.
+
+<ExampleTabs name="navigation-menu-with-variants" />
+
+### Sizes
+
+Use the `size` prop to change the size of the triggers and links.
+
+<ExampleTabs name="navigation-menu-with-sizes" />
+
+### Media
+
+Compose images, badges and icons inside `NavigationMenu.Link` for richer panels.
+
+<ExampleTabs name="navigation-menu-with-media" />
+
+### Groups
+
+Split a large panel into labelled columns for a mega menu.
+
+<ExampleTabs name="navigation-menu-with-groups" />
+
+### Without Viewport
+
+Leave out `NavigationMenu.Viewport` to show each panel under its own trigger.
+
+<ExampleTabs name="navigation-menu-without-viewport" />
+
+### Indicator
+
+Use `NavigationMenu.Indicator` to show a bar under the open trigger.
+
+<ExampleTabs name="navigation-menu-with-indicator" />
+
+### Click to Open
+
+Use the `disableHoverTrigger` prop to open content on click only.
+
+<ExampleTabs name="navigation-menu-click-to-open" />
+
+### Delays
+
+Use the `openDelay` and `closeDelay` props to change the hover timing.
+
+<ExampleTabs name="navigation-menu-with-delay" />
+
+### Current Link
+
+Use the `current` prop to mark the link for the current page.
+
+<ExampleTabs name="navigation-menu-with-current-link" />
+
+### Vertical
+
+Use `orientation="vertical"` for a sidebar.
+
+<ExampleTabs name="navigation-menu-vertical" />
+
+### Default Value
+
+Use the `defaultValue` prop to open an item on first render.
+
+<ExampleTabs name="navigation-menu-with-default-value" />
+
+### Controlled
+
+Use the `value` and `onValueChange` props to control the open item.
+
+<ExampleTabs name="navigation-menu-controlled" />
+
+### RTL
+
+Wrap the menu in a `LocaleProvider` with a right-to-left locale.
+
+<ExampleTabs name="navigation-menu-with-rtl" />
+
+### Customization
+
+Pair a `variant` with a `colorPalette` to restyle the menu without styling each
+part.
+
+<ExampleTabs name="navigation-menu-custom-styles" />
+
+## Guides
+
+### Router Links
+
+Use `asChild` to render `NavigationMenu.Link` as your framework's link.
+
+```tsx
+"use client"
+
+import { NavigationMenu } from "@chakra-ui/react"
+import NextLink from "next/link"
+import { usePathname } from "next/navigation"
+
+export const PricingLink = () => {
+  const pathname = usePathname()
+  return (
+    <NavigationMenu.Link asChild current={pathname === "/pricing"}>
+      <NextLink href="/pricing">Pricing</NextLink>
+    </NavigationMenu.Link>
+  )
+}
+```
+
+## Accessibility
+
+- **Root** renders a `nav` element.
+- **List** moves focus between triggers and links with the arrow keys, following
+  the `orientation`.
+- **Trigger** opens its content with Enter or Space, and sets `aria-expanded`.
+- **Content** receives focus with Tab once open. Escape closes it and returns
+  focus to the trigger.
+- **Link** with `current` sets `aria-current="page"`.
+
+## Props
+
+### Root
+
+<PropTable component="NavigationMenu" part="Root" />
+
+### Item
+
+<PropTable component="NavigationMenu" part="Item" />
+
+### Link
+
+<PropTable component="NavigationMenu" part="Link" />
+
+### ViewportPositioner
+
+<PropTable component="NavigationMenu" part="ViewportPositioner" />

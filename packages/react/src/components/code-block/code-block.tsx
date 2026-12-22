@@ -83,7 +83,8 @@ const RootBase = forwardRef<HTMLDivElement, RootBaseProps>(
       [metaProp, defaultColorScheme],
     )
 
-    const code = codeProp.trim()
+    // Drop blank lines before the code, but keep the first line's indentation
+    const code = codeProp.replace(/^\s*\n/, "").trimEnd()
     const codeLines = code.split("\n").length
 
     const clipboard = useClipboard({
