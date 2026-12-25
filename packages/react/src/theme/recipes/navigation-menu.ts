@@ -1,18 +1,12 @@
 import { navigationMenuAnatomy } from "../../anatomy"
 import { defineSlotRecipe } from "../../styled-system"
 
-const panel = {
-  bg: "bg.panel",
-  borderRadius: "l3",
-  boxShadow: "lg",
-  outline: "0",
-}
-
 export const navigationMenuSlotRecipe = defineSlotRecipe({
   className: "chakra-navigation-menu",
   slots: navigationMenuAnatomy.keys(),
   base: {
     root: {
+      "--navigation-menu-bg": "colors.bg.panel",
       "--navigation-menu-z-index": "zIndex.dropdown",
       "--navigation-menu-gap": "spacing.2",
       position: "relative",
@@ -32,10 +26,7 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       position: "static",
     },
     trigger: {
-      display: "inline-flex",
-      h: "9",
-      px: "3",
-      textStyle: "sm",
+      display: "flex",
       alignItems: "center",
       gap: "1",
       fontWeight: "medium",
@@ -48,23 +39,23 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       transitionProperty: "common",
       transitionDuration: "moderate",
       focusVisibleRing: "inside",
-      _hover: { bg: "bg.muted" },
-      _open: { bg: "bg.muted" },
       _disabled: { layerStyle: "disabled" },
-      _icon: {
-        transitionProperty: "rotate",
-        transitionDuration: "moderate",
+    },
+    triggerIndicator: {
+      display: "inline-flex",
+      ms: "auto",
+      transition: "rotate 0.2s",
+      _icon: { width: "1em", height: "1em" },
+      _horizontal: {
+        _open: { rotate: "180deg" },
       },
-      "[data-orientation=horizontal] &": {
-        "&[data-state=open] > svg:last-child": { rotate: "180deg" },
+      _vertical: {
+        rotate: "-90deg",
+        _open: { rotate: "0deg" },
       },
-      "[data-orientation=vertical] &": { width: "full" },
     },
     link: {
-      display: "inline-flex",
-      minH: "9",
-      px: "3",
-      textStyle: "sm",
+      display: "flex",
       alignItems: "center",
       gap: "2",
       fontWeight: "medium",
@@ -75,34 +66,26 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       transitionProperty: "common",
       transitionDuration: "moderate",
       focusVisibleRing: "inside",
-      _hover: { bg: "bg.muted" },
-      _current: { bg: "colorPalette.subtle", color: "colorPalette.fg" },
-      "[data-orientation=vertical] &": { width: "full" },
       _disabled: { layerStyle: "disabled" },
-      "[data-part=content] &": {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        gap: "0.5",
-        fontWeight: "normal",
-        py: "2",
-      },
     },
     content: {
-      ...panel,
+      bg: "var(--navigation-menu-bg)",
+      borderRadius: "l3",
+      boxShadow: "lg",
+      outline: "0",
       p: "3",
       textStyle: "sm",
       position: "absolute",
       width: "max-content",
       top: "calc(100% + var(--navigation-menu-gap))",
       insetStart: "0",
-      zIndex: "var(--navigation-menu-z-index)",
+      zIndex: "calc(var(--navigation-menu-z-index) + var(--layer-index, 0))",
       _open: { animationStyle: "slide-fade-in", animationDuration: "fast" },
       _closed: {
         animationStyle: "slide-fade-out",
         animationDuration: "faster",
       },
-      "[data-part=viewport] &": {
+      "&[data-viewport]": {
         top: "0",
         bg: "transparent",
         boxShadow: "none",
@@ -121,6 +104,20 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
         "--slide-from-right-distance": "sizes.12",
         "--slide-to-left-distance": "sizes.12",
         "--slide-to-right-distance": "sizes.12",
+        "--slide-from-top-distance": "sizes.8",
+        "--slide-from-bottom-distance": "sizes.8",
+        "--slide-to-top-distance": "sizes.8",
+        "--slide-to-bottom-distance": "sizes.8",
+      },
+      _vertical: {
+        "&[data-motion=from-start]": {
+          animationName: "fade-in, slide-from-top",
+        },
+        "&[data-motion=from-end]": {
+          animationName: "fade-in, slide-from-bottom",
+        },
+        "&[data-motion=to-start]": { animationName: "fade-out, slide-to-top" },
+        "&[data-motion=to-end]": { animationName: "fade-out, slide-to-bottom" },
       },
     },
     viewportPositioner: {
@@ -128,14 +125,17 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       top: "100%",
       left: "0",
       pointerEvents: "none",
-      zIndex: "var(--navigation-menu-z-index)",
+      zIndex: "calc(var(--navigation-menu-z-index) + var(--layer-index, 0))",
       _vertical: {
         top: "0",
         left: "100%",
       },
     },
     viewport: {
-      ...panel,
+      bg: "var(--navigation-menu-bg)",
+      borderRadius: "l3",
+      boxShadow: "lg",
+      outline: "0",
       position: "relative",
       overflow: "hidden",
       pointerEvents: "auto",
@@ -173,5 +173,85 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       _open: { animationName: "fade-in", animationDuration: "fast" },
       _closed: { animationName: "fade-out", animationDuration: "faster" },
     },
+    itemIndicator: {
+      bg: "colorPalette.solid",
+      borderRadius: "full",
+      _horizontal: { height: "0.5", width: "full" },
+      _vertical: { width: "0.5", height: "full" },
+    },
+    arrow: {
+      boxSize: "2.5",
+      bg: "var(--navigation-menu-bg)",
+      rotate: "45deg",
+      borderTopLeftRadius: "l1",
+    },
+  },
+
+  variants: {
+    variant: {
+      subtle: {
+        trigger: {
+          _hover: { bg: "bg.muted" },
+          _open: { bg: "bg.muted" },
+        },
+        link: {
+          _hover: { bg: "bg.muted" },
+          _current: { bg: "colorPalette.subtle", color: "colorPalette.fg" },
+        },
+      },
+      solid: {
+        trigger: {
+          _hover: { bg: "bg.muted" },
+          _open: {
+            bg: "colorPalette.solid",
+            color: "colorPalette.contrast",
+            _hover: { bg: "colorPalette.solid" },
+          },
+        },
+        link: {
+          _hover: { bg: "bg.muted" },
+          _current: {
+            bg: "colorPalette.solid",
+            color: "colorPalette.contrast",
+            _hover: { bg: "colorPalette.solid" },
+          },
+        },
+      },
+      plain: {
+        trigger: {
+          color: "fg.muted",
+          _hover: { color: "fg" },
+          _open: { color: "fg" },
+        },
+        link: {
+          color: "fg.muted",
+          _hover: { color: "fg" },
+          _current: {
+            color: "colorPalette.fg",
+            _hover: { color: "colorPalette.fg" },
+          },
+        },
+      },
+    },
+
+    size: {
+      sm: {
+        trigger: { h: "8", px: "2.5", textStyle: "xs" },
+        link: { minH: "8", px: "2.5", py: "1", textStyle: "xs" },
+      },
+      md: {
+        trigger: { h: "9", px: "3", textStyle: "sm" },
+        link: { minH: "9", px: "3", py: "1.5", textStyle: "sm" },
+      },
+      lg: {
+        trigger: { h: "10", px: "4", textStyle: "md" },
+        link: { minH: "10", px: "4", py: "2", textStyle: "md" },
+      },
+    },
+  },
+
+  defaultVariants: {
+    variant: "subtle",
+    size: "md",
   },
 })

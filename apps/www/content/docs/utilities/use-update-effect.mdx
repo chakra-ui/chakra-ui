@@ -1,0 +1,22 @@
+---
+title: useUpdateEffect
+description: Used to run an effect on updates, but not on mount.
+links:
+  source: hooks/use-update-effect.ts
+---
+
+<ExampleTabs name="use-update-effect-basic" />
+
+## Usage
+
+The `useUpdateEffect` hook works like `useEffect`, but skips the first render.
+
+```tsx
+import { useUpdateEffect } from "@chakra-ui/react"
+```
+
+```tsx
+useUpdateEffect(() => {
+  saveSettings(settings)
+}, [settings])
+```

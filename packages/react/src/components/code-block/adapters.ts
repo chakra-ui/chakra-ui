@@ -133,7 +133,7 @@ export function createHighlightJsAdapter<T extends HighlightJsHighlighterBase>(
       })
     },
     getHighlighter: (ctx) => {
-      return ({ code, language = "plaintext", meta }) => {
+      return ({ code, language, meta }) => {
         if (!ctx) {
           return { code, highlighted: false }
         }
@@ -142,12 +142,15 @@ export function createHighlightJsAdapter<T extends HighlightJsHighlighterBase>(
           (meta?.addedLineNumbers?.length ?? 0) > 0 ||
           (meta?.removedLineNumbers?.length ?? 0) > 0
 
-        const result = ctx.highlight(code, {
-          language,
-          ...highlightOptions,
-        })
+        const options = { language, ...highlightOptions }
 
-        const lines = splitHighlightJsLines(result.value)
+        // highlight.js/lib/core does not register "plaintext", so code
+        // without a language is escaped here instead of highlighted
+        const html = options.language
+          ? ctx.highlight(code, options).value
+          : escapeHtml(code)
+
+        const lines = splitHighlightJsLines(html)
 
         return {
           highlighted: true,
@@ -175,6 +178,14 @@ export function createHighlightJsAdapter<T extends HighlightJsHighlighterBase>(
     },
   }
 }
+
+const escapeHtml = (value: string): string =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;")
 
 // highlight.js keeps a multi-line token (block comment, template string) in
 // one span, so each line closes the spans still open and the next reopens them

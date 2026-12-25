@@ -894,9 +894,26 @@ export type MenuVariantMap = {
 
 // NavigationMenu
 
-export type NavigationMenuSlot = "root" | "viewportPositioner" | "viewport" | "trigger" | "content" | "list" | "item" | "link" | "indicator" | "itemIndicator" | "arrow"
+export type NavigationMenuSlot =
+  | "root"
+  | "viewportPositioner"
+  | "viewport"
+  | "trigger"
+  | "content"
+  | "list"
+  | "item"
+  | "link"
+  | "indicator"
+  | "itemIndicator"
+  | "arrow"
+  | "triggerIndicator"
 
-export interface NavigationMenuVariant {}
+export interface NavigationMenuVariant {
+  /** @default "subtle" */
+  variant?: "subtle" | "solid" | "plain" | undefined
+  /** @default "md" */
+  size?: "sm" | "md" | "lg" | undefined
+}
 
 export type NavigationMenuVariantProps = {
   [K in keyof NavigationMenuVariant]?: ConditionalValue<NavigationMenuVariant[K]> | undefined

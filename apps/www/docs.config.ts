@@ -260,10 +260,25 @@ const docsLinks: NavItem = {
       url: "utilities",
       items: [
         {
+          title: "Concepts",
+          items: [{ title: "Overview", url: "overview" }],
+        },
+        {
           title: "Hooks",
           items: [
-            { title: "useDisclosure", url: "use-disclosure" },
+            { title: "useAsyncList", url: "use-async-list" },
             { title: "useBreakpoint", url: "use-breakpoint" },
+            { title: "useCallbackRef", url: "use-callback-ref" },
+            { title: "useConst", url: "use-const" },
+            {
+              title: "useControllableState",
+              url: "use-controllable-state",
+            },
+            { title: "useDisclosure", url: "use-disclosure" },
+            { title: "useElementRect", url: "use-element-rect" },
+            { title: "useMediaQuery", url: "use-media-query" },
+            { title: "usePrevious", url: "use-previous" },
+            { title: "useUpdateEffect", url: "use-update-effect" },
           ],
         },
       ],

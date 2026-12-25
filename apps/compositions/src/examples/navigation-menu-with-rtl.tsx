@@ -1,46 +1,54 @@
 import {
   Box,
+  HStack,
   LocaleProvider,
   NavigationMenu,
   Stack,
   Text,
 } from "@chakra-ui/react"
-import { LuChevronDown } from "react-icons/lu"
+import { ChakraLogo } from "compositions/lib/chakra-logo"
 
 export const NavigationMenuWithRtl = () => {
   return (
     <LocaleProvider locale="ar-AE">
-      <Box minH="sm" dir="rtl">
-        <NavigationMenu.Root>
-          <NavigationMenu.List>
-            {menus.map((menu) => (
-              <NavigationMenu.Item key={menu.value} value={menu.value}>
-                <NavigationMenu.Trigger>
-                  {menu.label} <LuChevronDown />
-                </NavigationMenu.Trigger>
-                <NavigationMenu.Content>
-                  <Stack gap="0" width="3xs">
-                    {menu.links.map((link) => (
-                      <NavigationMenu.Link key={link} href="#">
-                        <Text>{link}</Text>
-                      </NavigationMenu.Link>
-                    ))}
-                  </Stack>
-                </NavigationMenu.Content>
-              </NavigationMenu.Item>
-            ))}
-            <NavigationMenu.Indicator />
-          </NavigationMenu.List>
-          <NavigationMenu.ViewportPositioner align="end">
-            <NavigationMenu.Viewport />
-          </NavigationMenu.ViewportPositioner>
-        </NavigationMenu.Root>
+      <Box minH="52" dir="rtl">
+        <HStack as="header" gap="6">
+          <HStack gap="1.5" fontWeight="semibold">
+            <ChakraLogo /> Chakra UI
+          </HStack>
+
+          <NavigationMenu.Root>
+            <NavigationMenu.List>
+              {items.map((item) => (
+                <NavigationMenu.Item key={item.value} value={item.value}>
+                  <NavigationMenu.Trigger>
+                    {item.label} <NavigationMenu.TriggerIndicator />
+                  </NavigationMenu.Trigger>
+                  <NavigationMenu.Content>
+                    <Stack gap="0" width="3xs">
+                      {item.links.map((link) => (
+                        <NavigationMenu.Link key={link} href="#">
+                          <Text>{link}</Text>
+                        </NavigationMenu.Link>
+                      ))}
+                    </Stack>
+                  </NavigationMenu.Content>
+                </NavigationMenu.Item>
+              ))}
+              <NavigationMenu.Indicator />
+            </NavigationMenu.List>
+
+            <NavigationMenu.ViewportPositioner align="end">
+              <NavigationMenu.Viewport />
+            </NavigationMenu.ViewportPositioner>
+          </NavigationMenu.Root>
+        </HStack>
       </Box>
     </LocaleProvider>
   )
 }
 
-const menus = [
+const items = [
   { value: "products", label: "المنتجات", links: ["التحليلات", "التقارير"] },
   { value: "company", label: "الشركة", links: ["من نحن", "الوظائف", "تواصل"] },
 ]

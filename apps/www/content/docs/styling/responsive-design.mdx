@@ -14,7 +14,7 @@ const breakpoints = {
   base: "0rem", // 0px
   sm: "30rem", // ~480px
   md: "48rem", // ~768px
-  lg: "62rem", // ~992px
+  lg: "64rem", // ~1024px
   xl: "80rem", // ~1280px
   "2xl": "96rem", // ~1536px
 }
@@ -46,7 +46,7 @@ an example:
 <Text fontWeight={["medium", undefined, undefined, "bold"]}>Text</Text>
 ```
 
-Notice the use of `undefined` for the breakpoints to skip the `md` and `lg`
+Notice the use of `undefined` for the breakpoints to skip the `sm` and `md`
 breakpoints.
 
 ## Breakpoint targeting
@@ -74,15 +74,16 @@ to apply styles only in the `lg` breakpoint, using the `lgOnly` property:
 
 ### Down breakpoint
 
-To target a breakpoint and below, use the `Down` notation. This creates clear
-boundaries for responsive variants. Here's an example of how to apply styles
-from the `sm` breakpoint and below:
+To target everything below a breakpoint, use the `Down` notation. This creates
+clear boundaries for responsive variants. Here's an example of how to apply
+styles below the `sm` breakpoint:
 
 ```jsx
 <Text fontWeight={{ smDown: "bold" }}>Text</Text>
 ```
 
-> This text will be bold from `base` up to and including the `sm` breakpoint.
+> This text will be bold from `base` up to, but not including, the `sm`
+> breakpoint.
 
 ## Hiding elements at breakpoint
 
@@ -122,10 +123,10 @@ This way, you can avoid style leaking from one variant to another.
 <Button variant={{ base: "solid", md: "outline" }}>Button</Button>
 
 // good ✅
-<Button variant={{ smDown: "solid", md: "outline" }}>Button</Button>
+<Button variant={{ mdDown: "solid", md: "outline" }}>Button</Button>
 ```
 
-This creates clear boundaries without style accumulation. :::
+This creates clear boundaries without style accumulation.
 
 ## FAQs
 

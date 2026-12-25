@@ -176,4 +176,61 @@ describe("createOverlay", () => {
       value: undefined,
     })
   })
+
+  it("resolves the earlier open() promise when the same id is opened again", async () => {
+    const overlay = createOverlay(() => <div />)
+
+    const first = overlay.open("details", {})
+    const second = overlay.open("details", {})
+
+    expect(await settled(first)).toEqual({
+      status: "settled",
+      value: undefined,
+    })
+
+    void overlay.close("details", "done")
+    expect(await settled(second)).toEqual({
+      status: "settled",
+      value: "done",
+    })
+  })
+
+  it("resolves the pending close() promise when the same id is opened again", async () => {
+    const overlay = createOverlay(() => <div />)
+
+    overlay.open("details", {})
+    const closed = overlay.close("details")
+    const exited = overlay.waitForExit("details")
+    overlay.open("details", {})
+
+    expect(await settled(closed)).toEqual({
+      status: "settled",
+      value: undefined,
+    })
+    expect(await settled(exited)).toEqual({
+      status: "settled",
+      value: undefined,
+    })
+  })
+
+  it("resolves every close() promise when close runs twice before the exit completes", async () => {
+    const overlay = createOverlay(() => <div />)
+
+    overlay.open("details", {})
+    const first = overlay.close("details")
+    const second = overlay.close("details")
+
+    const { onExitComplete } = overlay.get("details") as CreateOverlayProps
+    onExitComplete?.()
+
+    expect(await settled(first)).toEqual({
+      status: "settled",
+      value: undefined,
+    })
+    expect(await settled(second)).toEqual({
+      status: "settled",
+      value: undefined,
+    })
+    expect(overlay.has("details")).toBe(false)
+  })
 })
