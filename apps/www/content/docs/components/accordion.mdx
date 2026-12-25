@@ -127,8 +127,8 @@ import { useAccordionItemContext } from "@chakra-ui/react"
 const AccordionItemStatus = () => {
   const item = useAccordionItemContext()
   return (
-    <Box color={item.open ? "green.500" : "gray.500"}>
-      {item.open ? "Expanded" : "Collapsed"}
+    <Box color={item.expanded ? "green.500" : "gray.500"}>
+      {item.expanded ? "Expanded" : "Collapsed"}
     </Box>
   )
 }
