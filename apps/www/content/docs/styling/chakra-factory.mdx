@@ -133,7 +133,7 @@ const { isValidProperty } = defaultSystem
 
 function shouldForwardProp(prop: string, variantKeys: string[]) {
   const chakraSfp = !variantKeys?.includes(prop) && !isValidProperty(prop)
-  return isPropValid(prop) || chakraSfp
+  return isPropValid(prop) && chakraSfp
 }
 
 const Component = chakra("div", {}, { shouldForwardProp })
