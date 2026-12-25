@@ -131,10 +131,13 @@ export function useAsyncList<T, C = string>(
 
   const start = useCallback(
     (options: { cursor: C | undefined; append: boolean }) => {
-      const load = loadRef.current
-      if (!load) return
-
       controllerRef.current?.abort()
+      const load = loadRef.current
+      if (!load) {
+        setPending(false)
+        return
+      }
+
       const controller = new AbortController()
       controllerRef.current = controller
 
