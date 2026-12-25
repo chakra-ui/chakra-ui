@@ -178,10 +178,12 @@ export function useAsyncList<T, C = string>(
     [loadRef, stateRef],
   )
 
+  const enabled = !!load
+
   useEffect(() => {
     const controller = start({ cursor: undefined, append: false })
     return () => controller?.abort()
-  }, [filterText, attempt, depsKey, start])
+  }, [filterText, attempt, depsKey, enabled, start])
 
   const loadMore = useCallback(() => {
     const { pending, result, depsKey } = stateRef.current
