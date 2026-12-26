@@ -1,5 +1,15 @@
 # @chakra-ui/codemod
 
+## 3.39.0
+
+### Patch Changes
+
+- [#11101](https://github.com/chakra-ui/chakra-ui/pull/11101)
+  [`1f63f07`](https://github.com/chakra-ui/chakra-ui/commit/1f63f0786b4271384633bf19e9a2b212789bc3bf)
+  Thanks [@0x1bitcrack3r](https://github.com/0x1bitcrack3r)! - - Remove the
+  unused `is-git-clean` dependency and move `@types/node` to `devDependencies`,
+  so installing the codemod no longer pulls them in.
+
 ## 3.38.0
 
 ### Patch Changes
