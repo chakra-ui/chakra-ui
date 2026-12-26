@@ -1,0 +1,146 @@
+---
+title: "Chakra UI 2026: Year in Review"
+description:
+  "Our seventh year, and one of our busiest. What we shipped, how Chakra UI
+  grew, and where we're heading next"
+type: article
+authors: ["lope", "esther"]
+publishedAt: "2026-12-30"
+---
+
+Hey everyone 👋
+
+2026 was Chakra's seventh year and one of our busiest yet, so we wanted to end
+it by looking back at what we shipped and sharing where we're going next. Thank
+you to everyone who used Chakra this year, and to everyone who opened an issue
+or sent us a fix along the way.
+
+## The year in numbers
+
+<StatGrid
+  items={[
+    { label: "New components", value: "9" },
+    { label: "Downloads", value: "81.4M" },
+    { label: "Pull requests merged", value: "217" },
+    { label: "Contributors", value: "62" },
+    { label: "Issues closed", value: "143" },
+  ]}
+/>
+
+In January, `@chakra-ui/react` was downloaded around 1M times a week, and by
+December that had grown to 2.6M.
+
+<img
+  src="/images/2026-weekly-downloads.png"
+  alt="Weekly downloads of @chakra-ui/react through 2026, rising from about 1M to 2.6M"
+/>
+
+## New components
+
+We shipped nine new components this year, starting with the Rich Text Editor in
+January and closing with Navigation Menu and Tour in December.
+
+<ComponentShowcase
+  items={[
+    { name: "rich-text-editor", version: "v3.31" },
+    { name: "marquee", version: "v3.32" },
+    { name: "date-picker", version: "v3.34" },
+    { name: "calendar", version: "v3.34" },
+    { name: "floating-panel", version: "v3.36" },
+    { name: "date-input", version: "v3.37" },
+    { name: "command", version: "v3.38" },
+    { name: "navigation-menu", version: "v3.39" },
+    { name: "tour", version: "v3.39" },
+  ]}
+/>
+
+**[DatePicker](/docs/components/date-picker)** had been our most requested
+component for years, and it finally shipped in March together with an inline
+**[Calendar](/docs/components/calendar)**. For forms where typing a date is
+quicker than picking one, we followed it up with
+**[DateInput](/docs/components/date-input)** in August.
+
+<ExampleTabs name="date-picker-basic" />
+
+**[Command](/docs/components/command)** gives you a `⌘K` palette in a few lines
+of code, so people can search your app and run actions from the keyboard.
+
+<ExampleTabs name="command-basic" />
+
+We're closing the year with two more in v3.39.
+**[Navigation Menu](/docs/components/navigation-menu)** is for site headers with
+dropdown panels, while **[Tour](/docs/components/tour)** walks new users through
+your interface one step at a time.
+
+<ExampleTabs name="navigation-menu-basic" />
+
+<ExampleTabs name="tour-basic" />
+
+You can read more about the other components in our [Q1](/blog/q1-2026-recap)
+and [Q2 & Q3](/blog/q2-q3-2026-recap) recaps.
+
+## Chakra UI skills
+
+A lot of Chakra code is now written with an AI assistant in the loop, so in
+April we added **[Chakra UI skills](/docs/get-started/ai/skills)**. There are
+three of them, for building new UI, migrating from v2 and refactoring existing
+code, and they kick in on their own when you ask your coding agent for help, so
+it writes Chakra the way we would.
+
+```bash
+npx skills add https://github.com/chakra-ui/chakra-ui/tree/main/skills
+```
+
+They work alongside our [MCP server](/docs/get-started/ai/mcp-server) and the
+[llms.txt](/docs/get-started/ai/llms) docs.
+
+## Chakra Shipped
+
+In July we launched **[Shipped](/shipped)**, a page where teams tell the story
+of what they built with Chakra UI in their own words. The first four could not
+be more different: an AI planner
+([Tree-Structured Planning](/shipped/tree-structured-planning)), an agent-first
+IDE ([TM Code](/shipped/tm-code)), a blockchain explorer
+([Blockscout](/shipped/blockscout)) and an analytics platform
+([Vemetric](/shipped/vemetric)). If you've built something with Chakra, we'd
+love to feature it too.
+
+## Smaller wins
+
+- **Easier upgrades:** the [codemod](/docs/get-started/migration) handles most
+  of the move from v2 to v3, and it now takes a few seconds instead of around 30
+- **Faster recipes:** repeated variant lookups are about 70 to 90 times faster,
+  which you'll notice most in large lists and tables
+- **Documented hooks:** `useDisclosure`, `useBreakpoint` and the rest of our
+  hooks now have docs in the [Utilities](/docs/utilities/overview) section
+
+## What's next: Chakra UI v4
+
+Next year we're focused on v4, which moves Chakra's styling to
+[Panda](https://panda-css.com) so your CSS is generated at build time, while the
+components and API you know stay the same. You can follow along and share
+feedback in the
+[v4 discussion on GitHub](https://github.com/chakra-ui/chakra-ui/discussions/10959).
+
+## Thank you
+
+Chakra is maintained by a small team, so a year like this only happens because
+of the people who contribute. Thank you to
+[@kalisaNkevin](https://github.com/kalisaNkevin),
+[@dfedoryshchev](https://github.com/dfedoryshchev),
+[@giaBaoJS](https://github.com/giaBaoJS),
+[@isBatak](https://github.com/isBatak),
+[@WahabKhan7528](https://github.com/WahabKhan7528),
+[@salehghotbani](https://github.com/salehghotbani),
+[@MFA-G](https://github.com/MFA-G), [@sanjibani](https://github.com/sanjibani),
+[@farisbasha](https://github.com/farisbasha),
+[@sinaAvZ](https://github.com/sinaAvZ),
+[@kukanggg89](https://github.com/kukanggg89) and everyone else who sent a pull
+request this year, and to the sponsors who keep Chakra free and open source 💚
+
+If you'd like to join them, our
+[contributing guide](/docs/get-started/contributing) is the best place to start,
+and you can also support the project on
+[Open Collective](https://opencollective.com/chakra-ui).
+
+Happy holidays, and see you in 2027! 🎄
