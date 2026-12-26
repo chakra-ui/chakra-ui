@@ -1,5 +1,26 @@
 # tanstack-router-ts
 
+## 0.0.7
+
+### Patch Changes
+
+- Updated dependencies
+  [[`ad10f4a`](https://github.com/chakra-ui/chakra-ui/commit/ad10f4a83ef851bfae52db67787a070c95ba4ed6),
+  [`acb492e`](https://github.com/chakra-ui/chakra-ui/commit/acb492e5fb7aa191581c806a29b046c96397d895),
+  [`22b76fa`](https://github.com/chakra-ui/chakra-ui/commit/22b76fa46cff0411e37db411727e81ec561bda5c),
+  [`12c48bb`](https://github.com/chakra-ui/chakra-ui/commit/12c48bb64833bbcf5cfcb18a923f5c9d90387796),
+  [`81e0472`](https://github.com/chakra-ui/chakra-ui/commit/81e0472bcc46fa93116c896f8d0459b22118f5a8),
+  [`bee1ee7`](https://github.com/chakra-ui/chakra-ui/commit/bee1ee7ae5fa6d0eb5bb063358a135a795bc04c9),
+  [`ebb65e3`](https://github.com/chakra-ui/chakra-ui/commit/ebb65e3bc1fbb2dc119ff14ce17e49763e305592),
+  [`da2c108`](https://github.com/chakra-ui/chakra-ui/commit/da2c1080b6d69427045446517d6a9490983b7d91),
+  [`dde99f8`](https://github.com/chakra-ui/chakra-ui/commit/dde99f83a8c8bcdf557ed6baa21b72c14f45bd2d),
+  [`2a44440`](https://github.com/chakra-ui/chakra-ui/commit/2a44440ddfabcf60ea4f16a73a1291472fe0f32f),
+  [`83a1e3e`](https://github.com/chakra-ui/chakra-ui/commit/83a1e3ee9489835cf63b11a7e7fe631d25d9a1f1),
+  [`1765e51`](https://github.com/chakra-ui/chakra-ui/commit/1765e51438b99f9f158f61d1603b000c3c45382c),
+  [`9a2bad0`](https://github.com/chakra-ui/chakra-ui/commit/9a2bad09163c4d11f5a557e483b328544741d4d9),
+  [`3555358`](https://github.com/chakra-ui/chakra-ui/commit/3555358d25d5479d4f16e5519897dec233e5476d)]:
+  - @chakra-ui/react@3.39.0
+
 ## 0.0.6
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @chakra-ui/cli
 
+## 3.39.0
+
+### Patch Changes
+
+- [#11073](https://github.com/chakra-ui/chakra-ui/pull/11073)
+  [`538185c`](https://github.com/chakra-ui/chakra-ui/commit/538185c6b62b4c445f389664798a8eada8bdc8b3)
+  Thanks [@MFA-G](https://github.com/MFA-G)! - Update `zod` to v4 to resolve
+  GHSA-mrhx-c7xc-m3w5.
+
 ## 3.38.0
 
 ### Patch Changes
