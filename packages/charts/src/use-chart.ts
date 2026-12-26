@@ -104,11 +104,11 @@ export function useChart<T = any>(props: UseChartProps<T>) {
   }
 
   function getMin(key: keyof T) {
-    return Math.min(...data.map((d) => Number(d[key])))
+    return data.reduce((min, d) => Math.min(min, Number(d[key])), Infinity)
   }
 
   function getMax(key: keyof T) {
-    return Math.max(...data.map((d) => Number(d[key])))
+    return data.reduce((max, d) => Math.max(max, Number(d[key])), -Infinity)
   }
 
   function getValuePercent(key: keyof T, value: number, domain?: ValueDomain) {
