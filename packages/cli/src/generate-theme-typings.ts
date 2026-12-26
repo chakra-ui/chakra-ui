@@ -26,8 +26,7 @@ export async function generateThemeTypings({
   template?: TypingsTemplate
   onError?: () => void
 }) {
-  const { default: ora } = await import("ora")
-  const spinner = ora("Generating Theme Typings").start()
+  console.error("Generating Theme Typings")
 
   try {
     const start = process.hrtime.bigint()
@@ -42,24 +41,18 @@ export async function generateThemeTypings({
 
     const outPath = await resolveOutputPath(out)
 
-    spinner.info()
-    spinner.text = `Write file "${outPath}"...`
-
     writeFileSync(outPath, typings, "utf8")
 
     const end = process.hrtime.bigint()
     const duration = (Number(end - start) / 1e9).toFixed(2)
 
-    spinner.succeed(`Done in ${duration}s`)
+    console.error(`Done in ${duration}s`)
   } catch (e) {
-    spinner.fail("An error occurred")
+    console.error("An error occurred")
     if (e instanceof Error) {
       console.error(e.message)
     }
-    spinner.stop()
     onError?.()
-  } finally {
-    spinner.stop()
   }
 }
 

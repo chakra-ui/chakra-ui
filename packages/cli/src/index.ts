@@ -6,7 +6,6 @@ import {
   generateThemeTypings,
   themeInterfaceDestination,
 } from "./generate-theme-typings.js"
-import { initCLI } from "./utils/init-cli.js"
 
 interface OptionsType {
   out?: string
@@ -18,8 +17,6 @@ interface OptionsType {
 }
 
 export async function run() {
-  await initCLI()
-
   program
     .command("tokens <source>")
     .option(
