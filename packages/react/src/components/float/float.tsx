@@ -103,7 +103,10 @@ export const Float = forwardRef<HTMLDivElement, FloatProps>(
           const [side, align] = v.split("-")
           const mapX: Dict = { start: "-50%", center: "-50%", end: "50%" }
           const mapY: Dict = { top: "-50%", middle: "-50%", bottom: "50%" }
-          return `${mapX[align]} ${mapY[side]}`
+          const base = `${mapX[align]} ${mapY[side]}`
+          if (align === "center") return base
+          const mapXRtl: Dict = { start: "50%", end: "-50%" }
+          return { base, _rtl: `${mapXRtl[align]} ${mapY[side]}` }
         }),
       }),
       [offset, offsetX, offsetY, placement],
