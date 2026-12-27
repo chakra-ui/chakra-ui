@@ -1,7 +1,7 @@
 ---
 title: Utilities
 description:
-  The utility API is a way to create your own CSS properties, map existing
+  The utility API is a way to create your own CSS properties and map existing
   properties to a set of values or tokens.
 ---
 
@@ -10,11 +10,11 @@ Here are the properties you need to define or customize a utility:
 - `shorthand`: The shorthand or alias version of the property
 - `values`: The possible values the property can have. Could be a token
   category, or an enum of values, string, number, or boolean.
-- `transform`: A function that converts the value to a valid css object
+- `transform`: A function that converts the value to a valid CSS object
 
 ## Creating a custom utility
 
-Let's say you want to create new property `br` that applies a border radius to
+Let's say you want to create a new property `br` that applies a border radius to
 an element.
 
 ```tsx title="components/ui/provider.tsx"
@@ -47,7 +47,7 @@ function App() {
 ### Using enum values
 
 Let's say we want to create a new property `borderAccent` that applies a limited
-set of inline border to an element and automatically applies the border color.
+set of inline borders to an element and automatically applies the border color.
 
 ```tsx title="components/ui/provider.tsx"
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
