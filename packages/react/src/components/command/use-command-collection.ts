@@ -374,13 +374,19 @@ export function useCommandCollection<T extends CommandItem>(
 
   const reset = useCallback(
     (value: string | null = null) => {
+      const { pages, tree, onPageChange } = stateRef.current
+      const current = pages.at(-1) ?? null
+      const next = value != null ? (tree.items.get(value) ?? null) : null
+
       queriesRef.current.clear()
       historyRef.current = []
       setQuery("")
       setHighlightedValue(null)
       setPageValue(value)
+
+      if (next !== current) onPageChange?.(next)
     },
-    [setQuery],
+    [setQuery, stateRef],
   )
 
   const isPage = useCallback(

@@ -50,3 +50,40 @@ describe("CodeBlock highlight.js adapter", () => {
     }
   })
 })
+
+describe("CodeBlock highlight.js adapter without a language", () => {
+  const hljsCore = {
+    highlight: (code: string, options: { language: string }) => {
+      if (options.language !== "typescript") {
+        throw new Error(`Unknown language: "${options.language}"`)
+      }
+      return { value: code }
+    },
+    listLanguages: () => ["typescript"],
+    unregisterLanguage: () => {},
+  }
+
+  const coreAdapter = createHighlightJsAdapter<typeof hljsCore>({
+    load: async () => hljsCore,
+    loadSync: () => hljsCore,
+  })
+
+  it("renders the code as plain text lines", () => {
+    const { getByTestId } = render(
+      <CodeBlock.AdapterProvider value={coreAdapter}>
+        <CodeBlock.Root code={"if (a<b && c) {\n  run()\n}"}>
+          <CodeBlock.Content>
+            <CodeBlock.Code>
+              <CodeBlock.CodeText data-testid="code-text" />
+            </CodeBlock.Code>
+          </CodeBlock.Content>
+        </CodeBlock.Root>
+      </CodeBlock.AdapterProvider>,
+    )
+    const lines = getByTestId("code-text").querySelectorAll("[data-line]")
+    expect(lines).toHaveLength(3)
+    expect(lines[0].textContent).toBe("if (a<b && c) {")
+    expect(lines[1].textContent).toBe("  run()")
+    expect(lines[2].textContent).toBe("}")
+  })
+})

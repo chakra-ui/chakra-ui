@@ -32,7 +32,7 @@ components are not included in your final bundle.
 
 ```tsx
 // ❌ This imports the entire Chakra UI library
-import { Button, Input, Modal } from "@chakra-ui/react"
+import { Button, Dialog, Input } from "@chakra-ui/react"
 ```
 
 **After (modular imports)**
@@ -40,8 +40,8 @@ import { Button, Input, Modal } from "@chakra-ui/react"
 ```tsx
 // ✅ Import only the components you need
 import { Button } from "@chakra-ui/react/button"
+import { Dialog } from "@chakra-ui/react/dialog"
 import { Input } from "@chakra-ui/react/input"
-import { Modal } from "@chakra-ui/react/modal"
 ```
 
 ## Modular Recipe Imports
@@ -80,22 +80,32 @@ const system = createSystem(defaultBaseConfig, {
 
 ## Dynamic Component Imports
 
-If you notice that a component is not immediately needed (like modals or complex
-forms), consider dynamic imports:
+If you notice that a component is not immediately needed (like dialogs or
+complex forms), move it to its own file and load that file with a dynamic
+import:
+
+```tsx
+// settings-dialog.tsx
+import { Dialog } from "@chakra-ui/react/dialog"
+
+export const SettingsDialog = () => {
+  return <Dialog.Root>...</Dialog.Root>
+}
+```
 
 ```tsx
 import { Suspense, lazy } from "react"
 
-const Modal = lazy(() =>
-  import("@chakra-ui/react/modal").then((mod) => ({
-    default: mod.Modal,
+const SettingsDialog = lazy(() =>
+  import("./settings-dialog").then((mod) => ({
+    default: mod.SettingsDialog,
   })),
 )
 
 function App() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <Modal.Root>...</Modal.Root>
+      <SettingsDialog />
     </Suspense>
   )
 }

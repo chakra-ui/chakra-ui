@@ -113,6 +113,11 @@ export function createOverlay<TProps extends Dict, TReturn = unknown>(
   }
 
   const open = (id: string, props: TProps) => {
+    if (map.has(id)) {
+      settlePending(id)
+      exitPromises.delete(id)
+    }
+
     const overlayProps = {
       ...options?.props,
       ...props,
@@ -156,6 +161,9 @@ export function createOverlay<TProps extends Dict, TReturn = unknown>(
     }
 
     publish()
+
+    const pendingExit = exitPromises.get(id)
+    if (pendingExit && prevProps.setExitComplete) return pendingExit
 
     const exitPromise = new Promise<void>((resolve) => {
       const overlay = get(id) as CreateOverlayProps<TReturn> & TProps
