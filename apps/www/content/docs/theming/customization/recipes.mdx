@@ -84,7 +84,7 @@ Then you can use the new variant in your components.
 
 ### Custom recipe
 
-Use the `defineRecipe` function to define a custom recipe all together.
+Use the `defineRecipe` function to define a custom recipe.
 
 Here's an example of defining a custom recipe called `Title`
 
@@ -113,7 +113,7 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then, use the new recipe to create a components
+Then, use the new recipe to create a component
 
 ```tsx
 const Title = (props) => {
@@ -261,7 +261,7 @@ const customConfig = defineConfig({
 export const system = createSystem(defaultConfig, customConfig)
 ```
 
-Then you can use the new recipe to create a components
+Then you can use the new recipe to create a component
 
 ```tsx
 const Navbar = (props) => {
