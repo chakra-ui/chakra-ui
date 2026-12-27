@@ -3,7 +3,9 @@ import { isObject } from "../utils"
 export type Operand = string | number | { reference: string }
 type Operator = "+" | "-" | "*" | "/"
 
-const CALC_REGEX = /calc/g
+// Only the calc function name, so custom property names that contain
+// "calc" (e.g. var(--chakra-spacing-my-calc-size)) are left intact.
+const CALC_REGEX = /\bcalc(?=\()/g
 
 function resolveReference(operand: Operand): string {
   if (isObject(operand) && operand.reference) {
