@@ -9,6 +9,7 @@ export const globalCss = defineGlobalStyles({
     "--ring-color": "rgba(66, 153, 225, 0.6)",
     "--ring-offset-shadow": "0 0 #0000",
     "--ring-shadow": "0 0 #0000",
+    "--blur": "var(--empty, )",
     "--brightness": "var(--empty, )",
     "--contrast": "var(--empty, )",
     "--grayscale": "var(--empty, )",
