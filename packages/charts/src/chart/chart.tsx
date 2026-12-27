@@ -13,9 +13,13 @@ import {
   defineStyle,
 } from "@chakra-ui/react"
 import { createContext, useContext, useMemo } from "react"
-import type { LegendPayload, LegendProps, TooltipContentProps } from "recharts"
-import type { Payload } from "recharts/types/component/DefaultTooltipContent"
-import type { PolarViewBoxRequired, ViewBox } from "recharts/types/util/types"
+import type {
+  DefaultTooltipContentProps,
+  LabelProps,
+  LegendPayload,
+  LegendProps,
+  TooltipContentProps,
+} from "recharts"
 import {
   type ChartColor,
   type ChartSpacing,
@@ -200,6 +204,10 @@ export function ChartLegend(props: ChartLegendProps) {
 
 ////////////////////////////////////////////////////////////////////////////////////
 
+type TooltipPayloadItem = NonNullable<
+  DefaultTooltipContentProps<string, string>["payload"]
+>[number]
+
 export interface ChartTooltipProps extends Partial<
   TooltipContentProps<string | number, string>
 > {
@@ -214,7 +222,7 @@ export interface ChartTooltipProps extends Partial<
     value: any,
     name: any,
   ) => React.ReactNode | [React.ReactNode, React.ReactNode]
-  render?: (item: Payload<string, string>) => React.ReactNode
+  render?: (item: TooltipPayloadItem) => React.ReactNode
 }
 
 export function ChartTooltip(props: ChartTooltipProps) {
@@ -340,6 +348,10 @@ export interface ChartRadialTextProps {
   gap?: number
   fontSize?: string
 }
+
+// recharts has no `exports` map, so deep `recharts/types/*` imports break nodenext
+type ViewBox = NonNullable<LabelProps["viewBox"]>
+type PolarViewBoxRequired = Extract<ViewBox, { cx: number }>
 
 const isPolarViewBox = (viewBox: ViewBox): viewBox is PolarViewBoxRequired =>
   "cx" in viewBox && "cy" in viewBox
