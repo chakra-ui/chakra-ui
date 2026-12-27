@@ -40,7 +40,6 @@ export const numberInputSlotRecipe = defineSlotRecipe({
     input: {
       ...inputRecipe.base,
       verticalAlign: "top",
-      pe: "calc(var(--stepper-width) + 0.5rem)",
     },
     control: {
       display: "flex",
@@ -75,41 +74,53 @@ export const numberInputSlotRecipe = defineSlotRecipe({
       xs: {
         root: {
           "--input-height": inputRecipe.variants!.size.xs["--input-height"],
+          "--stepper-width": "sizes.4",
         },
-        input: inputRecipe.variants!.size.xs,
+        input: {
+          ...inputRecipe.variants!.size.xs,
+          pe: "calc(var(--stepper-width) + 0.5rem)",
+        },
         control: {
           fontSize: "2xs",
-          "--stepper-width": "sizes.4",
         },
       },
       sm: {
         root: {
           "--input-height": inputRecipe.variants!.size.sm["--input-height"],
+          "--stepper-width": "sizes.5",
         },
-        input: inputRecipe.variants!.size.sm,
+        input: {
+          ...inputRecipe.variants!.size.sm,
+          pe: "calc(var(--stepper-width) + 0.5rem)",
+        },
         control: {
           fontSize: "xs",
-          "--stepper-width": "sizes.5",
         },
       },
       md: {
         root: {
           "--input-height": inputRecipe.variants!.size.md["--input-height"],
+          "--stepper-width": "sizes.6",
         },
-        input: inputRecipe.variants!.size.md,
+        input: {
+          ...inputRecipe.variants!.size.md,
+          pe: "calc(var(--stepper-width) + 0.5rem)",
+        },
         control: {
           fontSize: "sm",
-          "--stepper-width": "sizes.6",
         },
       },
       lg: {
         root: {
           "--input-height": inputRecipe.variants!.size.lg["--input-height"],
+          "--stepper-width": "sizes.6",
         },
-        input: inputRecipe.variants!.size.lg,
+        input: {
+          ...inputRecipe.variants!.size.lg,
+          pe: "calc(var(--stepper-width) + 0.5rem)",
+        },
         control: {
           fontSize: "sm",
-          "--stepper-width": "sizes.6",
         },
       },
     },
