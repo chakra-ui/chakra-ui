@@ -961,7 +961,7 @@ export const defaultBaseConfig = defineConfig({
       transform(value) {
         if (value !== "auto") return { translate: value }
         return {
-          translate: `var(--translate-x) var(--translate-y)`,
+          translate: `var(--translate-x, 0) var(--translate-y, 0)`,
         }
       },
     },
