@@ -1,5 +1,23 @@
 # @chakra-ui/charts
 
+## 3.39.0
+
+### Patch Changes
+
+- [#11164](https://github.com/chakra-ui/chakra-ui/pull/11164)
+  [`e04a981`](https://github.com/chakra-ui/chakra-ui/commit/e04a98174ed7df55e1537206a253fd874a8db360)
+  Thanks [@PettingFishV](https://github.com/PettingFishV)! - - **useChart**: Fix
+  `sort` reordering the `data` array passed in, which also threw on read-only
+  data and kept the order after `sort` was removed.
+  - **useChart**: Fix legend and tooltip items reusing the color of an earlier
+    item when the series has no `color`.
+
+- [#11086](https://github.com/chakra-ui/chakra-ui/pull/11086)
+  [`b60742c`](https://github.com/chakra-ui/chakra-ui/commit/b60742c204a8b5d68e37f2b6779e63af561cd3d1)
+  Thanks [@Adebesin-Cell](https://github.com/Adebesin-Cell)! - - **Chart**: Fix
+  `Chart.Legend` type errors on `orientation` and `spacing` when using
+  `recharts@3.11`.
+
 ## 3.38.0
 
 ## 3.37.0
