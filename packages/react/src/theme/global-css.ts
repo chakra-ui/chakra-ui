@@ -13,6 +13,7 @@ export const globalCss = defineGlobalStyles({
     "--ring-shadow": "0 0 #0000",
     ...Object.fromEntries(
       [
+        "blur",
         "brightness",
         "contrast",
         "grayscale",
