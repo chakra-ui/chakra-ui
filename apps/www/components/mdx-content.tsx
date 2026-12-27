@@ -31,6 +31,7 @@ import { Code, Pre } from "./mdx/code"
 import { CodeBlock } from "./mdx/code-block"
 import { CodeGroup } from "./mdx/code-group"
 import { ComponentGrid } from "./mdx/component-grid"
+import { ComponentShowcase } from "./mdx/component-showcase"
 import { H1, H2, H3, H4 } from "./mdx/heading"
 import { Hr } from "./mdx/hr"
 import { Iframe } from "./mdx/iframe"
@@ -38,6 +39,7 @@ import { Img } from "./mdx/image"
 import { Li, Ol, Ul } from "./mdx/list"
 import { PropTable } from "./mdx/prop-table"
 import { ResourceCard } from "./mdx/resource-card"
+import { StatGrid } from "./mdx/stat-grid"
 import { Steps } from "./mdx/steps"
 import { Table } from "./mdx/table"
 import { P, Strong } from "./mdx/text"
@@ -100,6 +102,8 @@ const sharedComponents = {
   hr: Hr,
   PropTable,
   ComponentGrid,
+  ComponentShowcase,
+  StatGrid,
   FeaturedVideo,
   Iframe,
   ResourceCard: ResourceCard,
