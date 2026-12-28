@@ -78,7 +78,12 @@ export const SnippetCommand = new Command("snippet")
         debug("fileDependencies", fileDependencies)
         debug("npmDependencies", npmDependencies)
 
-        let skippedFiles: string[] = []
+        const getFilePath = (id: string) => {
+          const filename = findCompositionById(items, id)?.file ?? id + ".tsx"
+          return join(outdir, jsx ? filename.replace(".tsx", ".jsx") : filename)
+        }
+
+        const skippedFiles = new Set<string>()
 
         await tasks([
           {
@@ -93,8 +98,9 @@ export const SnippetCommand = new Command("snippet")
             task: async () => {
               await Promise.all(
                 fileDependencies.map(async (dep) => {
-                  if (existsSync(join(outdir, dep)) && !force) {
-                    skippedFiles.push(dep)
+                  const filePath = getFilePath(dep)
+                  if (existsSync(filePath) && !force) {
+                    skippedFiles.add(filePath)
                     return
                   }
                   const item = await fetchComposition(dep)
@@ -120,14 +126,9 @@ export const SnippetCommand = new Command("snippet")
             task: async () => {
               await Promise.all(
                 components.map(async (id) => {
-                  let filename =
-                    findCompositionById(items, id)?.file ?? id + ".tsx"
-                  if (jsx) {
-                    filename = filename.replace(".tsx", ".jsx")
-                  }
-
-                  if (existsSync(join(outdir, filename)) && !force) {
-                    skippedFiles.push(id)
+                  const filePath = getFilePath(id)
+                  if (existsSync(filePath) && !force) {
+                    skippedFiles.add(filePath)
                     return
                   }
 
@@ -161,9 +162,9 @@ export const SnippetCommand = new Command("snippet")
           },
         ])
 
-        if (skippedFiles.length) {
+        if (skippedFiles.size) {
           p.log.warn(
-            `Skipping ${skippedFiles.length} file(s) that already exist. Use the --force flag to overwrite.`,
+            `Skipping ${skippedFiles.size} file(s) that already exist. Use the --force flag to overwrite.`,
           )
         }
 
