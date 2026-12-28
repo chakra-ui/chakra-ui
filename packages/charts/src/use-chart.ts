@@ -107,11 +107,19 @@ export function useChart<T = any>(props: UseChartProps<T>) {
   }
 
   function getMin(key: keyof T) {
-    return Math.min(...data.map((d) => Number(d[key])))
+    // Reduce instead of spreading into Math.min, which throws a
+      // RangeError (too many arguments) on large data sets.
+      return data.reduce(
+        (min, d) => Math.min(min, Number(d[key])),
+        Number.POSITIVE_INFINITY,
+      )
   }
 
   function getMax(key: keyof T) {
-    return Math.max(...data.map((d) => Number(d[key])))
+    return data.reduce(
+        (max, d) => Math.max(max, Number(d[key])),
+        Number.NEGATIVE_INFINITY,
+      )
   }
 
   function getValuePercent(key: keyof T, value: number, domain?: ValueDomain) {
