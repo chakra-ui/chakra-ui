@@ -301,6 +301,9 @@ export const datePickerSlotRecipe = defineSlotRecipe({
       backgroundRepeat: "no-repeat",
       backgroundPosition: "right 0.375rem center",
       backgroundSize: "1.25em",
+      "&[dir=rtl]": {
+        backgroundPosition: "left 0.375rem center",
+      },
     },
     yearSelect: {
       height: "var(--datepicker-select-height)",
@@ -318,6 +321,9 @@ export const datePickerSlotRecipe = defineSlotRecipe({
       backgroundRepeat: "no-repeat",
       backgroundPosition: "right 0.375rem center",
       backgroundSize: "1.25em",
+      "&[dir=rtl]": {
+        backgroundPosition: "left 0.375rem center",
+      },
     },
     clearTrigger: {
       display: "inline-flex",
