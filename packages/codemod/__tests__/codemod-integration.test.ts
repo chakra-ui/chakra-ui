@@ -133,4 +133,32 @@ export default function App() {
 
     expect(secondRun).toBe(firstRun)
   })
+
+  test("full upgrade sequence only wraps theme tokens in { value }", async () => {
+    const input = `import { extendTheme, Menu } from '@chakra-ui/react'
+
+export const theme = extendTheme({
+  colors: { brand: { 50: '#eee', 900: '#111' } },
+})
+
+export function App() {
+  const [form] = useState({ name: '' })
+  return (
+    <Menu placement="top" onOpen={() => fetch('/api', { method: 'POST' })}>
+      {form.name}
+    </Menu>
+  )
+}
+`
+
+    const result = await runAllTransforms(input)
+    expect(result).toContain("useState({ name: '' })")
+    expect(result).toContain("fetch('/api', { method: 'POST' })")
+    expect(result).toContain("placement: 'top'")
+    expect(result.match(/value: '[^']+'/g)).toEqual([
+      "value: '#eee'",
+      "value: '#111'",
+      "value: '#09090b'",
+    ])
+  })
 })
