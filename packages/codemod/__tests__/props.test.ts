@@ -108,6 +108,50 @@ const colors = {
       "
     `)
   })
+
+  it("adds 950 to the colors of a theme without wrapping them again", async () => {
+    const input = `
+import { createSystem, defaultConfig } from '@chakra-ui/react'
+const system = createSystem(defaultConfig, {
+  theme: {
+    tokens: {
+      colors: { brand: { 50: { value: '#eee' }, 900: { value: '#111' } } },
+      space: { gutter: { value: '12px' } },
+    },
+  },
+})
+`
+    expect(await applyTransform(colorTransform, input)).toMatchInlineSnapshot(`
+      "import { createSystem, defaultConfig } from '@chakra-ui/react'
+      const system = createSystem(defaultConfig, {
+        theme: {
+          tokens: {
+            colors: {
+              brand: {
+                50: { value: '#eee' },
+                900: { value: '#111' },
+                '950': { value: '#09090b' },
+              },
+            },
+            space: { gutter: { value: '12px' } },
+          },
+        },
+      })
+      "
+    `)
+  })
+
+  it("leaves objects alone that aren't color palettes", async () => {
+    const input = `import { Menu } from '@chakra-ui/react'
+const config = { retries: 3, url: 'https://example.com' }
+const colors = { text: '#111', background: '#fff' }
+const chart = { colors: { brand: { 500: '#0066cc' } } }
+const [form, setForm] = useState({ name: '' })
+const save = () => fetch('/api', { method: 'POST' })
+const a = <Menu.Root positioning={{ placement: 'top' }} />
+`
+    expect(await applyTransform(colorTransform, input)).toBe(input)
+  })
 })
 
 describe("disclosure", () => {
