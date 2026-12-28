@@ -43,6 +43,11 @@ const selectStyle = defineStyle({
   backgroundRepeat: "no-repeat",
   backgroundPosition: "right 0.375rem center",
   backgroundSize: "1.25em",
+  // The select sets its own `dir`, which can differ from the page's, so `_rtl`
+  // doesn't match it.
+  "&[dir=rtl]": {
+    backgroundPosition: "left 0.375rem center",
+  },
 })
 
 export const datePickerSlotRecipe = defineSlotRecipe({
