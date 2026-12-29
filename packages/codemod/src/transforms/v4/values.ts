@@ -8,6 +8,7 @@ interface Prop {
   value: Node | undefined
   set(name: string, value: string): void
   remove(): void
+  add(name: string, value: string): void
   warn(message: string, action: string): void
 }
 
@@ -150,12 +151,100 @@ const removed =
   (prop) =>
     prop.warn(message, action)
 
+/** A prop without a replacement, which is safe to drop at its v3 default. */
+const dropped =
+  (byDefault: boolean, message: string, action: string): Migrate =>
+  (prop) => {
+    const { value } = prop
+    if (byDefault ? isTrue(value) : Node.isFalseLiteral(value)) prop.remove()
+    else prop.warn(message, action)
+  }
+
+const composite = (action: string) =>
+  dropped(true, "`composite` was removed.", action)
+
 const numberCallback = removed(
   "NumberInput now reports `value` as a number, or `null` when empty.",
   "Use `value` in place of `valueAsNumber`, and `formattedValue` for the text.",
 )
 
 const PROPS: Record<string, Record<string, Migrate>> = {
+  Carousel: {
+    onAutoplayStatusChange: removed(
+      "`onAutoplayStatusChange` was removed.",
+      "Use `onPlayingChange`, which gets `{ playing }`.",
+    ),
+  },
+  ColorPicker: {
+    openAutoFocus: (prop, get) => {
+      if (isTrue(prop.value)) prop.remove()
+      else if (Node.isFalseLiteral(prop.value)) {
+        get("initialFocusEl")?.remove()
+        prop.set("initialFocusEl", "false")
+      } else
+        prop.warn(
+          "`openAutoFocus` was removed.",
+          "Pass `initialFocusEl={false}` to leave the focus where it is.",
+        )
+    },
+  },
+  FileUpload: {
+    maxFiles: ({ value, add }, get) => {
+      const directory = get("directory")
+      if (!value || get("multiple") || (directory && isTrue(directory.value)))
+        return
+      const text = value.getText()
+      if (Node.isNumericLiteral(value)) {
+        if (value.getLiteralValue() > 1) add("multiple", "true")
+      } else if (/^[A-Z][A-Z_\d]*$/.test(text)) add("multiple", `${text} > 1`)
+      else add("multiple", `(${text} ?? 1) > 1`)
+    },
+    preventDocumentDrop: ({ value, set, remove }) => {
+      if (isTrue(value)) remove()
+      else if (Node.isFalseLiteral(value)) set("pageDropBehavior", '"allow"')
+      else
+        set(
+          "pageDropBehavior",
+          `(${value!.getText()}) === false ? "allow" : "prevent"`,
+        )
+    },
+  },
+  Menu: { composite: composite("It has no replacement.") },
+  PinInput: {
+    blurOnComplete: dropped(
+      false,
+      "`blurOnComplete` was removed.",
+      "Blur the input in `onValueComplete`.",
+    ),
+    selectOnFocus: ({ value, remove, warn }) => {
+      if (isTrue(value) || Node.isFalseLiteral(value)) remove()
+      else
+        warn(
+          "`selectOnFocus` was removed.",
+          "Remove it. The text is always selected on focus.",
+        )
+    },
+  },
+  Select: { composite: composite("It has no replacement.") },
+  Tabs: {
+    composite: ({ value, set, remove }) => {
+      if (isTrue(value)) remove()
+      else if (Node.isFalseLiteral(value)) set("virtualFocus", "true")
+      else set("virtualFocus", `(${value!.getText()}) === false`)
+    },
+  },
+  Tooltip: {
+    "aria-label": removed(
+      "`aria-label` moved from `Tooltip.Root`.",
+      "Set it on `Tooltip.Content`.",
+    ),
+  },
+  Tour: {
+    stepId: removed(
+      "`stepId` was removed.",
+      "Call `tour.start(stepId)` to open the tour at a step.",
+    ),
+  },
   NumberInput: {
     value: numberValue("value"),
     defaultValue: numberValue("defaultValue"),
@@ -179,6 +268,17 @@ const PROPS: Record<string, Record<string, Migrate>> = {
     },
   },
   Combobox: {
+    composite: composite("Use `inline` for a list that is always open."),
+    alwaysSubmitOnEnter: dropped(
+      false,
+      "`alwaysSubmitOnEnter` was removed.",
+      "Submit the form yourself when Enter is pressed.",
+    ),
+    disableLayer: dropped(
+      false,
+      "`disableLayer` was removed.",
+      "Use `inline` for a list that is always open.",
+    ),
     inputBehavior: ({ value, set, remove, warn }) => {
       const behavior = Node.isStringLiteral(value) && value.getLiteralValue()
       if (behavior === "autohighlight") set("autoHighlight", "true")
@@ -272,6 +372,8 @@ const transform: Transform = (sourceFile, ctx) => {
             : node.getInitializer(),
         set: (name, value) => node.replaceWithText(`${name}: ${value}`),
         remove: () => node.remove(),
+        add: (name, value) =>
+          object.addPropertyAssignment({ name, initializer: value }),
         warn: warn(node),
       })
     }
@@ -303,6 +405,21 @@ const transform: Transform = (sourceFile, ctx) => {
       const hook = imports.get(node.getExpression().getText())
       const component = hook?.replace(/^use/, "")
       const options = node.getArguments()[0]
+      // v3 let you edit tags by default in the hook, but not in the component.
+      if (hook === "useTagsInput") {
+        if (!options) node.addArgument("{ editable: true }")
+        else if (
+          Node.isObjectLiteralExpression(options) &&
+          !options.getProperty("editable")
+        )
+          options.insertPropertyAssignment(0, {
+            name: "editable",
+            initializer: "true",
+          })
+        else if (!Node.isObjectLiteralExpression(options))
+          options.replaceWithText(`{ editable: true, ...${options.getText()} }`)
+        continue
+      }
       if (
         hook?.startsWith("use") &&
         component &&
@@ -331,9 +448,16 @@ const transform: Transform = (sourceFile, ctx) => {
       props.set(attr.getNameNode().getText(), {
         node: attr,
         value: Node.isJsxExpression(init) ? init.getExpression() : init,
-        set: (key, value) =>
-          attr.replaceWithText(value === "true" ? key : `${key}={${value}}`),
+        set: (key, value) => {
+          const initializer = /^"[^"]*"$/.test(value) ? value : `{${value}}`
+          attr.replaceWithText(value === "true" ? key : `${key}=${initializer}`)
+        },
         remove: () => attr.remove(),
+        add: (key, value) =>
+          node.addAttribute({
+            name: key,
+            initializer: value === "true" ? undefined : `{${value}}`,
+          }),
         warn: warn(attr),
       })
     }

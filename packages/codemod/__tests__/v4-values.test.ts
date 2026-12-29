@@ -8,7 +8,7 @@ import {
 } from "./test-utils"
 
 const wrap = (code: string) =>
-  `import { Combobox, Input, Marquee, NumberInput, RatingGroup, Slider, Toggle, useNumberInput, useTour } from "@chakra-ui/react"
+  `import { Combobox, Input, Marquee, NumberInput, ColorPicker, FileUpload, Menu, PinInput, Tabs, Tooltip, useFileUpload, useTagsInput, RatingGroup, Slider, Toggle, useNumberInput, useTour } from "@chakra-ui/react"
 const a = ${code}`
 
 async function run(code: string) {
@@ -100,6 +100,50 @@ describe("v4/values", () => {
       "[{ label: 'Back', action: 'prev' }]",
       "[{ label: 'Back', action: 'previous' }]",
     ],
+    [
+      "<FileUpload.Root maxFiles={5} />",
+      "<FileUpload.Root maxFiles={5} multiple />",
+    ],
+    ["<FileUpload.Root maxFiles={1} />", "<FileUpload.Root maxFiles={1} />"],
+    [
+      "<FileUpload.Root maxFiles={MAX} />",
+      "<FileUpload.Root maxFiles={MAX} multiple={MAX > 1} />",
+    ],
+    [
+      "useFileUpload({ maxFiles: 5 })",
+      "useFileUpload({ maxFiles: 5, multiple: true })",
+    ],
+    [
+      "<FileUpload.Root preventDocumentDrop={false} />",
+      '<FileUpload.Root pageDropBehavior="allow" />',
+    ],
+    [
+      "<ColorPicker.Root openAutoFocus={false} />",
+      "<ColorPicker.Root initialFocusEl={false} />",
+    ],
+    ["<Tabs.Root composite={false} />", "<Tabs.Root virtualFocus />"],
+    ["<Menu.Root composite />", "<Menu.Root />"],
+    ["<PinInput.Root blurOnComplete={false} />", "<PinInput.Root />"],
+    ["useTagsInput()", "useTagsInput({ editable: true })"],
+    ["useTagsInput({ editable: false })", "useTagsInput({ editable: false })"],
+    [
+      "<FileUpload.Root maxFiles={5} directory={false} />",
+      "<FileUpload.Root maxFiles={5} directory={false} multiple />",
+    ],
+    [
+      "<FileUpload.Root maxFiles={5} directory />",
+      "<FileUpload.Root maxFiles={5} directory />",
+    ],
+    [
+      "<FileUpload.Root maxFiles={max} />",
+      "<FileUpload.Root maxFiles={max} multiple={(max ?? 1) > 1} />",
+    ],
+    [
+      "<ColorPicker.Root openAutoFocus={false} initialFocusEl={getEl} />",
+      "<ColorPicker.Root initialFocusEl={false} />",
+    ],
+    ["<PinInput.Root selectOnFocus />", "<PinInput.Root />"],
+    ["useTagsInput(props)", "useTagsInput({ editable: true, ...props })"],
   ])("%s", async (source, expected) => {
     expect((await run(source)).replace(/^\(\s*([^]*?)\s*\)$/, "$1")).toBe(
       expected,
@@ -121,6 +165,10 @@ describe("v4/values", () => {
     "<Slider.Root aria-label={labels} />",
     "<Toggle.Root onPressedChange={(on) => api.pressed(on)} />",
     "<Toggle.Root onPressedChange={(pressed) => save(pressed)} />",
+    "<Combobox.Root composite={false} />",
+    "<PinInput.Root blurOnComplete />",
+    '<Tooltip.Root aria-label="Help" />',
+    "useTour({ stepId })",
   ])("reports %s", async (source) => {
     expect(getWarnings(source)).toHaveLength(1)
   })
