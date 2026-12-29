@@ -473,7 +473,8 @@ const formatMap = {
   rgba: ["red", "green", "blue", "alpha"],
   hsla: ["hue", "saturation", "lightness", "alpha"],
   hsba: ["hue", "saturation", "brightness", "alpha"],
-  hexa: ["hex", "alpha"],
+  oklab: ["lightness", "a", "b", "alpha"],
+  oklch: ["lightness", "chroma", "hue", "alpha"],
 } as const
 
 type ColorFormatMap = typeof formatMap

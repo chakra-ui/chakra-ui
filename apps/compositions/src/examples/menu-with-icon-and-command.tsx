@@ -10,21 +10,23 @@ export const MenuWithIconAndCommand = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            <Menu.Item value="cut">
-              <LuScissors />
-              <Box flex="1">Cut</Box>
-              <Menu.ItemCommand>⌘X</Menu.ItemCommand>
-            </Menu.Item>
-            <Menu.Item value="copy">
-              <LuCopy />
-              <Box flex="1">Copy</Box>
-              <Menu.ItemCommand>⌘C</Menu.ItemCommand>
-            </Menu.Item>
-            <Menu.Item value="paste">
-              <LuClipboardPaste />
-              <Box flex="1">Paste</Box>
-              <Menu.ItemCommand>⌘V</Menu.ItemCommand>
-            </Menu.Item>
+            <Menu.List>
+              <Menu.Item value="cut">
+                <LuScissors />
+                <Box flex="1">Cut</Box>
+                <Menu.ItemCommand>⌘X</Menu.ItemCommand>
+              </Menu.Item>
+              <Menu.Item value="copy">
+                <LuCopy />
+                <Box flex="1">Copy</Box>
+                <Menu.ItemCommand>⌘C</Menu.ItemCommand>
+              </Menu.Item>
+              <Menu.Item value="paste">
+                <LuClipboardPaste />
+                <Box flex="1">Paste</Box>
+                <Menu.ItemCommand>⌘V</Menu.ItemCommand>
+              </Menu.Item>
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

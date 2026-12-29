@@ -3,7 +3,7 @@ import { InfoTip } from "compositions/ui/toggle-tip"
 
 export const ProgressWithLabelInfo = () => {
   return (
-    <Progress.Root maxW="240px">
+    <Progress.Root value={50} maxW="240px">
       <Progress.Label mb="2">
         Uploading
         <InfoTip>Uploading document to the server</InfoTip>

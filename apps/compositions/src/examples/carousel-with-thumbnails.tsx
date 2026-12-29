@@ -3,7 +3,7 @@ import { LuChevronLeft, LuChevronRight } from "react-icons/lu"
 
 export const CarouselWithThumbnails = () => {
   return (
-    <Carousel.Root slideCount={items.length} maxW="2xl" gap="4">
+    <Carousel.Root count={items.length} maxW="2xl" gap="4">
       <Carousel.Control justifyContent="center" gap="4" width="full">
         <Carousel.PrevTrigger asChild>
           <IconButton size="xs" variant="outline">
@@ -11,7 +11,7 @@ export const CarouselWithThumbnails = () => {
           </IconButton>
         </Carousel.PrevTrigger>
 
-        <Carousel.ItemGroup width="full">
+        <Carousel.Viewport width="full">
           {items.map((item, index) => (
             <Carousel.Item key={index} index={index}>
               <Image
@@ -24,7 +24,7 @@ export const CarouselWithThumbnails = () => {
               />
             </Carousel.Item>
           ))}
-        </Carousel.ItemGroup>
+        </Carousel.Viewport>
 
         <Carousel.NextTrigger asChild>
           <IconButton size="xs" variant="outline">

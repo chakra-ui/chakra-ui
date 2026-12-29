@@ -34,7 +34,6 @@ export type {
 } from "./dialog"
 
 export type {
-  DialogInteractOutsideEvent as InteractOutsideEvent,
-  DialogFocusOutsideEvent as FocusOutsideEvent,
-  DialogPointerDownOutsideEvent as PointerDownOutsideEvent,
+  DialogDismissDetails as DismissDetails,
+  DialogDismissable as Dismissable,
 } from "@ark-ui/react/dialog"

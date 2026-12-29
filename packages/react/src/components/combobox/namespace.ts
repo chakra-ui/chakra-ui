@@ -44,9 +44,8 @@ export type {
 } from "./combobox"
 
 export type {
-  ComboboxInteractOutsideEvent as InteractOutsideEvent,
-  ComboboxFocusOutsideEvent as FocusOutsideEvent,
-  ComboboxPointerDownOutsideEvent as PointerDownOutsideEvent,
+  ComboboxDismissDetails as DismissDetails,
+  ComboboxDismissable as Dismissable,
   ComboboxSelectionDetails as SelectionDetails,
   UseComboboxProps,
   UseComboboxReturn,

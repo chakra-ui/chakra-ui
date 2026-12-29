@@ -11,6 +11,8 @@ export const numberInputSlotRecipe = defineSlotRecipe({
     "incrementTrigger",
     "decrementTrigger",
     "scrubber",
+    "scrubberCursor",
+    "hiddenInput",
   ],
   base: {
     root: {

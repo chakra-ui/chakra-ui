@@ -24,9 +24,9 @@ const FileUploadList = () => {
         >
           <FileUpload.ItemPreviewImage />
           <Float placement="top-end">
-            <FileUpload.ItemDeleteTrigger boxSize="4" layerStyle="fill.solid">
+            <FileUpload.ItemRemoveTrigger boxSize="4" layerStyle="fill.solid">
               <LuX />
-            </FileUpload.ItemDeleteTrigger>
+            </FileUpload.ItemRemoveTrigger>
           </Float>
         </FileUpload.Item>
       ))}

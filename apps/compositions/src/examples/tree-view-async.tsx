@@ -43,23 +43,27 @@ export const TreeViewAsync = () => {
     >
       <TreeView.Label>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node<Node>
-          indentGuide={<TreeView.BranchIndentGuide />}
+        <TreeView.Nodes<Node>
+          indentGuide={<TreeView.IndentGuide />}
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchControl>
-                {nodeState.loading ? (
-                  <LuLoaderCircle style={{ animation: "spin 1s infinite" }} />
-                ) : (
-                  <LuFolder />
-                )}
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-              </TreeView.BranchControl>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  {nodeState.loading ? (
+                    <LuLoaderCircle style={{ animation: "spin 1s infinite" }} />
+                  ) : (
+                    <LuFolder />
+                  )}
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item>
-                <LuFile />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-              </TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <LuFile />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

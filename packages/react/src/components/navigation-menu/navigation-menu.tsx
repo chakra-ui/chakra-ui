@@ -172,7 +172,7 @@ export const NavigationMenuContent = forwardRef<
   return (
     <StyledContent
       ref={ref}
-      data-viewport={api.isViewportRendered ? "" : undefined}
+      data-viewport={api.hasViewport ? "" : undefined}
       {...props}
     />
   )

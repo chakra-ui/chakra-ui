@@ -17,10 +17,10 @@ export const SegmentedControlWithColorPalette = () => {
               >
                 {item}
               </SegmentGroup.ItemText>
-              <SegmentGroup.ItemHiddenInput />
             </SegmentGroup.Item>
           )}
         </For>
+        <SegmentGroup.HiddenInput />
       </SegmentGroup.Root>
     </Center>
   )

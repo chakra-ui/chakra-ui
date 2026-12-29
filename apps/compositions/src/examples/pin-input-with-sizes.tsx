@@ -5,7 +5,7 @@ export const PinInputWithSizes = () => {
     <Stack gap="4">
       <For each={["sm", "md", "lg"]}>
         {(size) => (
-          <PinInput.Root key={size} size={size}>
+          <PinInput.Root count={4} key={size} size={size}>
             <PinInput.HiddenInput />
             <PinInput.Control>
               <PinInput.Input index={0} />

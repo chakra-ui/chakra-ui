@@ -9,16 +9,18 @@ export const MenuWithGroupDynamic = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            {items.map((group) => (
-              <Menu.ItemGroup key={group.name}>
-                <Menu.ItemGroupLabel>{group.name}</Menu.ItemGroupLabel>
-                {group.children.map((item) => (
-                  <Menu.Item key={item.value} value={item.value}>
-                    {item.name}
-                  </Menu.Item>
-                ))}
-              </Menu.ItemGroup>
-            ))}
+            <Menu.List>
+              {items.map((group) => (
+                <Menu.ItemGroup key={group.name}>
+                  <Menu.ItemGroupLabel>{group.name}</Menu.ItemGroupLabel>
+                  {group.children.map((item) => (
+                    <Menu.Item key={item.value} value={item.value}>
+                      {item.name}
+                    </Menu.Item>
+                  ))}
+                </Menu.ItemGroup>
+              ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

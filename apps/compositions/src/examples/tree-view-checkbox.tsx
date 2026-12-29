@@ -31,20 +31,24 @@ export const TreeViewCheckbox = () => {
     <TreeView.Root collection={collection} maxW="sm" defaultCheckedValue={[]}>
       <TreeView.Label>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node
+        <TreeView.Nodes
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchControl role="none">
-                <TreeNodeCheckbox />
-                <LuFolder />
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-              </TreeView.BranchControl>
+              <TreeView.Node role="none">
+                <TreeView.Cell>
+                  <TreeNodeCheckbox />
+                  <LuFolder />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item>
-                <TreeNodeCheckbox />
-                <LuFile />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-              </TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <TreeNodeCheckbox />
+                  <LuFile />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

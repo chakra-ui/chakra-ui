@@ -38,10 +38,10 @@ export const SegmentedControl = React.forwardRef<
             disabled={item.disabled}
           >
             <SegmentGroup.ItemText>{item.label}</SegmentGroup.ItemText>
-            <SegmentGroup.ItemHiddenInput />
           </SegmentGroup.Item>
         )}
       </For>
+      <SegmentGroup.HiddenInput />
     </SegmentGroup.Root>
   )
 })

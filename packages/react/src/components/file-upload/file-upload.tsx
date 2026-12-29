@@ -122,15 +122,15 @@ export const FileUploadItemContent = withContext<
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface FileUploadItemDeleteTriggerProps
+export interface FileUploadItemRemoveTriggerProps
   extends
-    HTMLChakraProps<"button", ArkFileUpload.ItemDeleteTriggerBaseProps>,
+    HTMLChakraProps<"button", ArkFileUpload.ItemRemoveTriggerBaseProps>,
     UnstyledProp {}
 
-export const FileUploadItemDeleteTrigger = withContext<
+export const FileUploadItemRemoveTrigger = withContext<
   HTMLButtonElement,
-  FileUploadItemDeleteTriggerProps
->(ArkFileUpload.ItemDeleteTrigger, "itemDeleteTrigger", {
+  FileUploadItemRemoveTriggerProps
+>(ArkFileUpload.ItemRemoveTrigger, "itemRemoveTrigger", {
   forwardAsChild: true,
   defaultProps: {
     children: <CloseIcon />,
@@ -254,7 +254,7 @@ export const FileUploadItems = (props: FileUploadItemsProps) => {
           ) : (
             <FileUploadItemName flex="1" />
           )}
-          {clearable && <FileUploadItemDeleteTrigger />}
+          {clearable && <FileUploadItemRemoveTrigger />}
         </FileUploadItem>
       )}
     </For>
@@ -311,8 +311,7 @@ export const FileUploadFileText = forwardRef<
     <Span
       ref={ref}
       data-placeholder={fileText === fallback ? "" : undefined}
-      data-scope="file-upload"
-      data-part="file-text"
+      data-file-upload-file-text=""
       {...rest}
       css={[styles.fileText, props.css]}
     >

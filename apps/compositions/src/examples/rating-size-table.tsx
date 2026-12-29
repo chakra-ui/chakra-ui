@@ -27,7 +27,7 @@ export const RatingSizeTable = () => {
                 {(v) => (
                   <td key={v}>
                     <RatingGroup.Root
-                      allowHalf
+                      step={0.5}
                       defaultValue={3.5}
                       colorPalette={c}
                       size={v}

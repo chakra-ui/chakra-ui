@@ -1,7 +1,15 @@
 import { defineSlotRecipe } from "../def"
 
 export const qrCodeSlotRecipe = defineSlotRecipe({
-  slots: ["root", "frame", "pattern", "overlay", "downloadTrigger"],
+  slots: [
+    "root",
+    "frame",
+    "pattern",
+    "finder",
+    "finderDot",
+    "overlay",
+    "downloadTrigger",
+  ],
   className: "qr-code",
   base: {
     root: {

@@ -38,12 +38,14 @@ export const SelectOpenFromPopover = () => {
                 </Select.Control>
                 <Select.Positioner>
                   <Select.Content width="full">
-                    {frameworks.items.map((item) => (
-                      <Select.Item item={item} key={item.value}>
-                        {item.label}
-                        <Select.ItemIndicator />
-                      </Select.Item>
-                    ))}
+                    <Select.List>
+                      {frameworks.items.map((item) => (
+                        <Select.Item item={item} key={item.value}>
+                          {item.label}
+                          <Select.ItemIndicator />
+                        </Select.Item>
+                      ))}
+                    </Select.List>
                   </Select.Content>
                 </Select.Positioner>
               </Select.Root>

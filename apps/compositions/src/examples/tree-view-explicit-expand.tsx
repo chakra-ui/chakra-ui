@@ -8,24 +8,28 @@ export const TreeViewExplicitExpand = () => {
     <TreeView.Root collection={collection} maxW="sm" expandOnClick={false}>
       <TreeView.Label>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node
-          indentGuide={<TreeView.BranchIndentGuide />}
+        <TreeView.Nodes
+          indentGuide={<TreeView.IndentGuide />}
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchControl>
-                <TreeView.BranchTrigger>
-                  <TreeView.BranchIndicator asChild>
-                    <LuChevronRight />
-                  </TreeView.BranchIndicator>
-                </TreeView.BranchTrigger>
-                <LuFolder />
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-              </TreeView.BranchControl>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <TreeView.NodeExpandTrigger>
+                    <TreeView.NodeIndicator type="expanded" asChild>
+                      <LuChevronRight />
+                    </TreeView.NodeIndicator>
+                  </TreeView.NodeExpandTrigger>
+                  <LuFolder />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item>
-                <LuFile />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-              </TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <LuFile />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

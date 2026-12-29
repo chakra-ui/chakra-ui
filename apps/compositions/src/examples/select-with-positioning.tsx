@@ -23,12 +23,14 @@ export const SelectWithPositioning = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content>
-            {frameworks.items.map((framework) => (
-              <Select.Item item={framework} key={framework.value}>
-                {framework.label}
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
+            <Select.List>
+              {frameworks.items.map((framework) => (
+                <Select.Item item={framework} key={framework.value}>
+                  {framework.label}
+                  <Select.ItemIndicator />
+                </Select.Item>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

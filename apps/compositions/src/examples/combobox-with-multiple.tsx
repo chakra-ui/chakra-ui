@@ -67,16 +67,18 @@ export const ComboboxWithMultiple = () => {
       <Portal>
         <Combobox.Positioner>
           <Combobox.Content>
-            <Combobox.ItemGroup>
-              <Combobox.ItemGroupLabel>Skills</Combobox.ItemGroupLabel>
-              {filteredItems.map((item) => (
-                <Combobox.Item key={item} item={item}>
-                  {item}
-                  <Combobox.ItemIndicator />
-                </Combobox.Item>
-              ))}
-              <Combobox.Empty>No skills found</Combobox.Empty>
-            </Combobox.ItemGroup>
+            <Combobox.List>
+              <Combobox.ItemGroup>
+                <Combobox.ItemGroupLabel>Skills</Combobox.ItemGroupLabel>
+                {filteredItems.map((item) => (
+                  <Combobox.Item key={item} item={item}>
+                    {item}
+                    <Combobox.ItemIndicator />
+                  </Combobox.Item>
+                ))}
+                <Combobox.Empty>No skills found</Combobox.Empty>
+              </Combobox.ItemGroup>
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

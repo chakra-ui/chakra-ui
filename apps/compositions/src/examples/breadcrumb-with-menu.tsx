@@ -15,11 +15,13 @@ const BreadcrumbMenuItem = (props: BreadcrumbMenuItemProps) => {
         <Portal>
           <Menu.Positioner>
             <Menu.Content>
-              {items.map((item) => (
-                <Menu.Item key={item.value} value={item.value}>
-                  {item.label}
-                </Menu.Item>
-              ))}
+              <Menu.List>
+                {items.map((item) => (
+                  <Menu.Item key={item.value} value={item.value}>
+                    {item.label}
+                  </Menu.Item>
+                ))}
+              </Menu.List>
             </Menu.Content>
           </Menu.Positioner>
         </Portal>

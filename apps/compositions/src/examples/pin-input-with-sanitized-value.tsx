@@ -16,7 +16,10 @@ export const PinInputWithSanitizedValue = () => {
 
       <Field.Root>
         <Field.Label>Paste the copied code</Field.Label>
-        <PinInput.Root sanitizeValue={(value) => value.replace(/\D/g, "")}>
+        <PinInput.Root
+          count={4}
+          normalizeValue={(value) => value.replace(/\D/g, "")}
+        >
           <PinInput.HiddenInput />
           <PinInput.Control>
             <PinInput.Input index={0} />

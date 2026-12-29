@@ -17,12 +17,14 @@ export const ListboxSelectAll = () => {
       <Listbox.Root collection={frameworks} selectionMode="multiple" gap="0">
         <ListboxHeader />
         <Listbox.Content maxH="300px" roundedTop="0">
-          {frameworks.items.map((framework) => (
-            <Listbox.Item item={framework} key={framework.value}>
-              <ListboxItemCheckmark />
-              <Listbox.ItemText>{framework.label}</Listbox.ItemText>
-            </Listbox.Item>
-          ))}
+          <Listbox.List>
+            {frameworks.items.map((framework) => (
+              <Listbox.Item item={framework} key={framework.value}>
+                <ListboxItemCheckmark />
+                <Listbox.ItemText>{framework.label}</Listbox.ItemText>
+              </Listbox.Item>
+            ))}
+          </Listbox.List>
         </Listbox.Content>
       </Listbox.Root>
     </Box>

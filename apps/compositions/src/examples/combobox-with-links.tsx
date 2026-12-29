@@ -35,13 +35,15 @@ export const ComboboxWithLinks = () => {
         <Combobox.Positioner>
           <Combobox.Content>
             <Combobox.Empty>No items found</Combobox.Empty>
-            {collection.items.map((item) => (
-              <Combobox.Item asChild item={item} key={item.value}>
-                <a href={item.docs}>
-                  {item.label} <LuExternalLink size={10} />
-                </a>
-              </Combobox.Item>
-            ))}
+            <Combobox.List>
+              {collection.items.map((item) => (
+                <Combobox.Item asChild item={item} key={item.value}>
+                  <a href={item.docs}>
+                    {item.label} <LuExternalLink size={10} />
+                  </a>
+                </Combobox.Item>
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

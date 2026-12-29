@@ -6,18 +6,20 @@ export const ListboxGrouped = () => {
   return (
     <Listbox.Root collection={collection} width="320px">
       <Listbox.Label>Select media</Listbox.Label>
-      <Listbox.Content divideY="1px">
-        {collection.group().map(([category, items]) => (
-          <Listbox.ItemGroup key={category}>
-            <Listbox.ItemGroupLabel>{category}</Listbox.ItemGroupLabel>
-            {items.map((item) => (
-              <Listbox.Item item={item} key={item.value}>
-                <Listbox.ItemText>{item.label}</Listbox.ItemText>
-                <Listbox.ItemIndicator />
-              </Listbox.Item>
-            ))}
-          </Listbox.ItemGroup>
-        ))}
+      <Listbox.Content>
+        <Listbox.List divideY="1px">
+          {collection.group().map(([category, items]) => (
+            <Listbox.ItemGroup key={category}>
+              <Listbox.ItemGroupLabel>{category}</Listbox.ItemGroupLabel>
+              {items.map((item) => (
+                <Listbox.Item item={item} key={item.value}>
+                  <Listbox.ItemText>{item.label}</Listbox.ItemText>
+                  <Listbox.ItemIndicator />
+                </Listbox.Item>
+              ))}
+            </Listbox.ItemGroup>
+          ))}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

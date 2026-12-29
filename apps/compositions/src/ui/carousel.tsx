@@ -84,7 +84,7 @@ const AutoplayIcon = () => {
   return <Box onClick={toggle}>{running ? <LuPause /> : <LuPlay />}</Box>
 }
 
-export const CarouselItemGroup = Carousel.ItemGroup
+export const CarouselItemGroup = Carousel.Viewport
 export const CarouselIndicator = Carousel.Indicator
 export const CarouselPrevTrigger = Carousel.PrevTrigger
 export const CarouselNextTrigger = Carousel.NextTrigger

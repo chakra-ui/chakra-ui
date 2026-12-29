@@ -58,7 +58,7 @@ export const ComboboxWithHookForm = () => {
                 value={field.value ? [field.value] : []}
                 onValueChange={({ value }) => field.onChange(value[0] || "")}
                 onInputValueChange={handleInputChange}
-                onInteractOutside={() => field.onBlur()}
+                onOpenChange={({ open }) => !open && field.onBlur()}
               >
                 <Combobox.Control>
                   <Combobox.Input placeholder="Select framework" />
@@ -72,12 +72,14 @@ export const ComboboxWithHookForm = () => {
                   <Combobox.Positioner>
                     <Combobox.Content>
                       <Combobox.Empty>No frameworks found</Combobox.Empty>
-                      {collection.items.map((item) => (
-                        <Combobox.Item key={item.value} item={item}>
-                          {item.label}
-                          <Combobox.ItemIndicator />
-                        </Combobox.Item>
-                      ))}
+                      <Combobox.List>
+                        {collection.items.map((item) => (
+                          <Combobox.Item key={item.value} item={item}>
+                            {item.label}
+                            <Combobox.ItemIndicator />
+                          </Combobox.Item>
+                        ))}
+                      </Combobox.List>
                     </Combobox.Content>
                   </Combobox.Positioner>
                 </Portal>

@@ -2,10 +2,10 @@ import { Box, Button, ButtonGroup, Steps } from "@chakra-ui/react"
 
 export const StepsWithDescription = () => {
   return (
-    <Steps.Root defaultStep={1} count={steps.length}>
+    <Steps.Root defaultValue="step-2" items={steps}>
       <Steps.List>
-        {steps.map((step, index) => (
-          <Steps.Item key={index} index={index} title={step.title}>
+        {steps.map((step) => (
+          <Steps.Item key={step.value} value={step.value} title={step.title}>
             <Steps.Indicator />
             <Box>
               <Steps.Title>{step.title}</Steps.Title>
@@ -16,8 +16,8 @@ export const StepsWithDescription = () => {
         ))}
       </Steps.List>
 
-      {steps.map((step, index) => (
-        <Steps.Content key={index} index={index}>
+      {steps.map((step) => (
+        <Steps.Content key={step.value} value={step.value}>
           {step.content}
         </Steps.Content>
       ))}
@@ -37,16 +37,20 @@ export const StepsWithDescription = () => {
 
 const steps = [
   {
+    value: "step-1",
+    completed: true,
     title: "Step 1",
     content: "Step 1 content",
     description: "This step",
   },
   {
+    value: "step-2",
     title: "Step 2",
     content: "Step 2 content",
     description: "That step",
   },
   {
+    value: "step-3",
     title: "Step 3",
     content: "Step 3 content",
     description: "Final step",

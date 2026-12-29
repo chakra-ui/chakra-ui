@@ -8,7 +8,7 @@ export const radioCardSlotRecipe = defineSlotRecipe({
     "item",
     "itemText",
     "itemControl",
-    "indicator",
+    "hiddenInput",
     "itemAddon",
     "itemIndicator",
     "itemContent",

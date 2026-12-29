@@ -84,28 +84,36 @@ export const TreeViewExplorerDemo = () => {
       </TreeView.Label>
 
       <TreeView.Tree>
-        <TreeView.Node
-          indentGuide={<TreeView.BranchIndentGuide />}
+        <TreeView.Nodes
+          indentGuide={<TreeView.IndentGuide />}
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchContent>
-                <TreeView.BranchControl>
-                  <TreeView.BranchTrigger>
-                    {nodeState.expanded ? <LuSquareMinus /> : <LuSquarePlus />}
-                  </TreeView.BranchTrigger>
-                  <NodeCheckbox />
-                  <LuFolder />
-                  <TreeView.BranchText>{node.name}</TreeView.BranchText>
-                  <TreeView.BranchIndicator />
-                </TreeView.BranchControl>
-              </TreeView.BranchContent>
+              <TreeView.NodeGroupContent>
+                <TreeView.Node>
+                  <TreeView.Cell>
+                    <TreeView.NodeExpandTrigger>
+                      {nodeState.expanded ? (
+                        <LuSquareMinus />
+                      ) : (
+                        <LuSquarePlus />
+                      )}
+                    </TreeView.NodeExpandTrigger>
+                    <NodeCheckbox />
+                    <LuFolder />
+                    <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                    <TreeView.NodeIndicator type="expanded" />
+                  </TreeView.Cell>
+                </TreeView.Node>
+              </TreeView.NodeGroupContent>
             ) : (
-              <TreeView.Item>
-                <NodeCheckbox />
-                <LuFile />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-                <TreeView.ItemIndicator />
-              </TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <NodeCheckbox />
+                  <LuFile />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                  <TreeView.NodeIndicator type="selected" />
+                </TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

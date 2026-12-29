@@ -38,7 +38,7 @@ export const TourWithPlacement = () => {
         title: "left",
         description: "Publish shares the note with your team.",
         actions: [
-          { label: "Back", action: "prev" },
+          { label: "Back", action: "previous" },
           { label: "Next", action: "next" },
         ],
       },
@@ -50,7 +50,7 @@ export const TourWithPlacement = () => {
         title: "top-end",
         description: "Notes save as you type.",
         actions: [
-          { label: "Back", action: "prev" },
+          { label: "Back", action: "previous" },
           { label: "Done", action: "dismiss" },
         ],
       },

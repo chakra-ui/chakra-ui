@@ -1,5 +1,6 @@
 export {
   ListboxContent as Content,
+  ListboxList as List,
   ListboxEmpty as Empty,
   ListboxInput as Input,
   ListboxItem as Item,
@@ -18,6 +19,7 @@ export {
 
 export type {
   ListboxContentProps as ContentProps,
+  ListboxListProps as ListProps,
   ListboxInputProps as InputProps,
   ListboxItemGroupLabelProps as ItemGroupLabelProps,
   ListboxItemGroupProps as ItemGroupProps,

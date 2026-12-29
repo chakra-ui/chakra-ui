@@ -30,9 +30,8 @@ export {
 export type {
   UsePopoverProps as UseActionBarProps,
   UsePopoverReturn as UseActionBarReturn,
-  PopoverInteractOutsideEvent as ActionBarInteractOutsideEvent,
-  PopoverFocusOutsideEvent as ActionBarFocusOutsideEvent,
-  PopoverPointerDownOutsideEvent as ActionBarPointerDownOutsideEvent,
+  PopoverDismissDetails as ActionBarDismissDetails,
+  PopoverDismissable as ActionBarDismissable,
 } from "@ark-ui/react/popover"
 
 export * as ActionBar from "./namespace"

@@ -11,7 +11,8 @@ export const tagsInputSlotRecipe = defineSlotRecipe({
     "itemPreview",
     "itemInput",
     "itemText",
-    "itemDeleteTrigger",
+    "itemRemoveTrigger",
+    "hiddenInput",
   ],
   className: "tags-input",
   base: {
@@ -88,7 +89,7 @@ export const tagsInputSlotRecipe = defineSlotRecipe({
       px: "var(--tags-input-item-px)",
       maxWidth: "100%",
     },
-    itemDeleteTrigger: {
+    itemRemoveTrigger: {
       display: "flex",
       alignItems: "center",
       justifyContent: "center",

@@ -20,23 +20,25 @@ function ListboxRender<T>(props: ListboxRenderProps<T>) {
   const { collection, contentRef, ...rest } = props
   return (
     <Listbox.Root {...rest} collection={collection} selectionMode="multiple">
-      <Listbox.Content minH="96" ref={contentRef}>
-        {collection.items.length > 0 ? (
-          collection.items.map((item) => {
-            const itemValue = collection.getItemValue(item)
-            const itemLabel = collection.stringifyItem(item)
-            return (
-              <Listbox.Item item={item} key={itemValue} flex="0">
-                <Listbox.ItemText>{itemLabel}</Listbox.ItemText>
-                <Listbox.ItemIndicator />
-              </Listbox.Item>
-            )
-          })
-        ) : (
-          <Center boxSize="full" p="4" color="fg.muted" textStyle="sm">
-            No items available
-          </Center>
-        )}
+      <Listbox.Content minH="96">
+        <Listbox.List ref={contentRef} flex="1">
+          {collection.items.length > 0 ? (
+            collection.items.map((item) => {
+              const itemValue = collection.getItemValue(item)
+              const itemLabel = collection.stringifyItem(item)
+              return (
+                <Listbox.Item item={item} key={itemValue} flex="0">
+                  <Listbox.ItemText>{itemLabel}</Listbox.ItemText>
+                  <Listbox.ItemIndicator />
+                </Listbox.Item>
+              )
+            })
+          ) : (
+            <Center boxSize="full" p="4" color="fg.muted" textStyle="sm">
+              No items available
+            </Center>
+          )}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

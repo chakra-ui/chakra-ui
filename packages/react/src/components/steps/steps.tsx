@@ -230,4 +230,4 @@ export const StepsPrevTrigger = withContext<
 export const StepsContext = ArkSteps.Context
 export const StepsItemContext = ArkSteps.ItemContext
 
-export interface StepsChangeDetails extends ArkSteps.ChangeDetails {}
+export interface StepsValueChangeDetails extends ArkSteps.ValueChangeDetails {}

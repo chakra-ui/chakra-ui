@@ -172,6 +172,9 @@ export const commandSlotRecipe = defineSlotRecipe({
       px: "4",
       textAlign: "center",
       color: "fg.muted",
+      "&:empty": {
+        padding: "0",
+      },
     },
     loading: {
       display: "flex",

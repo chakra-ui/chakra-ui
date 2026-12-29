@@ -1,7 +1,7 @@
 import { defineSlotRecipe } from "../def"
 
 export const tooltipSlotRecipe = defineSlotRecipe({
-  slots: ["trigger", "arrow", "arrowTip", "positioner", "content"],
+  slots: ["trigger", "arrow", "arrowTip", "positioner", "viewport", "content"],
   className: "tooltip",
   base: {
     content: {

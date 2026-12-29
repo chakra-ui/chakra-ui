@@ -3,6 +3,7 @@ export {
   MenuArrowTip as ArrowTip,
   MenuCheckboxItem as CheckboxItem,
   MenuContent as Content,
+  MenuList as List,
   MenuContextTrigger as ContextTrigger,
   MenuIndicator as Indicator,
   MenuItem as Item,
@@ -30,6 +31,7 @@ export type {
   MenuCheckboxItemProps as CheckboxItemProps,
   MenuItemCommandProps as CommandProps,
   MenuContentProps as ContentProps,
+  MenuListProps as ListProps,
   MenuContextTriggerProps as ContextTriggerProps,
   MenuIndicatorProps as IndicatorProps,
   MenuItemCommandProps as ItemCommandProps,
@@ -52,8 +54,7 @@ export type {
 } from "./menu"
 
 export type {
-  MenuInteractOutsideEvent as InteractOutsideEvent,
-  MenuFocusOutsideEvent as FocusOutsideEvent,
-  MenuPointerDownOutsideEvent as PointerDownOutsideEvent,
+  MenuDismissDetails as DismissDetails,
+  MenuDismissable as Dismissable,
   MenuValueChangeDetails as ValueChangeDetails,
 } from "@ark-ui/react/menu"

@@ -10,6 +10,7 @@ export const popoverSlotRecipe = defineSlotRecipe({
     "indicator",
     "positioner",
     "content",
+    "viewport",
     "title",
     "description",
     "closeTrigger",

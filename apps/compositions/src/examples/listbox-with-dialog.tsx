@@ -73,26 +73,28 @@ export const ListboxWithDialog = () => {
                   />
                 </Dialog.Header>
 
-                <Listbox.Content px="3" maxH="300px">
-                  {collection.group().map(([group, items]) => (
-                    <Listbox.ItemGroup key={group}>
-                      <Listbox.ItemGroupLabel textTransform="capitalize">
-                        {group}
-                      </Listbox.ItemGroupLabel>
-                      {items.map((item) => (
-                        <Listbox.Item
-                          item={item}
-                          key={item.value}
-                          justifyContent="space-between"
-                        >
-                          <Listbox.ItemText>{item.label}</Listbox.ItemText>
-                          <Span fontSize="xs" color="fg.muted">
-                            {item.type}
-                          </Span>
-                        </Listbox.Item>
-                      ))}
-                    </Listbox.ItemGroup>
-                  ))}
+                <Listbox.Content maxH="300px">
+                  <Listbox.List px="3">
+                    {collection.group().map(([group, items]) => (
+                      <Listbox.ItemGroup key={group}>
+                        <Listbox.ItemGroupLabel textTransform="capitalize">
+                          {group}
+                        </Listbox.ItemGroupLabel>
+                        {items.map((item) => (
+                          <Listbox.Item
+                            item={item}
+                            key={item.value}
+                            justifyContent="space-between"
+                          >
+                            <Listbox.ItemText>{item.label}</Listbox.ItemText>
+                            <Span fontSize="xs" color="fg.muted">
+                              {item.type}
+                            </Span>
+                          </Listbox.Item>
+                        ))}
+                      </Listbox.ItemGroup>
+                    ))}
+                  </Listbox.List>
                 </Listbox.Content>
 
                 <Dialog.Footer textStyle="xs" borderTopWidth="1px">

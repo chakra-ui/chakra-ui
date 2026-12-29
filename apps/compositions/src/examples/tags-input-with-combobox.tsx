@@ -54,7 +54,7 @@ export const TagsInputWithCombobox = () => {
             <TagsInput.Item key={index} index={index} value={tag}>
               <TagsInput.ItemPreview>
                 <TagsInput.ItemText>{tag}</TagsInput.ItemText>
-                <TagsInput.ItemDeleteTrigger />
+                <TagsInput.ItemRemoveTrigger />
               </TagsInput.ItemPreview>
             </TagsInput.Item>
           ))}
@@ -66,12 +66,14 @@ export const TagsInputWithCombobox = () => {
 
         <Combobox.Positioner>
           <Combobox.Content>
-            {collection.items.map((item) => (
-              <Combobox.Item item={item} key={item}>
-                <Combobox.ItemText>{item}</Combobox.ItemText>
-                <Combobox.ItemIndicator />
-              </Combobox.Item>
-            ))}
+            <Combobox.List>
+              {collection.items.map((item) => (
+                <Combobox.Item item={item} key={item}>
+                  <Combobox.ItemText>{item}</Combobox.ItemText>
+                  <Combobox.ItemIndicator />
+                </Combobox.Item>
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </TagsInput.RootProvider>

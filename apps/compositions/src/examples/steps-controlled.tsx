@@ -4,17 +4,17 @@ import { Button, ButtonGroup, Steps } from "@chakra-ui/react"
 import { useState } from "react"
 
 export const StepsControlled = () => {
-  const [step, setStep] = useState(1)
+  const [value, setValue] = useState<string | null>("step-2")
 
   return (
     <Steps.Root
-      step={step}
-      onStepChange={(e) => setStep(e.step)}
-      count={steps.length}
+      value={value ?? undefined}
+      onValueChange={(e) => setValue(e.value)}
+      items={steps}
     >
       <Steps.List>
-        {steps.map((step, index) => (
-          <Steps.Item key={index} index={index} title={step.title}>
+        {steps.map((step) => (
+          <Steps.Item key={step.value} value={step.value} title={step.title}>
             <Steps.Indicator />
             <Steps.Title>{step.title}</Steps.Title>
             <Steps.Separator />
@@ -22,8 +22,8 @@ export const StepsControlled = () => {
         ))}
       </Steps.List>
 
-      {steps.map((step, index) => (
-        <Steps.Content key={index} index={index}>
+      {steps.map((step) => (
+        <Steps.Content key={step.value} value={step.value}>
           {step.description}
         </Steps.Content>
       ))}
@@ -43,14 +43,18 @@ export const StepsControlled = () => {
 
 const steps = [
   {
+    value: "step-1",
+    completed: true,
     title: "Step 1",
     description: "Step 1 description",
   },
   {
+    value: "step-2",
     title: "Step 2",
     description: "Step 2 description",
   },
   {
+    value: "step-3",
     title: "Step 3",
     description: "Step 3 description",
   },

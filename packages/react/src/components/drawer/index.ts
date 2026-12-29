@@ -42,9 +42,8 @@ export {
 export type {
   UseDialogProps as UseDrawerProps,
   UseDialogReturn as UseDrawerReturn,
-  DialogInteractOutsideEvent as DrawerInteractOutsideEvent,
-  DialogFocusOutsideEvent as DrawerFocusOutsideEvent,
-  DialogPointerDownOutsideEvent as DrawerPointerDownOutsideEvent,
+  DialogDismissDetails as DrawerDismissDetails,
+  DialogDismissable as DrawerDismissable,
 } from "@ark-ui/react/dialog"
 
 export * as Drawer from "./namespace"

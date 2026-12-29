@@ -14,18 +14,22 @@ export const TreeViewExpandedStyling = () => {
     >
       <TreeView.Label>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node
-          branchProps={{
+        <TreeView.Nodes
+          groupProps={{
             _expanded: { bg: "teal.subtle/30" },
           }}
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchControl>
-                {nodeState.expanded ? <LuSquareMinus /> : <LuSquarePlus />}
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-              </TreeView.BranchControl>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  {nodeState.expanded ? <LuSquareMinus /> : <LuSquarePlus />}
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item>{node.name}</TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>{node.name}</TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

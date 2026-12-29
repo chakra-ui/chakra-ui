@@ -16,17 +16,19 @@ export const MenuWithRadioItems = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content minW="10rem">
-            <Menu.RadioItemGroup
-              value={value}
-              onValueChange={(e) => setValue(e.value)}
-            >
-              {items.map((item) => (
-                <Menu.RadioItem key={item.value} value={item.value}>
-                  {item.label}
-                  <Menu.ItemIndicator />
-                </Menu.RadioItem>
-              ))}
-            </Menu.RadioItemGroup>
+            <Menu.List>
+              <Menu.RadioItemGroup
+                value={value}
+                onValueChange={(e) => setValue(e.value)}
+              >
+                {items.map((item) => (
+                  <Menu.RadioItem key={item.value} value={item.value}>
+                    {item.label}
+                    <Menu.ItemIndicator />
+                  </Menu.RadioItem>
+                ))}
+              </Menu.RadioItemGroup>
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

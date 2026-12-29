@@ -43,7 +43,6 @@ export { usePopover, usePopoverContext } from "@ark-ui/react/popover"
 export type {
   UsePopoverProps,
   UsePopoverReturn,
-  PopoverInteractOutsideEvent,
-  PopoverFocusOutsideEvent,
-  PopoverPointerDownOutsideEvent,
+  PopoverDismissDetails,
+  PopoverDismissable,
 } from "@ark-ui/react/popover"

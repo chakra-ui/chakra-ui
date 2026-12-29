@@ -6,7 +6,7 @@ const items = Array.from({ length: 5 })
 
 export const CarouselWithFloatingArrow = () => {
   return (
-    <Carousel.Root slideCount={items.length} maxW="xl" mx="auto" gap="4">
+    <Carousel.Root count={items.length} maxW="xl" mx="auto" gap="4">
       <Carousel.Control justifyContent="center" gap="4" width="full">
         <Carousel.PrevTrigger asChild>
           <IconButton size="xs" variant="outline">
@@ -14,7 +14,7 @@ export const CarouselWithFloatingArrow = () => {
           </IconButton>
         </Carousel.PrevTrigger>
 
-        <Carousel.ItemGroup width="full">
+        <Carousel.Viewport width="full">
           {items.map((_src, index) => (
             <Carousel.Item key={index} index={index}>
               <DecorativeBox w="100%" h="300px" rounded="lg" fontSize="2.5rem">
@@ -22,7 +22,7 @@ export const CarouselWithFloatingArrow = () => {
               </DecorativeBox>
             </Carousel.Item>
           ))}
-        </Carousel.ItemGroup>
+        </Carousel.Viewport>
 
         <Carousel.NextTrigger asChild>
           <IconButton size="xs" variant="outline">

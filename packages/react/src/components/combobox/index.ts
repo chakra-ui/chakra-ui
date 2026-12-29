@@ -53,9 +53,8 @@ export {
 } from "@ark-ui/react/combobox"
 
 export type {
-  ComboboxInteractOutsideEvent,
-  ComboboxFocusOutsideEvent,
-  ComboboxPointerDownOutsideEvent,
+  ComboboxDismissDetails,
+  ComboboxDismissable,
   ComboboxSelectionDetails,
   UseComboboxProps,
   UseComboboxReturn,

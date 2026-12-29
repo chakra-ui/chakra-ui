@@ -34,14 +34,17 @@ export type {
   DialogActionTriggerProps,
 } from "./dialog"
 
-export { useDialog, useDialogContext } from "@ark-ui/react/dialog"
+export {
+  isDismissedFromInside,
+  useDialog,
+  useDialogContext,
+} from "@ark-ui/react/dialog"
 
 export type {
   UseDialogProps,
   UseDialogReturn,
-  DialogInteractOutsideEvent,
-  DialogFocusOutsideEvent,
-  DialogPointerDownOutsideEvent,
+  DialogDismissDetails,
+  DialogDismissable,
 } from "@ark-ui/react/dialog"
 
 export * as Dialog from "./namespace"

@@ -24,12 +24,14 @@ export const ListboxWithCheckmark = () => {
     <Listbox.Root collection={frameworks} selectionMode="multiple" maxW="320px">
       <Listbox.Label>Select frameworks (with checkmarks)</Listbox.Label>
       <Listbox.Content>
-        {frameworks.items.map((framework) => (
-          <Listbox.Item item={framework} key={framework.value}>
-            <ListboxItemCheckmark />
-            <Listbox.ItemText>{framework.label}</Listbox.ItemText>
-          </Listbox.Item>
-        ))}
+        <Listbox.List>
+          {frameworks.items.map((framework) => (
+            <Listbox.Item item={framework} key={framework.value}>
+              <ListboxItemCheckmark />
+              <Listbox.ItemText>{framework.label}</Listbox.ItemText>
+            </Listbox.Item>
+          ))}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

@@ -43,7 +43,7 @@ const BankApp = () => {
         title: "تحويل الأموال",
         description: "أرسل المال إلى أي حساب في ثوانٍ.",
         actions: [
-          { label: "السابق", action: "prev" },
+          { label: "السابق", action: "previous" },
           { label: "تم", action: "dismiss" },
         ],
       },

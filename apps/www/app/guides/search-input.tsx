@@ -29,8 +29,9 @@ const ComboboxContent = chakra(
   Combobox.Content,
   {
     base: {
-      padding: "2",
-      overflowY: "auto",
+      display: "flex",
+      flexDirection: "column",
+      overflow: "hidden",
       maxHeight: "20rem",
       boxShadow: "lg",
       bg: "bg.panel",
@@ -38,6 +39,12 @@ const ComboboxContent = chakra(
       zIndex: "popover",
     },
   },
+  { forwardAsChild: true },
+)
+
+const ComboboxList = chakra(
+  Combobox.List,
+  { base: { padding: "2", overflowY: "auto" } },
   { forwardAsChild: true },
 )
 
@@ -90,7 +97,7 @@ export const GuideSearchInput = () => {
           router.push(`/${value}`)
         })
       }}
-      inputBehavior="autohighlight"
+      autoHighlight
       openOnClick={!!query}
       openOnChange={(e) => e.inputValue.length > 3}
       selectionBehavior="clear"
@@ -126,18 +133,20 @@ export const GuideSearchInput = () => {
       <Portal>
         <Combobox.Positioner>
           <ComboboxContent>
-            <For each={collection.items} fallback={<Text>No results</Text>}>
-              {(item) => (
-                <ComboboxItem asChild key={item.slug} item={item}>
-                  <Link href={`/${item.slug}`}>
-                    <Box>{item.title}</Box>
-                    <Text color="fg.muted" textStyle="sm">
-                      {item.description}
-                    </Text>
-                  </Link>
-                </ComboboxItem>
-              )}
-            </For>
+            <ComboboxList>
+              <For each={collection.items} fallback={<Text>No results</Text>}>
+                {(item) => (
+                  <ComboboxItem asChild key={item.slug} item={item}>
+                    <Link href={`/${item.slug}`}>
+                      <Box>{item.title}</Box>
+                      <Text color="fg.muted" textStyle="sm">
+                        {item.description}
+                      </Text>
+                    </Link>
+                  </ComboboxItem>
+                )}
+              </For>
+            </ComboboxList>
           </ComboboxContent>
         </Combobox.Positioner>
       </Portal>

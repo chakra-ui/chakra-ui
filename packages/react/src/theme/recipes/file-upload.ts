@@ -86,7 +86,7 @@ export const fileUploadSlotRecipe = defineSlotRecipe({
       color: "fg.muted",
       textStyle: "xs",
     },
-    itemDeleteTrigger: {
+    itemRemoveTrigger: {
       display: "flex",
       alignItems: "center",
       justifyContent: "center",

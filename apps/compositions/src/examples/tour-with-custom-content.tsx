@@ -118,7 +118,7 @@ const getSteps = (target: Target): TourStep[] => [
     title: "Keep your streak",
     description: "Finish every habit to add a day.",
     actions: [
-      { label: "Back", action: "prev" },
+      { label: "Back", action: "previous" },
       { label: "Done", action: "dismiss" },
     ],
   },

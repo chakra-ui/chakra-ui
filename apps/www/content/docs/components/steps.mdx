@@ -17,9 +17,9 @@ import { Steps } from "@chakra-ui/react"
 ```
 
 ```tsx
-<Steps.Root>
+<Steps.Root items={items}>
   <Steps.List>
-    <Steps.Item>
+    <Steps.Item value="step-1">
       <Steps.Trigger>
         <Steps.Indicator />
         <Steps.Title />
@@ -28,12 +28,18 @@ import { Steps } from "@chakra-ui/react"
       <Steps.Separator />
     </Steps.Item>
   </Steps.List>
-  <Steps.Content />
+  <Steps.Content value="step-1" />
   <Steps.CompletedContent />
   <Steps.PrevTrigger />
   <Steps.NextTrigger />
 </Steps.Root>
 ```
+
+Pass the steps to `items`. Each one needs a unique `value`, which you then pass
+to the matching `Steps.Item` and `Steps.Content`.
+
+A step is completed once the user moves past it. If you start on a later step,
+set `completed: true` on the earlier items to show them as done.
 
 ## Examples
 
@@ -69,15 +75,15 @@ Use the `orientation` prop to change the orientation of the steps component.
 
 ### Controlled
 
-Use the `step` and `onStepChange` props to control the current step of the steps
-component.
+Use the `value` and `onValueChange` props to control the current step of the
+steps component.
 
 <ExampleTabs name="steps-controlled" />
 
 ### Validation
 
-Use the `isStepValid` prop to validate each step before allowing navigation. Use
-the `onStepInvalid` prop to handle invalid step transitions.
+Set `invalid` on an item to stop the user moving past it. Use the
+`onNavigationBlocked` prop to respond when that happens.
 
 <ExampleTabs name="steps-with-validation" />
 

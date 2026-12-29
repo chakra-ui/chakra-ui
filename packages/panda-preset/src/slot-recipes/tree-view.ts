@@ -2,19 +2,17 @@ import { defineSlotRecipe } from "../def"
 
 export const treeViewSlotRecipe = defineSlotRecipe({
   slots: [
-    "branch",
-    "branchContent",
-    "branchControl",
-    "branchIndentGuide",
-    "branchIndicator",
-    "branchText",
-    "branchTrigger",
-    "item",
-    "itemIndicator",
-    "itemText",
+    "cell",
+    "indentGuide",
     "label",
+    "node",
     "nodeCheckbox",
+    "nodeExpandTrigger",
+    "nodeGroup",
+    "nodeGroupContent",
+    "nodeIndicator",
     "nodeRenameInput",
+    "nodeText",
     "root",
     "tree",
   ],
@@ -40,13 +38,20 @@ export const treeViewSlotRecipe = defineSlotRecipe({
       fontWeight: "medium",
       textStyle: "sm",
     },
-    branch: {
+    cell: {
+      display: "flex",
+      alignItems: "center",
+      gap: "var(--tree-item-gap)",
+      minW: "0",
+      flex: "1",
+    },
+    nodeGroup: {
       position: "relative",
     },
-    branchContent: {
+    nodeGroupContent: {
       position: "relative",
     },
-    branchIndentGuide: {
+    indentGuide: {
       height: "100%",
       width: "1px",
       bg: "border",
@@ -60,22 +65,24 @@ export const treeViewSlotRecipe = defineSlotRecipe({
         "calc(var(--tree-offset) + var(--tree-icon-size) * 0.5)",
       zIndex: "1",
     },
-    branchIndicator: {
-      color: "fg.muted",
-      transformOrigin: "center",
-      transitionDuration: "normal",
-      transitionProperty: "transform",
-      transitionTimingFunction: "default",
-      _open: {
-        transform: "rotate(90deg)",
+    nodeIndicator: {
+      "&[data-type=expanded]": {
+        color: "fg.muted",
+        transformOrigin: "center",
+        transitionDuration: "normal",
+        transitionProperty: "transform",
+        transitionTimingFunction: "default",
+        _open: {
+          transform: "rotate(90deg)",
+        },
       },
     },
-    branchTrigger: {
+    nodeExpandTrigger: {
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
     },
-    branchControl: {
+    node: {
       display: "flex",
       alignItems: "center",
       gap: "var(--tree-item-gap)",
@@ -100,35 +107,7 @@ export const treeViewSlotRecipe = defineSlotRecipe({
         layerStyle: "disabled",
       },
     },
-    item: {
-      display: "flex",
-      alignItems: "center",
-      gap: "var(--tree-item-gap)",
-      rounded: "l2",
-      userSelect: "none",
-      position: "relative",
-      "--tree-depth": "calc(var(--depth) - 1)",
-      "--tree-indentation-offset":
-        "calc(var(--tree-indentation) * var(--tree-depth))",
-      "--tree-offset":
-        "calc(var(--tree-padding-inline) + var(--tree-indentation-offset))",
-      ps: "var(--tree-offset)",
-      pe: "var(--tree-padding-inline)",
-      py: "var(--tree-padding-block)",
-      focusVisibleRing: "inside",
-      focusRingColor: "border.emphasized",
-      focusRingWidth: "2px",
-      "&:hover, &:focus-visible": {
-        bg: "bg.muted",
-      },
-      _disabled: {
-        layerStyle: "disabled",
-      },
-    },
-    itemText: {
-      flex: "1",
-    },
-    branchText: {
+    nodeText: {
       flex: "1",
     },
     nodeCheckbox: {
@@ -167,13 +146,7 @@ export const treeViewSlotRecipe = defineSlotRecipe({
     },
     variant: {
       subtle: {
-        branchControl: {
-          _selected: {
-            bg: "colorPalette.subtle",
-            color: "colorPalette.fg",
-          },
-        },
-        item: {
+        node: {
           _selected: {
             bg: "colorPalette.subtle",
             color: "colorPalette.fg",
@@ -181,12 +154,7 @@ export const treeViewSlotRecipe = defineSlotRecipe({
         },
       },
       solid: {
-        branchControl: {
-          _selected: {
-            layerStyle: "fill.solid",
-          },
-        },
-        item: {
+        node: {
           _selected: {
             layerStyle: "fill.solid",
           },
@@ -195,7 +163,7 @@ export const treeViewSlotRecipe = defineSlotRecipe({
     },
     animateContent: {
       true: {
-        branchContent: {
+        nodeGroupContent: {
           _open: {
             animationName: "expand-height, fade-in",
             animationDuration: "moderate",

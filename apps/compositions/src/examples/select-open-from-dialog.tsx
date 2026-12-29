@@ -60,11 +60,13 @@ function DialogSelect() {
       </Select.Control>
       <Select.Positioner>
         <Select.Content>
-          {frameworks.items.map((item) => (
-            <Select.Item item={item} key={item.value}>
-              {item.label}
-            </Select.Item>
-          ))}
+          <Select.List>
+            {frameworks.items.map((item) => (
+              <Select.Item item={item} key={item.value}>
+                {item.label}
+              </Select.Item>
+            ))}
+          </Select.List>
         </Select.Content>
       </Select.Positioner>
     </Select.Root>

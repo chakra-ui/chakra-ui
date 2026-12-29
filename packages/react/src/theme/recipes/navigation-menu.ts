@@ -39,6 +39,7 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
       transitionProperty: "common",
       transitionDuration: "moderate",
       focusVisibleRing: "inside",
+      _vertical: { width: "full" },
       _disabled: { layerStyle: "disabled" },
     },
     triggerIndicator: {
@@ -93,13 +94,7 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
         animationDuration: "moderate",
         animationTimingFunction: "ease-out",
       },
-      "&[data-motion=from-start]": {
-        animationName: "fade-in, slide-from-left",
-      },
-      "&[data-motion=from-end]": { animationName: "fade-in, slide-from-right" },
-      "&[data-motion=to-start]": { animationName: "fade-out, slide-to-left" },
-      "&[data-motion=to-end]": { animationName: "fade-out, slide-to-right" },
-      "&[data-motion]": {
+      "&[data-activation-direction]": {
         "--slide-from-left-distance": "sizes.12",
         "--slide-from-right-distance": "sizes.12",
         "--slide-to-left-distance": "sizes.12",
@@ -109,50 +104,47 @@ export const navigationMenuSlotRecipe = defineSlotRecipe({
         "--slide-to-top-distance": "sizes.8",
         "--slide-to-bottom-distance": "sizes.8",
       },
-      _vertical: {
-        "&[data-motion=from-start]": {
-          animationName: "fade-in, slide-from-top",
-        },
-        "&[data-motion=from-end]": {
-          animationName: "fade-in, slide-from-bottom",
-        },
-        "&[data-motion=to-start]": { animationName: "fade-out, slide-to-top" },
-        "&[data-motion=to-end]": { animationName: "fade-out, slide-to-bottom" },
+      "&[data-activation-direction=right]": {
+        _open: { animationName: "fade-in, slide-from-right" },
+        _closed: { animationName: "fade-out, slide-to-left" },
+      },
+      "&[data-activation-direction=left]": {
+        _open: { animationName: "fade-in, slide-from-left" },
+        _closed: { animationName: "fade-out, slide-to-right" },
+      },
+      "&[data-activation-direction=down]": {
+        _open: { animationName: "fade-in, slide-from-bottom" },
+        _closed: { animationName: "fade-out, slide-to-top" },
+      },
+      "&[data-activation-direction=up]": {
+        _open: { animationName: "fade-in, slide-from-top" },
+        _closed: { animationName: "fade-out, slide-to-bottom" },
       },
     },
     viewportPositioner: {
-      position: "absolute",
-      top: "100%",
-      left: "0",
-      pointerEvents: "none",
       zIndex: "calc(var(--navigation-menu-z-index) + var(--layer-index, 0))",
-      _vertical: {
-        top: "0",
-        left: "100%",
-      },
+      transitionProperty: "transform",
+      transitionDuration: "moderate",
+      transitionTimingFunction: "ease-out",
+      "&[data-instant]": { transition: "none" },
     },
     viewport: {
       bg: "var(--navigation-menu-bg)",
       borderRadius: "l3",
       boxShadow: "lg",
       outline: "0",
-      position: "relative",
+      position: "absolute",
+      top: "0",
+      left: "0",
+      "[data-side=top] > &": { top: "auto", bottom: "0" },
       overflow: "hidden",
-      pointerEvents: "auto",
-      mt: "var(--navigation-menu-gap)",
-      _vertical: {
-        mt: "0",
-        ms: "var(--navigation-menu-gap)",
-        translate: "0 var(--viewport-y)",
-      },
-      flex: "none",
       width: "var(--viewport-width)",
       height: "var(--viewport-height)",
       transformOrigin: "top center",
-      translate: "var(--viewport-x) 0",
-      transitionProperty: "width, height, translate",
+      transitionProperty: "width, height",
       transitionDuration: "moderate",
       transitionTimingFunction: "ease-out",
+      "&[data-instant]": { transition: "none" },
       _open: { animationStyle: "scale-fade-in", animationDuration: "fast" },
       _closed: {
         animationStyle: "scale-fade-out",

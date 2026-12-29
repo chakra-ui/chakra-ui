@@ -97,7 +97,16 @@ export const drawerAnatomy = arkDialogAnatomy.extendWith(
   "backdrop",
 )
 
-export const editableAnatomy = arkEditableAnatomy.extendWith("textarea")
+export const editableAnatomy = arkEditableAnatomy.extendWith(
+  "root",
+  "label",
+  "area",
+  "control",
+  "editTrigger",
+  "submitTrigger",
+  "cancelTrigger",
+  "textarea",
+)
 
 export const emptyStateAnatomy = createAnatomy("empty-state", [
   "root",

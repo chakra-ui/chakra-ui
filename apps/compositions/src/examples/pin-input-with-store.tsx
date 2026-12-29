@@ -9,7 +9,7 @@ import {
 } from "@chakra-ui/react"
 
 export const PinInputWithStore = () => {
-  const store = usePinInput()
+  const store = usePinInput({ count: 4 })
   return (
     <Stack align="flex-start">
       <PinInput.RootProvider value={store}>

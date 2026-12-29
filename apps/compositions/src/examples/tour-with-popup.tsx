@@ -11,6 +11,7 @@ import {
   Portal,
   Stack,
   Text,
+  isDismissedFromInside,
   useTour,
 } from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
@@ -27,7 +28,7 @@ export const TourWithPopup = () => {
   )
 
   const tour = useTour({
-    closeOnInteractOutside: false,
+    dismissable: isDismissedFromInside,
     steps: [
       {
         id: "role",
@@ -84,9 +85,11 @@ export const TourWithPopup = () => {
                 <Portal>
                   <Menu.Positioner>
                     <Menu.Content>
-                      <Menu.Item value="Admin">Admin</Menu.Item>
-                      <Menu.Item value="Member">Member</Menu.Item>
-                      <Menu.Item value="Viewer">Viewer</Menu.Item>
+                      <Menu.List>
+                        <Menu.Item value="Admin">Admin</Menu.Item>
+                        <Menu.Item value="Member">Member</Menu.Item>
+                        <Menu.Item value="Viewer">Viewer</Menu.Item>
+                      </Menu.List>
                     </Menu.Content>
                   </Menu.Positioner>
                 </Portal>

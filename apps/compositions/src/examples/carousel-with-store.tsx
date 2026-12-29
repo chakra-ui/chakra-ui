@@ -7,14 +7,14 @@ import { LuChevronLeft, LuChevronRight } from "react-icons/lu"
 const items = Array.from({ length: 5 })
 
 export const CarouselWithStore = () => {
-  const carousel = useCarousel({ slideCount: items.length })
+  const carousel = useCarousel({ count: items.length })
 
   return (
     <Carousel.RootProvider value={carousel} maxW="xl" mx="auto">
       <Button variant="outline" onClick={() => carousel.scrollTo(2)}>
         Go to slide 3
       </Button>
-      <Carousel.ItemGroup>
+      <Carousel.Viewport>
         {items.map((_, index) => (
           <Carousel.Item key={index} index={index}>
             <DecorativeBox w="100%" h="300px" rounded="lg" fontSize="2.5rem">
@@ -22,7 +22,7 @@ export const CarouselWithStore = () => {
             </DecorativeBox>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
 
       <Carousel.Control justifyContent="center" gap="4">
         <Carousel.PrevTrigger asChild>

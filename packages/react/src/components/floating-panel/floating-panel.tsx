@@ -163,20 +163,26 @@ export const FloatingPanelResizeTrigger = withContext<
   FloatingPanelResizeTriggerProps
 >(ArkFloatingPanel.ResizeTrigger, "resizeTrigger", { forwardAsChild: true })
 
-const RESIZE_AXES = ["n", "s", "e", "w", "ne", "nw", "se", "sw"] as const
+const RESIZE_PLACEMENTS = ["n", "s", "e", "w", "ne", "nw", "se", "sw"] as const
 
 export interface FloatingPanelResizeTriggersProps extends Omit<
   FloatingPanelResizeTriggerProps,
-  "axis"
+  "placement"
 > {
-  axes?: (typeof RESIZE_AXES)[number][]
+  placements?: (typeof RESIZE_PLACEMENTS)[number][]
 }
 
 export const FloatingPanelResizeTriggers = (
   props: FloatingPanelResizeTriggersProps,
 ) => (
-  <For each={props.axes ?? RESIZE_AXES}>
-    {(axis) => <FloatingPanelResizeTrigger key={axis} {...props} axis={axis} />}
+  <For each={props.placements ?? RESIZE_PLACEMENTS}>
+    {(placement) => (
+      <FloatingPanelResizeTrigger
+        key={placement}
+        {...props}
+        placement={placement}
+      />
+    )}
   </For>
 )
 

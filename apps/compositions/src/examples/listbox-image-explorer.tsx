@@ -31,12 +31,14 @@ export const ListboxImageExplorer = () => {
         variant="solid"
       >
         <Listbox.Content border="0">
-          {images.items.map((image) => (
-            <Listbox.Item item={image} key={image.value}>
-              <Listbox.ItemText>{image.label}</Listbox.ItemText>
-              <Listbox.ItemIndicator />
-            </Listbox.Item>
-          ))}
+          <Listbox.List>
+            {images.items.map((image) => (
+              <Listbox.Item item={image} key={image.value}>
+                <Listbox.ItemText>{image.label}</Listbox.ItemText>
+                <Listbox.ItemIndicator />
+              </Listbox.Item>
+            ))}
+          </Listbox.List>
         </Listbox.Content>
       </Listbox.Root>
 

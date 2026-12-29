@@ -61,7 +61,7 @@ describe("NavigationMenu", () => {
     const { user } = render(<Demo disableHoverTrigger />)
     await user.click(trigger("Products"))
     await waitFor(() => expect(isOpen("Products")).toBe(true))
-    expect(await screen.findByText("Analytics")).toBeVisible()
+    await waitFor(() => expect(screen.getByText("Analytics")).toBeVisible())
 
     await user.click(trigger("Products"))
     await waitFor(() => expect(isOpen("Products")).toBe(false))
@@ -87,7 +87,9 @@ describe("NavigationMenu", () => {
     await user.click(trigger("Resources"))
     await waitFor(() => expect(isOpen("Resources")).toBe(true))
     expect(isOpen("Products")).toBe(false)
-    expect(onValueChange).toHaveBeenLastCalledWith({ value: "resources" })
+    expect(onValueChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ value: "resources" }),
+    )
   })
 
   test("closes on Escape and keeps focus on the trigger", async () => {
@@ -103,24 +105,20 @@ describe("NavigationMenu", () => {
     const { user } = render(<Demo />)
     await user.click(trigger("Products"))
     const link = await screen.findByText("Analytics")
-    expect(
-      link.closest("[data-scope=navigation-menu][data-part=viewport]"),
-    ).not.toBeNull()
+    expect(link.closest("[data-navigation-menu-viewport]")).not.toBeNull()
   })
 
   test("renders content in place without a viewport", async () => {
     const { user } = render(<Demo viewport={false} />)
     await user.click(trigger("Products"))
     const link = await screen.findByText("Analytics")
-    expect(
-      link.closest("[data-scope=navigation-menu][data-part=viewport]"),
-    ).toBeNull()
+    expect(link.closest("[data-navigation-menu-viewport]")).toBeNull()
   })
 
   test("opens the default item and closes it on Escape", async () => {
     const { user } = render(<Demo defaultValue="products" />)
     await waitFor(() => expect(isOpen("Products")).toBe(true))
-    expect(await screen.findByText("Analytics")).toBeVisible()
+    await waitFor(() => expect(screen.getByText("Analytics")).toBeVisible())
 
     await user.keyboard("{Escape}")
     await waitFor(() => expect(isOpen("Products")).toBe(false))
@@ -156,13 +154,14 @@ describe("NavigationMenu", () => {
   test("sets the orientation on the list", () => {
     render(<Demo orientation="vertical" />)
     expect(
-      screen.getByRole("navigation").querySelector("[data-part=list]"),
+      screen
+        .getByRole("navigation")
+        .querySelector("[data-navigation-menu-list]"),
     ).toHaveAttribute("data-orientation", "vertical")
   })
 
   test("keeps the viewport at its measured size inside the positioner", () => {
     const base = navigationMenuSlotRecipe.base as Record<string, any>
-    expect(base.viewport.flex).toBe("none")
     expect(base.viewport.width).toBe("var(--viewport-width)")
     expect(base.indicator.left).toBe("0")
   })
@@ -221,7 +220,7 @@ describe("NavigationMenu", () => {
     const { user, unmount } = render(<Demo disableHoverTrigger />)
     await user.click(trigger("Products"))
     const inViewport = (await screen.findByText("Analytics")).closest(
-      "[data-part=content]",
+      "[data-navigation-menu-content]",
     )
     expect(inViewport).toHaveAttribute("data-viewport")
     unmount()
@@ -231,7 +230,7 @@ describe("NavigationMenu", () => {
     )
     await user2.click(trigger("Products"))
     const standalone = (await screen.findByText("Analytics")).closest(
-      "[data-part=content]",
+      "[data-navigation-menu-content]",
     )
     expect(standalone).not.toHaveAttribute("data-viewport")
   })

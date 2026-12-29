@@ -38,7 +38,7 @@ export const CarouselWithDialog = () => {
               h="full"
               p={0}
             >
-              <Carousel.Root slideCount={items.length} w="full" h="full">
+              <Carousel.Root count={items.length} w="full" h="full">
                 <Carousel.Control justifyContent="center" px="4" gap="4">
                   <Carousel.PrevTrigger asChild>
                     <IconButton size="xs" variant="ghost">
@@ -46,7 +46,7 @@ export const CarouselWithDialog = () => {
                     </IconButton>
                   </Carousel.PrevTrigger>
 
-                  <Carousel.ItemGroup width="full">
+                  <Carousel.Viewport width="full">
                     {items.map((src, index) => (
                       <Carousel.Item key={index} index={index}>
                         <AspectRatio ratio={16 / 9} maxH="72vh" w="full">
@@ -58,7 +58,7 @@ export const CarouselWithDialog = () => {
                         </AspectRatio>
                       </Carousel.Item>
                     ))}
-                  </Carousel.ItemGroup>
+                  </Carousel.Viewport>
 
                   <Carousel.NextTrigger asChild>
                     <IconButton size="xs" variant="ghost">

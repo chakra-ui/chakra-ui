@@ -17,42 +17,44 @@ export const ListboxHorizontal = () => {
     >
       <Listbox.Label>Select Album</Listbox.Label>
       <Listbox.Content>
-        {musicAlbums.items.map((album) => (
-          <Listbox.Item
-            item={album}
-            key={album.value}
-            flexDirection="column"
-            alignItems="flex-start"
-            gap="2"
-            position="relative"
-          >
-            <Image
-              src={album.image}
-              alt={album.title}
-              bg="bg.subtle"
-              objectFit="cover"
-              aspectRatio="1"
-              borderRadius="l2"
-              flexShrink="0"
-              height="150px"
-              minWidth="150px"
-            />
-            <Stack gap="0">
-              <Text fontSize="sm" fontWeight="medium" whiteSpace="nowrap">
-                {album.title}
-              </Text>
-              <Text fontSize="xs">{album.artist}</Text>
-            </Stack>
-            <Listbox.ItemIndicator
-              position="absolute"
-              top="4"
-              right="4"
-              layerStyle="fill.solid"
-              borderWidth="2px"
-              borderColor="fg.inverted"
-            />
-          </Listbox.Item>
-        ))}
+        <Listbox.List>
+          {musicAlbums.items.map((album) => (
+            <Listbox.Item
+              item={album}
+              key={album.value}
+              flexDirection="column"
+              alignItems="flex-start"
+              gap="2"
+              position="relative"
+            >
+              <Image
+                src={album.image}
+                alt={album.title}
+                bg="bg.subtle"
+                objectFit="cover"
+                aspectRatio="1"
+                borderRadius="l2"
+                flexShrink="0"
+                height="150px"
+                minWidth="150px"
+              />
+              <Stack gap="0">
+                <Text fontSize="sm" fontWeight="medium" whiteSpace="nowrap">
+                  {album.title}
+                </Text>
+                <Text fontSize="xs">{album.artist}</Text>
+              </Stack>
+              <Listbox.ItemIndicator
+                position="absolute"
+                top="4"
+                right="4"
+                layerStyle="fill.solid"
+                borderWidth="2px"
+                borderColor="fg.inverted"
+              />
+            </Listbox.Item>
+          ))}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

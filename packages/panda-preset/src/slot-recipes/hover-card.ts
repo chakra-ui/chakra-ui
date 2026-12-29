@@ -2,7 +2,7 @@ import { defineSlotRecipe } from "../def"
 
 export const hoverCardSlotRecipe = defineSlotRecipe({
   className: "hover-card",
-  slots: ["arrow", "arrowTip", "trigger", "positioner", "content"],
+  slots: ["arrow", "arrowTip", "trigger", "positioner", "viewport", "content"],
   base: {
     content: {
       position: "relative",

@@ -1,7 +1,7 @@
 import { defineSlotRecipe } from "../def"
 
 export const switchSlotRecipe = defineSlotRecipe({
-  slots: ["root", "label", "control", "thumb", "indicator"],
+  slots: ["root", "label", "control", "thumb", "hiddenInput", "indicator"],
   className: "switch",
   base: {
     root: {

@@ -20,8 +20,8 @@ import { SegmentGroup } from "@chakra-ui/react"
   <SegmentGroup.Indicator />
   <SegmentGroup.Item>
     <SegmentGroup.ItemText />
-    <SegmentGroup.ItemHiddenInput />
   </SegmentGroup.Item>
+  <SegmentGroup.HiddenInput />
 </SegmentGroup.Root>
 ```
 
@@ -42,7 +42,6 @@ This works:
   {items.map((item) => (
     <SegmentGroup.Item key={item.value} value={item.value}>
       <SegmentGroup.ItemText>{item.label}</SegmentGroup.ItemText>
-      <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
   ))}
 </>

@@ -3,6 +3,7 @@ export {
   MenuArrowTip,
   MenuCheckboxItem,
   MenuContent,
+  MenuList,
   MenuContextTrigger,
   MenuIndicator,
   MenuItem,
@@ -30,6 +31,7 @@ export type {
   MenuArrowTipProps,
   MenuCheckboxItemProps,
   MenuContentProps,
+  MenuListProps,
   MenuContextTriggerProps,
   MenuIndicatorProps,
   MenuItemCommandProps,
@@ -56,9 +58,8 @@ export { useMenu, useMenuContext, useMenuItemContext } from "@ark-ui/react/menu"
 export type {
   UseMenuProps,
   UseMenuReturn,
-  MenuInteractOutsideEvent,
-  MenuFocusOutsideEvent,
-  MenuPointerDownOutsideEvent,
+  MenuDismissDetails,
+  MenuDismissable,
   MenuValueChangeDetails,
 } from "@ark-ui/react/menu"
 
