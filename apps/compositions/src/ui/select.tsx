@@ -51,11 +51,13 @@ export const SelectContent = React.forwardRef<
   HTMLDivElement,
   SelectContentProps
 >(function SelectContent(props, ref) {
-  const { portalled = true, portalRef, ...rest } = props
+  const { portalled = true, portalRef, children, ...rest } = props
   return (
     <Portal disabled={!portalled} container={portalRef}>
       <ChakraSelect.Positioner>
-        <ChakraSelect.Content {...rest} ref={ref} />
+        <ChakraSelect.Content {...rest} ref={ref}>
+          <ChakraSelect.List>{children}</ChakraSelect.List>
+        </ChakraSelect.Content>
       </ChakraSelect.Positioner>
     </Portal>
   )

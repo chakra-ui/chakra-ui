@@ -71,7 +71,7 @@
     },
     {
       "name": "toggle-tip-close-on-interact-outside",
-      "content": "export const ToggleTipCloseOnInteractOutside = () => {\n  return (\n    <Flex justify=\"center\">\n      <InfoTip\n        dismissable={isDismissedFromInside}\n        content=\"This is some additional information.\"\n      />\n    </Flex>\n  )\n}\n",
+      "content": "\"use client\"\nexport const ToggleTipCloseOnInteractOutside = () => {\n  return (\n    <Flex justify=\"center\">\n      <InfoTip\n        dismissable={isDismissedFromInside}\n        content=\"This is some additional information.\"\n      />\n    </Flex>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Flex, isDismissedFromInside } from \"@chakra-ui/react\"",

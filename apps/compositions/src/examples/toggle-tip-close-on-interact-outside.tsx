@@ -1,3 +1,5 @@
+"use client"
+
 import { Flex, isDismissedFromInside } from "@chakra-ui/react"
 import { InfoTip } from "compositions/ui/toggle-tip"
 

@@ -113,8 +113,8 @@ export const CommandMenu = (props: Props) => {
       <DialogContent p="2" width={{ base: "100%", sm: "lg" }}>
         <ComboboxRoot
           open
-          disableLayer
-          inputBehavior="autohighlight"
+          inline
+          autoHighlight
           placeholder="Search the docs"
           selectionBehavior="clear"
           loopFocus={false}
@@ -130,15 +130,12 @@ export const CommandMenu = (props: Props) => {
               <Input />
             </ComboboxInput>
           </ComboboxControl>
-          <ComboboxContent
-            boxShadow="none"
-            px="0"
-            py="0"
-            overflow="auto"
-            maxH="50vh"
-            overscrollBehavior="contain"
-          >
-            <ComboboxList>
+          <ComboboxContent boxShadow="none" px="0" py="0">
+            <ComboboxList
+              overflow="auto"
+              maxH="50vh"
+              overscrollBehavior="contain"
+            >
               {matchEntries.length === 0 && (
                 <Center p="3" minH="40">
                   <Text color="fg.muted" textStyle="sm">
