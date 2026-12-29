@@ -7,12 +7,14 @@ export const ListboxMultiselect = () => {
     <Listbox.Root collection={frameworks} selectionMode="multiple" maxW="320px">
       <Listbox.Label>Select frameworks (multiple)</Listbox.Label>
       <Listbox.Content>
-        {frameworks.items.map((framework) => (
-          <Listbox.Item item={framework} key={framework.value}>
-            <Listbox.ItemText>{framework.label}</Listbox.ItemText>
-            <Listbox.ItemIndicator />
-          </Listbox.Item>
-        ))}
+        <Listbox.List>
+          {frameworks.items.map((framework) => (
+            <Listbox.Item item={framework} key={framework.value}>
+              <Listbox.ItemText>{framework.label}</Listbox.ItemText>
+              <Listbox.ItemIndicator />
+            </Listbox.Item>
+          ))}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

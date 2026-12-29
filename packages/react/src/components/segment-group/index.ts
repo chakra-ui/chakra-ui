@@ -5,7 +5,7 @@ export {
   SegmentGroupItem,
   SegmentGroupItemText,
   SegmentGroupIndicator,
-  SegmentGroupItemHiddenInput,
+  SegmentGroupHiddenInput,
   SegmentGroupItemContext,
   SegmentGroupContext,
   useSegmentGroupStyles,

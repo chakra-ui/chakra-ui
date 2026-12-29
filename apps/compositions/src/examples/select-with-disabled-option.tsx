@@ -18,12 +18,14 @@ export const SelectWithDisabledOption = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content>
-            {animals.items.map((animal) => (
-              <Select.Item item={animal} key={animal.value}>
-                {animal.label}
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
+            <Select.List>
+              {animals.items.map((animal) => (
+                <Select.Item item={animal} key={animal.value}>
+                  {animal.label}
+                  <Select.ItemIndicator />
+                </Select.Item>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

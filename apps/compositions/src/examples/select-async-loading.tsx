@@ -42,12 +42,14 @@ export const SelectAsyncLoading = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content>
-            {collection.items.map((pokemon) => (
-              <Select.Item item={pokemon} key={pokemon.name}>
-                {pokemon.name}
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
+            <Select.List>
+              {collection.items.map((pokemon) => (
+                <Select.Item item={pokemon} key={pokemon.name}>
+                  {pokemon.name}
+                  <Select.ItemIndicator />
+                </Select.Item>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

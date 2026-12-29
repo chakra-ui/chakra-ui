@@ -38,7 +38,7 @@ export const ComboboxWithInputInContent = () => {
       width="200px"
       collection={collection}
       selectionBehavior="clear"
-      inputBehavior="autohighlight"
+      autoHighlight
       onValueChange={handleValueChange}
       onInputValueChange={handleInputChange}
     >
@@ -57,23 +57,24 @@ export const ComboboxWithInputInContent = () => {
 
       <Portal>
         <Combobox.Positioner>
-          <Combobox.Content px="0">
+          <Combobox.Content>
             <Combobox.Input
-              mt="-1"
               minH="8"
               px="3"
               border="none"
               outline="none"
               placeholder="Search status"
             />
-            <Combobox.ItemGroup borderTopWidth="1px" pt="1" px="1">
-              {collection.items.map((item) => (
-                <Combobox.Item item={item} key={item.value}>
-                  {item.label}
-                  <Combobox.ItemIndicator />
-                </Combobox.Item>
-              ))}
-            </Combobox.ItemGroup>
+            <Combobox.List px="0">
+              <Combobox.ItemGroup borderTopWidth="1px" pt="1" px="1">
+                {collection.items.map((item) => (
+                  <Combobox.Item item={item} key={item.value}>
+                    {item.label}
+                    <Combobox.ItemIndicator />
+                  </Combobox.Item>
+                ))}
+              </Combobox.ItemGroup>
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

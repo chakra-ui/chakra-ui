@@ -24,12 +24,14 @@ export const DialogOpenFromMenu = () => {
         <Portal>
           <Menu.Positioner>
             <Menu.Content>
-              <Menu.Item value="edit">Edit</Menu.Item>
-              <Menu.Item value="duplicate">Duplicate</Menu.Item>
-              <Menu.Separator />
-              <Menu.Item value="delete" onClick={() => setOpen(true)}>
-                Delete...
-              </Menu.Item>
+              <Menu.List>
+                <Menu.Item value="edit">Edit</Menu.Item>
+                <Menu.Item value="duplicate">Duplicate</Menu.Item>
+                <Menu.Separator />
+                <Menu.Item value="delete" onClick={() => setOpen(true)}>
+                  Delete...
+                </Menu.Item>
+              </Menu.List>
             </Menu.Content>
           </Menu.Positioner>
         </Portal>

@@ -22,7 +22,6 @@ export type {
 } from "./hover-card"
 
 export type {
-  HoverCardInteractOutsideEvent as InteractOutsideEvent,
-  HoverCardFocusOutsideEvent as FocusOutsideEvent,
-  HoverCardPointerDownOutsideEvent as PointerDownOutsideEvent,
+  HoverCardDismissDetails as DismissDetails,
+  HoverCardDismissable as Dismissable,
 } from "@ark-ui/react/hover-card"

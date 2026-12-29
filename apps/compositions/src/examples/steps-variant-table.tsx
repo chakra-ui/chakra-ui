@@ -40,7 +40,7 @@ export const StepsVariantTable = () => {
                       variant={v}
                       colorPalette={c}
                       minW="600px"
-                      defaultStep={1}
+                      defaultValue="step-2"
                     />
                   </td>
                 )}
@@ -53,12 +53,12 @@ export const StepsVariantTable = () => {
   )
 }
 
-const DemoSteps = (props: StepsRootProps) => {
+const DemoSteps = (props: Omit<StepsRootProps, "items">) => {
   return (
-    <Steps.Root count={steps.length} {...props}>
+    <Steps.Root items={steps} {...props}>
       <Steps.List>
-        {steps.map((step, index) => (
-          <Steps.Item key={index} index={index} title={step.title}>
+        {steps.map((step) => (
+          <Steps.Item key={step.value} value={step.value} title={step.title}>
             <Steps.Indicator />
             <Steps.Title>{step.title}</Steps.Title>
             <Steps.Separator />
@@ -66,8 +66,8 @@ const DemoSteps = (props: StepsRootProps) => {
         ))}
       </Steps.List>
 
-      {steps.map((step, index) => (
-        <Steps.Content key={index} index={index}>
+      {steps.map((step) => (
+        <Steps.Content key={step.value} value={step.value}>
           {step.description}
         </Steps.Content>
       ))}
@@ -87,14 +87,18 @@ const DemoSteps = (props: StepsRootProps) => {
 
 const steps = [
   {
+    value: "step-1",
+    completed: true,
     title: "Step 1",
     description: "Step 1 description",
   },
   {
+    value: "step-2",
     title: "Step 2",
     description: "Step 2 description",
   },
   {
+    value: "step-3",
     title: "Step 3",
     description: "Step 3 description",
   },

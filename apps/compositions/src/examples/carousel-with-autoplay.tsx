@@ -13,15 +13,15 @@ const items = Array.from({ length: 5 })
 export const CarouselWithAutoplay = () => {
   return (
     <Carousel.Root
-      autoplay={{ delay: 2000 }}
-      slideCount={items.length}
+      autoPlay={{ delay: 2000 }}
+      count={items.length}
       mx="auto"
       maxW="xl"
     >
       <HStack textStyle="sm" mb="4">
-        <LuClock /> {"autoplay={{ delay: 2000 }}"} or {"autoplay={true}"}
+        <LuClock /> {"autoPlay={{ delay: 2000 }}"} or {"autoPlay={true}"}
       </HStack>
-      <Carousel.ItemGroup>
+      <Carousel.Viewport>
         {items.map((_, index) => (
           <Carousel.Item key={index} index={index}>
             <DecorativeBox w="100%" h="300px" rounded="lg" fontSize="2.5rem">
@@ -29,7 +29,7 @@ export const CarouselWithAutoplay = () => {
             </DecorativeBox>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
 
       <Carousel.Control justifyContent="center" gap="4">
         <Carousel.PrevTrigger asChild>

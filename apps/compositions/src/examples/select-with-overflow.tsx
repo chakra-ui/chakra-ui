@@ -18,12 +18,14 @@ export const SelectWithOverflow = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content>
-            {animeMovies.items.map((movie) => (
-              <Select.Item item={movie} key={movie.value}>
-                {movie.label}
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
+            <Select.List>
+              {animeMovies.items.map((movie) => (
+                <Select.Item item={movie} key={movie.value}>
+                  {movie.label}
+                  <Select.ItemIndicator />
+                </Select.Item>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

@@ -11,11 +11,13 @@ interface MenuContentProps extends ChakraMenu.ContentProps {
 
 export const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
   function MenuContent(props, ref) {
-    const { portalled = true, portalRef, ...rest } = props
+    const { portalled = true, portalRef, children, ...rest } = props
     return (
       <Portal disabled={!portalled} container={portalRef}>
         <ChakraMenu.Positioner>
-          <ChakraMenu.Content ref={ref} {...rest} />
+          <ChakraMenu.Content ref={ref} {...rest}>
+            <ChakraMenu.List>{children}</ChakraMenu.List>
+          </ChakraMenu.Content>
         </ChakraMenu.Positioner>
       </Portal>
     )
@@ -83,7 +85,7 @@ export const MenuItemGroup = React.forwardRef<
   )
 })
 
-export interface MenuTriggerItemProps extends ChakraMenu.ItemProps {
+export interface MenuTriggerItemProps extends ChakraMenu.TriggerItemProps {
   startIcon?: React.ReactNode
 }
 

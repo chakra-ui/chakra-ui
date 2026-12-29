@@ -138,8 +138,6 @@ export const MobileSidebarNav = () => {
   const pathname = usePathname()
   const pathnameRef = useRef(pathname)
 
-  const closeMenu = () => setIsOpen(false)
-
   useEffect(() => {
     if (pathnameRef.current !== pathname) {
       setIsOpen(false)
@@ -151,8 +149,6 @@ export const MobileSidebarNav = () => {
     <DrawerRoot
       open={isOpen}
       placement="bottom"
-      onPointerDownOutside={closeMenu}
-      onEscapeKeyDown={closeMenu}
       onOpenChange={(e) => setIsOpen(e.open)}
     >
       <DrawerTrigger asChild>

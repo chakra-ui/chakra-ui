@@ -33,12 +33,14 @@ import { Select } from "@chakra-ui/react"
 
   <Select.Positioner>
     <Select.Content>
-      <Select.Item />
-
-      <Select.ItemGroup>
-        <Select.ItemGroupLabel />
+      <Select.List>
         <Select.Item />
-      </Select.ItemGroup>
+
+        <Select.ItemGroup>
+          <Select.ItemGroupLabel />
+          <Select.Item />
+        </Select.ItemGroup>
+      </Select.List>
     </Select.Content>
   </Select.Positioner>
 </Select.Root>
@@ -162,7 +164,9 @@ To use the `Select` within a `Dialog`, you need to avoid portalling the
 -<Portal>
   <Select.Positioner>
     <Select.Content>
-      {/* ... */}
+      <Select.List>
+        {/* ... */}
+      </Select.List>
     </Select.Content>
   </Select.Positioner>
 -</Portal>

@@ -13,7 +13,10 @@ import {
 } from "react-icons/lu"
 
 type AnchorDetails = Parameters<
-  NonNullable<ChakraFloatingPanel.RootProps["getAnchorPosition"]>
+  Extract<
+    ChakraFloatingPanel.RootProps["defaultPosition"],
+    (...args: any[]) => any
+  >
 >[0]
 
 // Restores the pre-minimize size when the panel reopens after being closed
@@ -54,7 +57,7 @@ export const FloatingPanelRoot = function FloatingPanelRoot(
   return (
     <ChakraFloatingPanel.Root
       persistRect
-      getAnchorPosition={getAnchorPosition}
+      defaultPosition={getAnchorPosition}
       onStageChange={(details) => {
         isMinimized.current = details.stage === "minimized"
         onStageChange?.(details)

@@ -1,7 +1,7 @@
 import { defineSlotRecipe } from "../def"
 
 export const checkboxSlotRecipe = defineSlotRecipe({
-  slots: ["root", "label", "control", "indicator", "group"],
+  slots: ["root", "label", "control", "indicator", "hiddenInput", "group"],
   className: "checkbox",
   base: {
     root: {

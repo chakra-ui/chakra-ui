@@ -34,19 +34,21 @@ export const ComboboxWithOptionGroup = () => {
         <Combobox.Positioner>
           <Combobox.Content>
             <Combobox.Empty>No items found</Combobox.Empty>
-            {collection.group().map(([group, items]) => (
-              <Combobox.ItemGroup key={group}>
-                <Combobox.ItemGroupLabel>{group}</Combobox.ItemGroupLabel>
-                <Combobox.ItemGroup>
-                  {items.map((item) => (
-                    <Combobox.Item item={item} key={item.value}>
-                      {item.label}
-                      <Combobox.ItemIndicator />
-                    </Combobox.Item>
-                  ))}
+            <Combobox.List>
+              {collection.group().map(([group, items]) => (
+                <Combobox.ItemGroup key={group}>
+                  <Combobox.ItemGroupLabel>{group}</Combobox.ItemGroupLabel>
+                  <Combobox.ItemGroup>
+                    {items.map((item) => (
+                      <Combobox.Item item={item} key={item.value}>
+                        {item.label}
+                        <Combobox.ItemIndicator />
+                      </Combobox.Item>
+                    ))}
+                  </Combobox.ItemGroup>
                 </Combobox.ItemGroup>
-              </Combobox.ItemGroup>
-            ))}
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

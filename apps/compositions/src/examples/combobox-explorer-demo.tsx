@@ -33,25 +33,27 @@ export const ComboboxExplorerDemo = () => {
           <Combobox.Content>
             <Combobox.Empty>No items found</Combobox.Empty>
 
-            <Combobox.ItemGroup>
-              <Combobox.ItemGroupLabel>Popular</Combobox.ItemGroupLabel>
-              {collection.items.slice(0, 3).map((item) => (
-                <Combobox.Item item={item} key={item.value}>
-                  <Combobox.ItemText>{item.label}</Combobox.ItemText>
-                  <Combobox.ItemIndicator />
-                </Combobox.Item>
-              ))}
-            </Combobox.ItemGroup>
+            <Combobox.List>
+              <Combobox.ItemGroup>
+                <Combobox.ItemGroupLabel>Popular</Combobox.ItemGroupLabel>
+                {collection.items.slice(0, 3).map((item) => (
+                  <Combobox.Item item={item} key={item.value}>
+                    <Combobox.ItemText>{item.label}</Combobox.ItemText>
+                    <Combobox.ItemIndicator />
+                  </Combobox.Item>
+                ))}
+              </Combobox.ItemGroup>
 
-            <Combobox.ItemGroup>
-              <Combobox.ItemGroupLabel>Others</Combobox.ItemGroupLabel>
-              {collection.items.slice(3).map((item) => (
-                <Combobox.Item item={item} key={item.value}>
-                  <Combobox.ItemText>{item.label}</Combobox.ItemText>
-                  <Combobox.ItemIndicator />
-                </Combobox.Item>
-              ))}
-            </Combobox.ItemGroup>
+              <Combobox.ItemGroup>
+                <Combobox.ItemGroupLabel>Others</Combobox.ItemGroupLabel>
+                {collection.items.slice(3).map((item) => (
+                  <Combobox.Item item={item} key={item.value}>
+                    <Combobox.ItemText>{item.label}</Combobox.ItemText>
+                    <Combobox.ItemIndicator />
+                  </Combobox.Item>
+                ))}
+              </Combobox.ItemGroup>
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Combobox.Root>

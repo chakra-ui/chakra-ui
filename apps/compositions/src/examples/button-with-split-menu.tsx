@@ -23,11 +23,13 @@ export const ButtonWithSplitMenu = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            {menuItems.map((item) => (
-              <Menu.Item key={item.value} value={item.value}>
-                {item.label}
-              </Menu.Item>
-            ))}
+            <Menu.List>
+              {menuItems.map((item) => (
+                <Menu.Item key={item.value} value={item.value}>
+                  {item.label}
+                </Menu.Item>
+              ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

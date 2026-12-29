@@ -39,11 +39,13 @@ export const ComboboxWithCustomObject = () => {
           <Combobox.Content>
             <Combobox.Empty>No items found</Combobox.Empty>
 
-            {collection.items.map((item) => (
-              <Combobox.Item key={item.code} item={item}>
-                {item.country}
-              </Combobox.Item>
-            ))}
+            <Combobox.List>
+              {collection.items.map((item) => (
+                <Combobox.Item key={item.code} item={item}>
+                  {item.country}
+                </Combobox.Item>
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

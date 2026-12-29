@@ -1,8 +1,16 @@
-import { Button, CloseButton, Dialog, Portal } from "@chakra-ui/react"
+"use client"
+
+import {
+  Button,
+  CloseButton,
+  Dialog,
+  Portal,
+  isDismissedFromInside,
+} from "@chakra-ui/react"
 
 export const DialogNonModal = () => {
   return (
-    <Dialog.Root closeOnInteractOutside={false} modal={false}>
+    <Dialog.Root dismissable={isDismissedFromInside} modal={false}>
       <Dialog.Trigger asChild>
         <Button variant="outline" size="sm">
           Open Dialog

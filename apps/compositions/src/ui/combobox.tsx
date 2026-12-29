@@ -50,11 +50,13 @@ export const ComboboxContent = React.forwardRef<
   HTMLDivElement,
   ComboboxContentProps
 >(function ComboboxContent(props, ref) {
-  const { portalled = true, portalRef, ...rest } = props
+  const { portalled = true, portalRef, children, ...rest } = props
   return (
     <Portal disabled={!portalled} container={portalRef}>
       <ChakraCombobox.Positioner>
-        <ChakraCombobox.Content {...rest} ref={ref} />
+        <ChakraCombobox.Content {...rest} ref={ref}>
+          <ChakraCombobox.List>{children}</ChakraCombobox.List>
+        </ChakraCombobox.Content>
       </ChakraCombobox.Positioner>
     </Portal>
   )

@@ -54,23 +54,25 @@ export const ComboboxColorPicker = () => {
       </Stack>
 
       <Combobox.Content>
-        <Combobox.ItemGroup>
-          <Combobox.ItemGroupLabel>Color</Combobox.ItemGroupLabel>
-          {collection.items.map((color) => (
-            <Combobox.Item item={color} key={color.id}>
-              <HStack direction="row" gap={3} align="center">
-                <ColorSwatch value={color.value} boxSize="6" />
-                <HStack gap="1" flex="1">
-                  <Text fontWeight="medium">{color.name}</Text>
-                  <Text color="fg.muted" textStyle="sm">
-                    {color.value}
-                  </Text>
+        <Combobox.List>
+          <Combobox.ItemGroup>
+            <Combobox.ItemGroupLabel>Color</Combobox.ItemGroupLabel>
+            {collection.items.map((color) => (
+              <Combobox.Item item={color} key={color.id}>
+                <HStack direction="row" gap={3} align="center">
+                  <ColorSwatch value={color.value} boxSize="6" />
+                  <HStack gap="1" flex="1">
+                    <Text fontWeight="medium">{color.name}</Text>
+                    <Text color="fg.muted" textStyle="sm">
+                      {color.value}
+                    </Text>
+                  </HStack>
                 </HStack>
-              </HStack>
-              <Combobox.ItemIndicator />
-            </Combobox.Item>
-          ))}
-        </Combobox.ItemGroup>
+                <Combobox.ItemIndicator />
+              </Combobox.Item>
+            ))}
+          </Combobox.ItemGroup>
+        </Combobox.List>
       </Combobox.Content>
     </Combobox.Root>
   )

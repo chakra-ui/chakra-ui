@@ -13,20 +13,24 @@ export const TreeViewCustomIcon = () => {
     >
       <TreeView.Label srOnly>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node
+        <TreeView.Nodes
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchControl>
-                <TreeViewNodeIcon type={node.type} />
-                <TreeView.BranchText fontWeight="medium">
-                  {node.name}
-                </TreeView.BranchText>
-              </TreeView.BranchControl>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <TreeViewNodeIcon type={node.type} />
+                  <TreeView.NodeText fontWeight="medium">
+                    {node.name}
+                  </TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item>
-                <TreeViewNodeIcon type={node.type} />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-              </TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <TreeViewNodeIcon type={node.type} />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

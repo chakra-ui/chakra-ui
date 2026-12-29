@@ -8,15 +8,19 @@ export const TreeViewExpandIcon = () => {
     <TreeView.Root collection={collection} maxW="sm">
       <TreeView.Label>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node
+        <TreeView.Nodes
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchControl>
-                {nodeState.expanded ? <LuSquareMinus /> : <LuSquarePlus />}
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-              </TreeView.BranchControl>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  {nodeState.expanded ? <LuSquareMinus /> : <LuSquarePlus />}
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item>{node.name}</TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>{node.name}</TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

@@ -44,20 +44,22 @@ export const ComboboxWithDisabledItem = () => {
       <Portal>
         <Combobox.Positioner>
           <Combobox.Content>
-            <Combobox.ItemGroup>
-              <Combobox.ItemGroupLabel>Companies</Combobox.ItemGroupLabel>
-              {collection.items.map((country) => {
-                return (
-                  <Combobox.Item item={country} key={country.id}>
-                    <HStack gap="3">
-                      <Icon>{country.logo}</Icon>
-                      <Span fontWeight="medium">{country.name}</Span>
-                    </HStack>
-                    <Combobox.ItemIndicator />
-                  </Combobox.Item>
-                )
-              })}
-            </Combobox.ItemGroup>
+            <Combobox.List>
+              <Combobox.ItemGroup>
+                <Combobox.ItemGroupLabel>Companies</Combobox.ItemGroupLabel>
+                {collection.items.map((country) => {
+                  return (
+                    <Combobox.Item item={country} key={country.id}>
+                      <HStack gap="3">
+                        <Icon>{country.logo}</Icon>
+                        <Span fontWeight="medium">{country.name}</Span>
+                      </HStack>
+                      <Combobox.ItemIndicator />
+                    </Combobox.Item>
+                  )
+                })}
+              </Combobox.ItemGroup>
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

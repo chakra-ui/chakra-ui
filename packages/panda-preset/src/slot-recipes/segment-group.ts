@@ -2,7 +2,7 @@ import { defineSlotRecipe } from "../def"
 
 export const segmentGroupSlotRecipe = defineSlotRecipe({
   className: "segment-group",
-  slots: ["root", "label", "item", "itemText", "itemControl", "indicator"],
+  slots: ["root", "label", "item", "itemText", "indicator", "hiddenInput"],
   base: {
     root: {
       "--segment-radius": "radii.l2",
@@ -37,7 +37,7 @@ export const segmentGroupSlotRecipe = defineSlotRecipe({
         opacity: "0.5",
         cursor: "disabled",
       },
-      "&:has(input:focus-visible)": {
+      _focusVisible: {
         focusRing: "outside",
       },
       _before: {
@@ -65,7 +65,7 @@ export const segmentGroupSlotRecipe = defineSlotRecipe({
           opacity: "0",
         },
       },
-      "&[data-state=checked][data-ssr]": {
+      "&[data-state=checked][data-indicator-pending]": {
         shadow: "sm",
         bg: "bg",
         borderRadius: "var(--segment-radius)",

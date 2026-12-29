@@ -28,7 +28,10 @@ export const ratingGroupSlotRecipe = defineSlotRecipe({
       width: "1em",
       height: "1em",
       position: "relative",
-      "--clip-path": { base: "inset(0 50% 0 0)", _rtl: "inset(0 0 0 50%)" },
+      "--clip-path": {
+        base: "inset(0 calc(100% - var(--rating-group-item-fill)) 0 0)",
+        _rtl: "inset(0 0 0 calc(100% - var(--rating-group-item-fill)))",
+      },
 
       _icon: {
         stroke: "currentColor",
@@ -49,13 +52,7 @@ export const ratingGroupSlotRecipe = defineSlotRecipe({
         color: "transparent",
       },
 
-      "&[data-highlighted]:not([data-half])": {
-        "& [data-fg]": {
-          color: "colorPalette.solid",
-        },
-      },
-
-      "&[data-half]": {
+      "&[data-highlighted]": {
         "& [data-fg]": {
           color: "colorPalette.solid",
           clipPath: "var(--clip-path)",

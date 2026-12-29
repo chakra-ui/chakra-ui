@@ -29,16 +29,20 @@ describe("TreeView", () => {
     const { getByTestId, queryByTestId } = render(
       <TreeView.Root collection={collection} defaultExpandedValue={["src"]}>
         <TreeView.Tree>
-          <TreeView.Node
+          <TreeView.Nodes
             render={({ node }) => (
-              <TreeView.Item data-testid={`item-${node.id}`}>
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-              </TreeView.Item>
+              <TreeView.Node data-testid={`item-${node.id}`}>
+                <TreeView.Cell>
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             )}
             renderBranch={({ node }) => (
-              <TreeView.BranchControl data-testid={`branch-${node.id}`}>
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-              </TreeView.BranchControl>
+              <TreeView.Node data-testid={`branch-${node.id}`}>
+                <TreeView.Cell>
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             )}
           />
         </TreeView.Tree>
@@ -55,16 +59,20 @@ describe("TreeView", () => {
     const { getByTestId } = render(
       <TreeView.Root collection={collection}>
         <TreeView.Tree>
-          <TreeView.Node
+          <TreeView.Nodes
             render={({ node, nodeState }) =>
               nodeState.isBranch ? (
-                <TreeView.BranchControl data-testid={`branch-${node.id}`}>
-                  <TreeView.BranchText>{node.name}</TreeView.BranchText>
-                </TreeView.BranchControl>
+                <TreeView.Node data-testid={`branch-${node.id}`}>
+                  <TreeView.Cell>
+                    <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                  </TreeView.Cell>
+                </TreeView.Node>
               ) : (
-                <TreeView.Item data-testid={`item-${node.id}`}>
-                  <TreeView.ItemText>{node.name}</TreeView.ItemText>
-                </TreeView.Item>
+                <TreeView.Node data-testid={`item-${node.id}`}>
+                  <TreeView.Cell>
+                    <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                  </TreeView.Cell>
+                </TreeView.Node>
               )
             }
           />

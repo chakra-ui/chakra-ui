@@ -6,6 +6,7 @@ import {
   Checkbox,
   CloseButton,
   Portal,
+  isDismissedFromInside,
 } from "@chakra-ui/react"
 import { useState } from "react"
 import { LuShare, LuTrash2 } from "react-icons/lu"
@@ -26,7 +27,7 @@ export const ActionBarWithCloseTrigger = () => {
       <ActionBar.Root
         open={checked}
         onOpenChange={(e) => setChecked(e.open)}
-        closeOnInteractOutside={false}
+        dismissable={isDismissedFromInside}
       >
         <Portal>
           <ActionBar.Positioner>

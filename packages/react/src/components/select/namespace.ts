@@ -47,7 +47,6 @@ export type {
 } from "./select"
 
 export type {
-  SelectInteractOutsideEvent as InteractOutsideEvent,
-  SelectFocusOutsideEvent as FocusOutsideEvent,
-  SelectPointerDownOutsideEvent as PointerDownOutsideEvent,
+  SelectDismissDetails as DismissDetails,
+  SelectDismissable as Dismissable,
 } from "@ark-ui/react/select"

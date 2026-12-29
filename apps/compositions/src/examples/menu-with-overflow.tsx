@@ -11,11 +11,13 @@ export const MenuWithOverflow = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content maxH="200px" minW="10rem">
-            {menuItems.map((item) => (
-              <Menu.Item key={item.value} value={item.value}>
-                {item.label}
-              </Menu.Item>
-            ))}
+            <Menu.List>
+              {menuItems.map((item) => (
+                <Menu.Item key={item.value} value={item.value}>
+                  {item.label}
+                </Menu.Item>
+              ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

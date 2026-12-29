@@ -114,6 +114,17 @@ export const MenuContent = withContext<HTMLDivElement, MenuContentProps>(
 
 ////////////////////////////////////////////////////////////////////////////////////
 
+export interface MenuListProps
+  extends HTMLChakraProps<"div", ArkMenu.ListBaseProps>, UnstyledProp {}
+
+export const MenuList = withContext<HTMLDivElement, MenuListProps>(
+  ArkMenu.List,
+  "list",
+  { forwardAsChild: true },
+)
+
+////////////////////////////////////////////////////////////////////////////////////
+
 export interface MenuArrowTipProps
   extends HTMLChakraProps<"div", ArkMenu.ArrowTipBaseProps>, UnstyledProp {}
 

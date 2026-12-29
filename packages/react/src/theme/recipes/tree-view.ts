@@ -68,13 +68,20 @@ export const treeViewSlotRecipe = defineSlotRecipe({
       fontWeight: "medium",
       textStyle: "sm",
     },
-    branch: {
+    cell: {
+      display: "flex",
+      alignItems: "center",
+      gap: "var(--tree-item-gap)",
+      minW: "0",
+      flex: "1",
+    },
+    nodeGroup: {
       position: "relative",
     },
-    branchContent: {
+    nodeGroupContent: {
       position: "relative",
     },
-    branchIndentGuide: {
+    indentGuide: {
       height: "100%",
       width: "1px",
       bg: "border",
@@ -88,25 +95,25 @@ export const treeViewSlotRecipe = defineSlotRecipe({
         "calc(var(--tree-offset) + var(--tree-icon-size) * 0.5)",
       zIndex: "1",
     },
-    branchIndicator: {
-      color: "fg.muted",
-      transformOrigin: "center",
-      transitionDuration: "normal",
-      transitionProperty: "transform",
-      transitionTimingFunction: "default",
-      _open: {
-        transform: "rotate(90deg)",
+    nodeIndicator: {
+      "&[data-type=expanded]": {
+        color: "fg.muted",
+        transformOrigin: "center",
+        transitionDuration: "normal",
+        transitionProperty: "transform",
+        transitionTimingFunction: "default",
+        _open: {
+          transform: "rotate(90deg)",
+        },
       },
     },
-    branchTrigger: {
+    nodeExpandTrigger: {
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
     },
-    branchControl: baseItemStyle,
-    item: baseItemStyle,
-    itemText: baseTextStyle,
-    branchText: baseTextStyle,
+    node: baseItemStyle,
+    nodeText: baseTextStyle,
     nodeCheckbox: {
       display: "inline-flex",
     },
@@ -145,18 +152,16 @@ export const treeViewSlotRecipe = defineSlotRecipe({
 
     variant: {
       subtle: {
-        branchControl: subtleVariantStyle,
-        item: subtleVariantStyle,
+        node: subtleVariantStyle,
       },
       solid: {
-        branchControl: solidVariantStyle,
-        item: solidVariantStyle,
+        node: solidVariantStyle,
       },
     },
 
     animateContent: {
       true: {
-        branchContent: {
+        nodeGroupContent: {
           _open: {
             animationName: "expand-height, fade-in",
             animationDuration: "moderate",

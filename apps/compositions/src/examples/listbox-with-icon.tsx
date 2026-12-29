@@ -8,17 +8,19 @@ export const ListboxWithIcon = () => {
     <Listbox.Root collection={frameworks} maxW="320px">
       <Listbox.Label>Select framework</Listbox.Label>
       <Listbox.Content>
-        {frameworks.items.map((framework) => (
-          <Listbox.Item item={framework} key={framework.value}>
-            <Box display="flex" alignItems="center" gap="3" flex="1">
-              <Box color="fg.muted" flexShrink="0">
-                {framework.icon}
+        <Listbox.List>
+          {frameworks.items.map((framework) => (
+            <Listbox.Item item={framework} key={framework.value}>
+              <Box display="flex" alignItems="center" gap="3" flex="1">
+                <Box color="fg.muted" flexShrink="0">
+                  {framework.icon}
+                </Box>
+                <Listbox.ItemText>{framework.label}</Listbox.ItemText>
               </Box>
-              <Listbox.ItemText>{framework.label}</Listbox.ItemText>
-            </Box>
-            <Listbox.ItemIndicator />
-          </Listbox.Item>
-        ))}
+              <Listbox.ItemIndicator />
+            </Listbox.Item>
+          ))}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

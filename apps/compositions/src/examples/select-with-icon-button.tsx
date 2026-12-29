@@ -47,15 +47,17 @@ export const SelectWithIconButton = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content minW="32">
-            {frameworks.items.map((framework) => (
-              <Select.Item item={framework} key={framework.value}>
-                <HStack>
-                  {framework.icon}
-                  {framework.label}
-                </HStack>
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
+            <Select.List>
+              {frameworks.items.map((framework) => (
+                <Select.Item item={framework} key={framework.value}>
+                  <HStack>
+                    {framework.icon}
+                    {framework.label}
+                  </HStack>
+                  <Select.ItemIndicator />
+                </Select.Item>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

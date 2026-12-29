@@ -86,11 +86,11 @@ const FileUploadItem = React.forwardRef<HTMLLIElement, FileUploadItemProps>(
         )}
 
         {clearable && (
-          <ChakraFileUpload.ItemDeleteTrigger asChild>
+          <ChakraFileUpload.ItemRemoveTrigger asChild>
             <IconButton variant="ghost" color="fg.muted" size="xs">
               <LuX />
             </IconButton>
-          </ChakraFileUpload.ItemDeleteTrigger>
+          </ChakraFileUpload.ItemRemoveTrigger>
         )}
       </ChakraFileUpload.Item>
     )

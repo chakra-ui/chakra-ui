@@ -29,17 +29,19 @@ export const SelectWithItemDescription = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content>
-            {frameworks.items.map((framework) => (
-              <Select.Item item={framework} key={framework.value}>
-                <Stack gap="0">
-                  <Select.ItemText>{framework.label}</Select.ItemText>
-                  <Span color="fg.muted" textStyle="xs">
-                    {framework.description}
-                  </Span>
-                </Stack>
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
+            <Select.List>
+              {frameworks.items.map((framework) => (
+                <Select.Item item={framework} key={framework.value}>
+                  <Stack gap="0">
+                    <Select.ItemText>{framework.label}</Select.ItemText>
+                    <Span color="fg.muted" textStyle="xs">
+                      {framework.description}
+                    </Span>
+                  </Stack>
+                  <Select.ItemIndicator />
+                </Select.Item>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

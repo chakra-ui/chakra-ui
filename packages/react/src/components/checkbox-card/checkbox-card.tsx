@@ -88,8 +88,7 @@ export const CheckboxCardDescription = forwardRef<
   return (
     <chakra.div
       ref={ref}
-      data-scope="checkbox-card"
-      data-part="description"
+      data-checkbox-card-description=""
       {...props}
       css={[styles.description, props.css]}
       data-disabled={api.disabled ? "" : undefined}
@@ -136,8 +135,7 @@ export const CheckboxCardIndicator = forwardRef<
       indeterminate={api.indeterminate}
       disabled={api.disabled}
       unstyled
-      data-scope="checkbox-card"
-      data-part="indicator"
+      data-checkbox-card-indicator=""
       {...props}
       css={[styles.indicator, props.css]}
     />

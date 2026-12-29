@@ -296,7 +296,14 @@ export interface ConfigRecipes {
 
 // Accordion
 
-export type AccordionSlot = "root" | "item" | "itemTrigger" | "itemContent" | "itemIndicator" | "itemBody"
+export type AccordionSlot =
+  | "root"
+  | "item"
+  | "itemHeader"
+  | "itemTrigger"
+  | "itemContent"
+  | "itemIndicator"
+  | "itemBody"
 
 export interface AccordionVariant {
   /** @default "outline" */
@@ -436,15 +443,14 @@ export type CardVariantMap = {
 
 export type CarouselSlot =
   | "root"
-  | "itemGroup"
+  | "viewport"
   | "item"
   | "control"
   | "nextTrigger"
-  | "prevTrigger"
+  | "previousTrigger"
   | "indicatorGroup"
   | "indicator"
   | "autoplayTrigger"
-  | "progressText"
   | "progressText"
   | "autoplayIndicator"
 
@@ -460,7 +466,13 @@ export type CarouselVariantMap = {
 
 // Checkbox
 
-export type CheckboxSlot = "root" | "label" | "control" | "indicator" | "group"
+export type CheckboxSlot =
+  | "root"
+  | "label"
+  | "control"
+  | "indicator"
+  | "hiddenInput"
+  | "group"
 
 export interface CheckboxVariant {
   /** @default "md" */
@@ -598,7 +610,7 @@ export type DatePickerSlot =
   | "nextTrigger"
   | "positioner"
   | "presetTrigger"
-  | "prevTrigger"
+  | "previousTrigger"
   | "rangeText"
   | "root"
   | "table"
@@ -613,7 +625,6 @@ export type DatePickerSlot =
   | "viewControl"
   | "viewTrigger"
   | "yearSelect"
-  | "view"
   | "valueText"
   | "indicatorGroup"
 
@@ -734,7 +745,14 @@ export type EmptyStateVariantMap = {
 
 // Field
 
-export type FieldSlot = "root" | "errorText" | "helperText" | "input" | "label" | "select" | "textarea" | "requiredIndicator" | "requiredIndicator"
+export type FieldSlot =
+  | "root"
+  | "label"
+  | "control"
+  | "helperText"
+  | "errorText"
+  | "indicator"
+  | "requiredIndicator"
 
 export interface FieldVariant {
   /** @default "vertical" */
@@ -772,7 +790,7 @@ export type FileUploadSlot =
   | "root"
   | "dropzone"
   | "item"
-  | "itemDeleteTrigger"
+  | "itemRemoveTrigger"
   | "itemGroup"
   | "itemName"
   | "itemPreview"
@@ -781,6 +799,7 @@ export type FileUploadSlot =
   | "label"
   | "trigger"
   | "clearTrigger"
+  | "hiddenInput"
   | "itemContent"
   | "dropzoneContent"
   | "fileText"
@@ -797,7 +816,13 @@ export type FileUploadVariantMap = {
 
 // HoverCard
 
-export type HoverCardSlot = "arrow" | "arrowTip" | "trigger" | "positioner" | "content"
+export type HoverCardSlot =
+  | "arrow"
+  | "arrowTip"
+  | "trigger"
+  | "positioner"
+  | "viewport"
+  | "content"
 
 export interface HoverCardVariant {
   /** @default "md" */
@@ -833,6 +858,7 @@ export type ListVariantMap = {
 // Listbox
 
 export type ListboxSlot =
+  | "empty"
   | "label"
   | "input"
   | "item"
@@ -841,9 +867,10 @@ export type ListboxSlot =
   | "itemGroup"
   | "itemGroupLabel"
   | "content"
+  | "list"
   | "root"
   | "valueText"
-  | "empty"
+  | "status"
 
 export interface ListboxVariant {
   /** @default "subtle" */
@@ -865,16 +892,20 @@ export type MenuSlot =
   | "arrowTip"
   | "content"
   | "contextTrigger"
+  | "empty"
   | "indicator"
+  | "input"
   | "item"
   | "itemGroup"
   | "itemGroupLabel"
   | "itemIndicator"
   | "itemText"
+  | "list"
   | "positioner"
   | "separator"
   | "trigger"
   | "triggerItem"
+  | "viewport"
   | "itemCommand"
 
 export interface MenuVariant {
@@ -944,7 +975,17 @@ export type NativeSelectVariantMap = {
 
 // NumberInput
 
-export type NumberInputSlot = "root" | "label" | "input" | "control" | "valueText" | "incrementTrigger" | "decrementTrigger" | "scrubber"
+export type NumberInputSlot =
+  | "root"
+  | "label"
+  | "input"
+  | "control"
+  | "valueText"
+  | "incrementTrigger"
+  | "decrementTrigger"
+  | "scrubber"
+  | "scrubberCursor"
+  | "hiddenInput"
 
 export interface NumberInputVariant {
   /** @default "md" */
@@ -963,7 +1004,12 @@ export type NumberInputVariantMap = {
 
 // PinInput
 
-export type PinInputSlot = "root" | "label" | "input" | "control"
+export type PinInputSlot =
+  | "root"
+  | "label"
+  | "input"
+  | "control"
+  | "hiddenInput"
 
 export interface PinInputVariant {
   /** @default "md" */
@@ -991,6 +1037,7 @@ export type PopoverSlot =
   | "indicator"
   | "positioner"
   | "content"
+  | "viewport"
   | "title"
   | "description"
   | "closeTrigger"
@@ -1059,7 +1106,7 @@ export type RadioCardSlot =
   | "item"
   | "itemText"
   | "itemControl"
-  | "indicator"
+  | "hiddenInput"
   | "itemAddon"
   | "itemIndicator"
   | "itemContent"
@@ -1087,7 +1134,15 @@ export type RadioCardVariantMap = {
 
 // RadioGroup
 
-export type RadioGroupSlot = "root" | "label" | "item" | "itemText" | "itemControl" | "indicator" | "itemAddon" | "itemIndicator"
+export type RadioGroupSlot =
+  | "root"
+  | "label"
+  | "item"
+  | "itemText"
+  | "itemControl"
+  | "hiddenInput"
+  | "itemAddon"
+  | "itemIndicator"
 
 export interface RadioGroupVariant {
   /** @default "solid" */
@@ -1106,7 +1161,13 @@ export type RadioGroupVariantMap = {
 
 // RatingGroup
 
-export type RatingGroupSlot = "root" | "label" | "item" | "control" | "itemIndicator"
+export type RatingGroupSlot =
+  | "root"
+  | "label"
+  | "item"
+  | "control"
+  | "hiddenInput"
+  | "itemIndicator"
 
 export interface RatingGroupVariant {
   /** @default "md" */
@@ -1142,7 +1203,13 @@ export type ScrollAreaVariantMap = {
 
 // SegmentGroup
 
-export type SegmentGroupSlot = "root" | "label" | "item" | "itemText" | "itemControl" | "indicator"
+export type SegmentGroupSlot =
+  | "root"
+  | "label"
+  | "item"
+  | "itemText"
+  | "indicator"
+  | "hiddenInput"
 
 export interface SegmentGroupVariant {
   /** @default "md" */
@@ -1165,6 +1232,8 @@ export type SelectSlot =
   | "trigger"
   | "indicator"
   | "clearTrigger"
+  | "input"
+  | "empty"
   | "item"
   | "itemText"
   | "itemIndicator"
@@ -1175,6 +1244,8 @@ export type SelectSlot =
   | "root"
   | "control"
   | "valueText"
+  | "scrollArrow"
+  | "status"
   | "indicatorGroup"
 
 export interface SelectVariant {
@@ -1195,6 +1266,7 @@ export type SelectVariantMap = {
 // Combobox
 
 export type ComboboxSlot =
+  | "empty"
   | "root"
   | "clearTrigger"
   | "content"
@@ -1208,10 +1280,14 @@ export type ComboboxSlot =
   | "label"
   | "list"
   | "positioner"
+  | "separator"
   | "trigger"
-  | "empty"
+  | "chipGroup"
+  | "chip"
+  | "chipRemoveTrigger"
+  | "hiddenInput"
+  | "status"
   | "indicatorGroup"
-  | "empty"
 
 export interface ComboboxVariant {
   /** @default "outline" */
@@ -1274,6 +1350,7 @@ export type SliderSlot =
   | "markerGroup"
   | "marker"
   | "draggingIndicator"
+  | "hiddenInput"
   | "markerIndicator"
   | "markerLabel"
 
@@ -1360,7 +1437,13 @@ export type StepsVariantMap = {
 
 // Switch
 
-export type SwitchSlot = "root" | "label" | "control" | "thumb" | "indicator"
+export type SwitchSlot =
+  | "root"
+  | "label"
+  | "control"
+  | "thumb"
+  | "hiddenInput"
+  | "indicator"
 
 export interface SwitchVariant {
   /** @default "solid" */
@@ -1442,7 +1525,18 @@ export type TagVariantMap = {
 
 // TagsInput
 
-export type TagsInputSlot = "root" | "label" | "control" | "input" | "clearTrigger" | "item" | "itemPreview" | "itemInput" | "itemText" | "itemDeleteTrigger"
+export type TagsInputSlot =
+  | "root"
+  | "label"
+  | "control"
+  | "input"
+  | "clearTrigger"
+  | "item"
+  | "itemPreview"
+  | "itemInput"
+  | "itemText"
+  | "itemRemoveTrigger"
+  | "hiddenInput"
 
 export interface TagsInputVariant {
   /** @default "md" */
@@ -1475,7 +1569,13 @@ export type ToastVariantMap = {
 
 // Tooltip
 
-export type TooltipSlot = "trigger" | "arrow" | "arrowTip" | "positioner" | "content"
+export type TooltipSlot =
+  | "trigger"
+  | "arrow"
+  | "arrowTip"
+  | "positioner"
+  | "viewport"
+  | "content"
 
 export interface TooltipVariant {}
 
@@ -1562,6 +1662,7 @@ export type ColorPickerSlot =
   | "content"
   | "area"
   | "areaThumb"
+  | "gamutOverlay"
   | "valueText"
   | "areaBackground"
   | "channelSlider"
@@ -1578,6 +1679,7 @@ export type ColorPickerSlot =
   | "eyeDropperTrigger"
   | "formatTrigger"
   | "formatSelect"
+  | "hiddenInput"
   | "view"
   | "channelText"
 
@@ -1598,7 +1700,14 @@ export type ColorPickerVariantMap = {
 
 // QrCode
 
-export type QrCodeSlot = "root" | "frame" | "pattern" | "overlay" | "downloadTrigger"
+export type QrCodeSlot =
+  | "root"
+  | "frame"
+  | "pattern"
+  | "finder"
+  | "finderDot"
+  | "overlay"
+  | "downloadTrigger"
 
 export interface QrCodeVariant {
   /** @default "md" */
@@ -1616,19 +1725,17 @@ export type QrCodeVariantMap = {
 // TreeView
 
 export type TreeViewSlot =
-  | "branch"
-  | "branchContent"
-  | "branchControl"
-  | "branchIndentGuide"
-  | "branchIndicator"
-  | "branchText"
-  | "branchTrigger"
-  | "item"
-  | "itemIndicator"
-  | "itemText"
+  | "cell"
+  | "indentGuide"
   | "label"
+  | "node"
   | "nodeCheckbox"
+  | "nodeExpandTrigger"
+  | "nodeGroup"
+  | "nodeGroupContent"
+  | "nodeIndicator"
   | "nodeRenameInput"
+  | "nodeText"
   | "root"
   | "tree"
 

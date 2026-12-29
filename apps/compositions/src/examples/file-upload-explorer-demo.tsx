@@ -111,9 +111,9 @@ export const FileUploadExplorerDemo = () => {
                       </FileUpload.ItemContent>
 
                       <Float placement="top-end">
-                        <FileUpload.ItemDeleteTrigger>
+                        <FileUpload.ItemRemoveTrigger>
                           <LuX />
-                        </FileUpload.ItemDeleteTrigger>
+                        </FileUpload.ItemRemoveTrigger>
                       </Float>
                     </HStack>
                   </FileUpload.Item>

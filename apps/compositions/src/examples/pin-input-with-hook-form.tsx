@@ -30,6 +30,7 @@ export const PinInputWithHookForm = () => {
             name="pin"
             render={({ field }) => (
               <PinInput.Root
+                count={4}
                 value={field.value}
                 onValueChange={(e) => field.onChange(e.value)}
               >

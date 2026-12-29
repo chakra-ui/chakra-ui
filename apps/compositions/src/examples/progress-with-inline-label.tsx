@@ -2,7 +2,7 @@ import { HStack, Progress } from "@chakra-ui/react"
 
 export const ProgressWithInlineLabel = () => {
   return (
-    <Progress.Root defaultValue={40} maxW="sm">
+    <Progress.Root value={40} maxW="sm">
       <HStack gap="5">
         <Progress.Label>Usage</Progress.Label>
         <Progress.Track flex="1">

@@ -38,7 +38,7 @@ export const NavigationMenuWithRtl = () => {
               <NavigationMenu.Indicator />
             </NavigationMenu.List>
 
-            <NavigationMenu.ViewportPositioner align="end">
+            <NavigationMenu.ViewportPositioner align="start">
               <NavigationMenu.Viewport />
             </NavigationMenu.ViewportPositioner>
           </NavigationMenu.Root>

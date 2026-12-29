@@ -86,8 +86,8 @@ Without `initialFocusEl`, focus moves to the first element marked
 
 Here's an example of how to render the drawer component in a custom container.
 
-Consider setting `closeOnInteractOutside` to `false` to prevent the drawer from
-closing when interacting outside the drawer.
+Consider setting `dismissable` to `isDismissedFromInside` to prevent the drawer
+from closing when interacting outside the drawer.
 
 <ExampleTabs name="drawer-with-custom-container" />
 
@@ -118,7 +118,8 @@ they present. In event you need it, here's what you can do:
 
 - set the `modal` prop to `false`
 - set `pointerEvents` to `none` on the `Drawer.Positioner` component
-- (optional)set the `closeOnInteractOutside` prop to `false`
+- (optional) set the `dismissable` prop to `isDismissedFromInside` to ignore
+  presses outside, while Escape still closes it
 
 <ExampleTabs name="drawer-non-modal" />
 

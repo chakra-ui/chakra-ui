@@ -36,18 +36,20 @@ export const ComboboxWithLimit = () => {
       </Combobox.Control>
       <Portal>
         <Combobox.Positioner>
-          <Combobox.Content ref={contentRef}>
-            {collection.items.map((item) => (
-              <Combobox.Item key={item.value} item={item}>
-                <Combobox.ItemText truncate>
-                  <span aria-hidden style={{ marginRight: 4 }}>
-                    {item.emoji}
-                  </span>
-                  {item.label}
-                </Combobox.ItemText>
-                <Combobox.ItemIndicator />
-              </Combobox.Item>
-            ))}
+          <Combobox.Content>
+            <Combobox.List ref={contentRef}>
+              {collection.items.map((item) => (
+                <Combobox.Item key={item.value} item={item}>
+                  <Combobox.ItemText truncate>
+                    <span aria-hidden style={{ marginRight: 4 }}>
+                      {item.emoji}
+                    </span>
+                    {item.label}
+                  </Combobox.ItemText>
+                  <Combobox.ItemIndicator />
+                </Combobox.Item>
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

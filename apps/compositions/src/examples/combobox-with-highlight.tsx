@@ -35,9 +35,11 @@ export const ComboboxWithHighlight = () => {
         <Combobox.Positioner>
           <Combobox.Content>
             <Combobox.Empty>No items found</Combobox.Empty>
-            {collection.items.map((item) => (
-              <ComboboxItem item={item} key={item.value} />
-            ))}
+            <Combobox.List>
+              {collection.items.map((item) => (
+                <ComboboxItem item={item} key={item.value} />
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

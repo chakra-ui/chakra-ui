@@ -6,7 +6,7 @@ export const fileUploadSlotRecipe = defineSlotRecipe({
     "root",
     "dropzone",
     "item",
-    "itemDeleteTrigger",
+    "itemRemoveTrigger",
     "itemGroup",
     "itemName",
     "itemPreview",
@@ -15,6 +15,7 @@ export const fileUploadSlotRecipe = defineSlotRecipe({
     "label",
     "trigger",
     "clearTrigger",
+    "hiddenInput",
     "itemContent",
     "dropzoneContent",
     "fileText",
@@ -101,7 +102,7 @@ export const fileUploadSlotRecipe = defineSlotRecipe({
       color: "fg.muted",
       textStyle: "xs",
     },
-    itemDeleteTrigger: {
+    itemRemoveTrigger: {
       display: "flex",
       alignItems: "center",
       justifyContent: "center",

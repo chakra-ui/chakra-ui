@@ -2,7 +2,7 @@ import { PinInput } from "@chakra-ui/react"
 
 export const PinInputWithMask = () => {
   return (
-    <PinInput.Root mask>
+    <PinInput.Root count={4} mask>
       <PinInput.HiddenInput />
       <PinInput.Control>
         <PinInput.Input index={0} />

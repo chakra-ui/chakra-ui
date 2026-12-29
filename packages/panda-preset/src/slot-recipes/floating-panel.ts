@@ -72,13 +72,13 @@ export const floatingPanelSlotRecipe = defineSlotRecipe({
     resizeTrigger: {
       zIndex: "1",
       "--size": "sizes.2.5",
-      '&[data-axis="n"], &[data-axis="s"]': {
+      '&[data-placement="n"], &[data-placement="s"]': {
         h: "var(--size)",
       },
-      '&[data-axis="e"], &[data-axis="w"]': {
+      '&[data-placement="e"], &[data-placement="w"]': {
         w: "var(--size)",
       },
-      '&[data-axis]:is([data-axis="ne"], [data-axis="nw"], [data-axis="se"], [data-axis="sw"])':
+      '&[data-placement]:is([data-placement="ne"], [data-placement="nw"], [data-placement="se"], [data-placement="sw"])':
         {
           w: "var(--size)",
           h: "var(--size)",

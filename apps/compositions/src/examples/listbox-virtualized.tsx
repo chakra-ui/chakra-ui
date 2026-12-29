@@ -21,22 +21,24 @@ export const ListboxVirtualized = () => {
       scrollToIndexFn={virtual.scrollToIndexFn}
     >
       <Listbox.Label>Select Country ({countries.length} items)</Listbox.Label>
-      <Listbox.Content ref={virtual.scrollRef} maxH="300px">
-        <div {...virtual.getViewportProps()}>
-          {virtual.virtualItems.map((virtualItem) => {
-            const item = countries[virtualItem.index]
-            return (
-              <Listbox.Item
-                key={item.value}
-                item={item}
-                {...virtual.getItemProps({ virtualItem })}
-              >
-                <Listbox.ItemText>{item.label}</Listbox.ItemText>
-                <Listbox.ItemIndicator />
-              </Listbox.Item>
-            )
-          })}
-        </div>
+      <Listbox.Content maxH="300px">
+        <Listbox.List ref={virtual.scrollRef}>
+          <div {...virtual.getViewportProps()}>
+            {virtual.virtualItems.map((virtualItem) => {
+              const item = countries[virtualItem.index]
+              return (
+                <Listbox.Item
+                  key={item.value}
+                  item={item}
+                  {...virtual.getItemProps({ virtualItem })}
+                >
+                  <Listbox.ItemText>{item.label}</Listbox.ItemText>
+                  <Listbox.ItemIndicator />
+                </Listbox.Item>
+              )
+            })}
+          </div>
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

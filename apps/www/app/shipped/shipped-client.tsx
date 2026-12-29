@@ -14,7 +14,7 @@ const mono = "var(--font-geist-mono)"
 
 const reduceMotion = {
   "@media (prefers-reduced-motion: reduce)": {
-    "& [data-part='content']": { animationPlayState: "paused" },
+    "& [data-marquee-content]": { animationPlayState: "paused" },
   },
 }
 

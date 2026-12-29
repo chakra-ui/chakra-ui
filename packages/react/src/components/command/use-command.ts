@@ -131,7 +131,7 @@ export function useCommand<T extends CommandItem = CommandItem>(
   }
 
   const combobox = useCombobox<T>({
-    inputBehavior: "autohighlight",
+    autoHighlight: true,
     selectionBehavior: "preserve",
     loopFocus: false,
     defaultHighlightedValue: collection.firstValue,
@@ -145,7 +145,7 @@ export function useCommand<T extends CommandItem = CommandItem>(
       onInputValueChange?.(details)
     },
     open: true,
-    disableLayer: true,
+    inline: true,
     onSelect(details) {
       runSelect(details, collection.find(details.itemValue))
     },
@@ -184,7 +184,7 @@ function useRestoreHighlight<T extends CommandItem>(
   preferred: string | null,
 ) {
   const { collection, highlightedValue } = combobox
-  const setHighlightRef = useLiveRef(combobox.setHighlightValue)
+  const setHighlightRef = useLiveRef(combobox.setHighlightedValue)
   const preferredRef = useRef(preferred)
   const pendingRef = useRef<string | null>(null)
 

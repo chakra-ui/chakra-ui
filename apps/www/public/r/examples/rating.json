@@ -75,7 +75,7 @@
     },
     {
       "name": "rating-with-half",
-      "content": "export const RatingWithHalf = () => {\n  return (\n    <RatingGroup.Root allowHalf count={5} defaultValue={3.5} size=\"sm\">\n      <RatingGroup.HiddenInput />\n      <RatingGroup.Control />\n    </RatingGroup.Root>\n  )\n}\n",
+      "content": "export const RatingWithHalf = () => {\n  return (\n    <RatingGroup.Root step={0.5} count={5} defaultValue={3.5} size=\"sm\">\n      <RatingGroup.HiddenInput />\n      <RatingGroup.Control />\n    </RatingGroup.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { RatingGroup } from \"@chakra-ui/react\""

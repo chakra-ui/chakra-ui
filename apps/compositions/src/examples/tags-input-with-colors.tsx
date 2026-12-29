@@ -15,7 +15,7 @@ export const TagsInputWithColors = () => (
                 _highlighted={{ filter: "brightness(0.9)" }}
               >
                 <TagsInput.ItemText>{tag}</TagsInput.ItemText>
-                <TagsInput.ItemDeleteTrigger />
+                <TagsInput.ItemRemoveTrigger />
               </TagsInput.ItemPreview>
               <TagsInput.ItemInput />
             </TagsInput.Item>

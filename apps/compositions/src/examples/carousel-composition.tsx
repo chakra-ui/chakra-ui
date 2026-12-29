@@ -14,7 +14,7 @@ import { LuChevronLeft, LuChevronRight } from "react-icons/lu"
 
 export const CarouselComposition = () => {
   return (
-    <Carousel.Root slideCount={properties.length} slidesPerPage={3} gap="3">
+    <Carousel.Root count={properties.length} slidesPerPage={3} gap="3">
       <HStack justify="space-between">
         <Span fontWeight="medium">Popular homes in Cape Town</Span>
         <HStack>
@@ -30,13 +30,13 @@ export const CarouselComposition = () => {
           </Carousel.NextTrigger>
         </HStack>
       </HStack>
-      <Carousel.ItemGroup>
+      <Carousel.Viewport>
         {properties.map((property, index) => (
           <Carousel.Item key={property.id} index={index}>
             <PropertyCard data={property} />
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
     </Carousel.Root>
   )
 }

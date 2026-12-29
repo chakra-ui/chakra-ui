@@ -28,7 +28,7 @@ export const FloatingPanelAnchorPosition = () => {
 
   return (
     <FloatingPanel.Root
-      getAnchorPosition={getAnchorPosition}
+      defaultPosition={getAnchorPosition}
       defaultSize={{ width: 300, height: 200 }}
       minSize={{ width: 280, height: 160 }}
     >

@@ -263,7 +263,7 @@ export const tabsSlotRecipe = defineSlotRecipe({
             color: "colorPalette.fg",
           },
           borderRadius: "var(--tabs-trigger-radius)",
-          "&[data-selected][data-ssr]": {
+          "&[data-selected][data-indicator-pending]": {
             bg: "var(--tabs-indicator-bg)",
             shadow: "var(--tabs-indicator-shadow)",
             borderRadius: "var(--tabs-trigger-radius)",

@@ -2,7 +2,7 @@ import { PinInput, VStack } from "@chakra-ui/react"
 
 export const PinInputExplorerDemo = () => {
   return (
-    <PinInput.Root otp>
+    <PinInput.Root count={4} otp>
       <VStack alignItems="start">
         <PinInput.Label>Enter 4-digit code</PinInput.Label>
         <PinInput.HiddenInput />

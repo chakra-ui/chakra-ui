@@ -2,7 +2,7 @@ import { PinInput } from "@chakra-ui/react"
 
 export const PinInputAlphanumeric = () => {
   return (
-    <PinInput.Root type="alphanumeric">
+    <PinInput.Root count={4} validationType="alphanumeric">
       <PinInput.HiddenInput />
       <PinInput.Control>
         <PinInput.Input index={0} />

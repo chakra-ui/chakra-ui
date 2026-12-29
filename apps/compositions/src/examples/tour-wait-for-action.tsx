@@ -6,6 +6,7 @@ import {
   Field,
   Input,
   TagsInput,
+  isDismissedFromInside,
   useTour,
   waitForElement,
   waitForElementValue,
@@ -20,7 +21,7 @@ export const TourWaitForAction = () => {
     ref.current?.querySelector<HTMLElement>(selector) ?? null
 
   const tour = useTour({
-    closeOnInteractOutside: false,
+    dismissable: isDismissedFromInside,
     steps: [
       {
         id: "name",
@@ -48,7 +49,7 @@ export const TourWaitForAction = () => {
         effect({ next, show }) {
           show()
           const [promise, cancel] = waitForElement(
-            target("[data-scope=tags-input][data-part=item]"),
+            target("[data-tags-input-item]"),
             { timeout: Infinity },
           )
           promise.then(next, () => {})

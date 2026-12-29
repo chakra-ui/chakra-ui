@@ -31,6 +31,19 @@
       "importPath": "import { Spinner } from \"@chakra-ui/react\""
     },
     {
+      "name": "spinner-with-custom-indicator",
+      "content": "export const SpinnerWithCustomIndicator = () => (\n  <Spinner asChild borderWidth=\"0\">\n    <LuLoader />\n  </Spinner>\n)\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { Spinner } from \"@chakra-ui/react\"",
+        "import { LuLoader } from \"react-icons/lu\""
+      ],
+      "importPath": "import { Spinner } from \"@chakra-ui/react\"",
+      "npmDependencies": [
+        "react-icons"
+      ]
+    },
+    {
       "name": "spinner-with-custom-speed",
       "content": "export const SpinnerWithCustomSpeed = () => (\n  <Spinner color=\"blue.500\" animationDuration=\"0.8s\" />\n)\n",
       "hasSnippet": false,

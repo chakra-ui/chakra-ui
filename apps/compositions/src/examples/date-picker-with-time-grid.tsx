@@ -67,7 +67,7 @@ export const DatePickerWithTimeGrid = () => {
           inline
           value={selectedDate}
           onValueChange={handleDateChange}
-          isDateUnavailable={(date) => isWeekend(date, "en-US")}
+          unavailable={(date) => isWeekend(date, "en-US")}
           width="fit-content"
         >
           <DatePicker.Content unstyled px="3" pb="4">

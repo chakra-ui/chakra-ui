@@ -4,7 +4,7 @@ export const PinInputWithField = () => {
   return (
     <Field.Root>
       <Field.Label>Enter otp</Field.Label>
-      <PinInput.Root>
+      <PinInput.Root count={4}>
         <PinInput.HiddenInput />
         <PinInput.Control>
           <PinInput.Input index={0} />

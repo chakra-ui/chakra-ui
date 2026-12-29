@@ -34,31 +34,35 @@ export const TreeViewMutation = () => {
     <TreeView.Root collection={collection} maxW="sm">
       <TreeView.Label>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node
-          indentGuide={<TreeView.BranchIndentGuide />}
+        <TreeView.Nodes
+          indentGuide={<TreeView.IndentGuide />}
           render={({ node, nodeState, indexPath }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchControl role="">
-                <LuFolder />
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-                <TreeNodeActions
-                  node={node}
-                  indexPath={indexPath}
-                  onRemove={removeNode}
-                  onAdd={addNode}
-                />
-              </TreeView.BranchControl>
+              <TreeView.Node role="">
+                <TreeView.Cell>
+                  <LuFolder />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                  <TreeNodeActions
+                    node={node}
+                    indexPath={indexPath}
+                    onRemove={removeNode}
+                    onAdd={addNode}
+                  />
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item>
-                <LuFile />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-                <TreeNodeActions
-                  node={node}
-                  indexPath={indexPath}
-                  onRemove={removeNode}
-                  onAdd={addNode}
-                />
-              </TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <LuFile />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                  <TreeNodeActions
+                    node={node}
+                    indexPath={indexPath}
+                    onRemove={removeNode}
+                    onAdd={addNode}
+                  />
+                </TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

@@ -98,6 +98,17 @@ export const ListboxContent = withContext<HTMLDivElement, ListboxContentProps>(
 
 ////////////////////////////////////////////////////////////////////////////////////
 
+export interface ListboxListProps
+  extends HTMLChakraProps<"div", ArkListbox.ListBaseProps>, UnstyledProp {}
+
+export const ListboxList = withContext<HTMLDivElement, ListboxListProps>(
+  ArkListbox.List,
+  "list",
+  { forwardAsChild: true },
+)
+
+////////////////////////////////////////////////////////////////////////////////////
+
 export interface ListboxValueTextProps
   extends
     HTMLChakraProps<"span", ArkListbox.ValueTextBaseProps>,

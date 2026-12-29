@@ -29,9 +29,9 @@ export type {
 } from "./editable"
 
 export type {
-  EditableEditChangeDetails as EditChangeDetails,
-  EditableValueChangeDetails as ValueChangeDetails,
-  EditableInteractOutsideEvent as InteractOutsideEvent,
-  EditableFocusOutsideEvent as FocusOutsideEvent,
-  EditablePointerDownOutsideEvent as PointerDownOutsideEvent,
+  EditableEditingValueChangeDetails as EditingValueChangeDetails,
+  EditableCommitDetails as CommitDetails,
+  EditableInteractOutsideDetails as InteractOutsideDetails,
+  EditableCancelDetails as CancelDetails,
+  EditableValidateDetails as ValidateDetails,
 } from "@ark-ui/react/editable"

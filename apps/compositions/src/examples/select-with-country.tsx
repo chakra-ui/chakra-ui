@@ -24,17 +24,19 @@ export const SelectWithCountry = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content>
-            {continents.map(([continent, items]) => (
-              <Select.ItemGroup key={continent}>
-                <Select.ItemGroupLabel>{continent}</Select.ItemGroupLabel>
-                {items.map((item) => (
-                  <Select.Item item={item} key={item.value}>
-                    {countries.stringifyItem(item)}
-                    <Select.ItemIndicator />
-                  </Select.Item>
-                ))}
-              </Select.ItemGroup>
-            ))}
+            <Select.List>
+              {continents.map(([continent, items]) => (
+                <Select.ItemGroup key={continent}>
+                  <Select.ItemGroupLabel>{continent}</Select.ItemGroupLabel>
+                  {items.map((item) => (
+                    <Select.Item item={item} key={item.value}>
+                      {countries.stringifyItem(item)}
+                      <Select.ItemIndicator />
+                    </Select.Item>
+                  ))}
+                </Select.ItemGroup>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

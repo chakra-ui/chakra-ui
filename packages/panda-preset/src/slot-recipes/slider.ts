@@ -13,6 +13,7 @@ export const sliderSlotRecipe = defineSlotRecipe({
     "markerGroup",
     "marker",
     "draggingIndicator",
+    "hiddenInput",
     "markerIndicator",
     "markerLabel",
   ],

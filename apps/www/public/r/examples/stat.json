@@ -81,7 +81,7 @@
     },
     {
       "name": "stat-with-progress-bar",
-      "content": "export const StatWithProgressBar = () => {\n  return (\n    <Stat.Root maxW=\"240px\">\n      <Stat.Label>This week</Stat.Label>\n      <Stat.ValueText>\n        <FormatNumber\n          value={1340}\n          style=\"currency\"\n          currency=\"USD\"\n          maximumFractionDigits={0}\n        />\n      </Stat.ValueText>\n      <Stat.HelpText mb=\"2\">+12% from last week</Stat.HelpText>\n      <Progress.Root>\n        <Progress.Track>\n          <Progress.Range />\n        </Progress.Track>\n      </Progress.Root>\n    </Stat.Root>\n  )\n}\n",
+      "content": "export const StatWithProgressBar = () => {\n  return (\n    <Stat.Root maxW=\"240px\">\n      <Stat.Label>This week</Stat.Label>\n      <Stat.ValueText>\n        <FormatNumber\n          value={1340}\n          style=\"currency\"\n          currency=\"USD\"\n          maximumFractionDigits={0}\n        />\n      </Stat.ValueText>\n      <Stat.HelpText mb=\"2\">+12% from last week</Stat.HelpText>\n      <Progress.Root value={50}>\n        <Progress.Track>\n          <Progress.Range />\n        </Progress.Track>\n      </Progress.Root>\n    </Stat.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { FormatNumber, Progress, Stat } from \"@chakra-ui/react\""

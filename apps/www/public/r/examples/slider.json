@@ -101,6 +101,15 @@
       "importPath": "import { Slider } from \"@chakra-ui/react\""
     },
     {
+      "name": "slider-with-custom-marker-labels",
+      "content": "const marks = [\n  { value: 20, label: \"Low\", color: \"green.fg\" },\n  { value: 50, label: \"Medium\", color: \"orange.fg\" },\n  { value: 80, label: \"High\", color: \"red.fg\" },\n]\n\nexport const SliderWithCustomMarkerLabels = () => {\n  return (\n    <Slider.Root width=\"xs\" defaultValue={[50]}>\n      <Slider.Control>\n        <Slider.Track>\n          <Slider.Range />\n        </Slider.Track>\n        <Slider.Thumbs />\n        <Slider.MarkerGroup>\n          {marks.map((mark) => (\n            <Slider.Marker key={mark.value} value={mark.value}>\n              <Slider.MarkerIndicator />\n              <Slider.MarkerLabel color={mark.color} fontWeight=\"medium\">\n                {mark.label}\n              </Slider.MarkerLabel>\n            </Slider.Marker>\n          ))}\n        </Slider.MarkerGroup>\n      </Slider.Control>\n    </Slider.Root>\n  )\n}\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { Slider } from \"@chakra-ui/react\""
+      ],
+      "importPath": "import { Slider } from \"@chakra-ui/react\""
+    },
+    {
       "name": "slider-with-dragging-indicator",
       "content": "export const SliderWithDraggingIndicator = () => {\n  return (\n    <Slider.Root maxW=\"200px\" defaultValue={[40]}>\n      <Slider.Control>\n        <Slider.Track>\n          <Slider.Range />\n        </Slider.Track>\n        <Slider.Thumb index={0}>\n          <Slider.DraggingIndicator\n            layerStyle=\"fill.solid\"\n            top=\"6\"\n            rounded=\"sm\"\n            px=\"1.5\"\n          >\n            <Slider.ValueText />\n          </Slider.DraggingIndicator>\n        </Slider.Thumb>\n      </Slider.Control>\n    </Slider.Root>\n  )\n}\n",
       "hasSnippet": false,

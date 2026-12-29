@@ -44,7 +44,7 @@ const getPartElements = (
   const kebabPart = kebabCase(part)
   const camelPart = camelCase(part)
 
-  const scopeSelector = `[data-scope=${kebabName}][data-part=${kebabPart}]`
+  const scopeSelector = `[data-${kebabName}-${kebabPart}]`
   const scopeMatches = Array.from(
     preview.querySelectorAll<HTMLElement>(scopeSelector),
   )

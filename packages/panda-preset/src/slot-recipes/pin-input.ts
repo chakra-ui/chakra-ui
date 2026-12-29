@@ -2,7 +2,7 @@ import { defineSlotRecipe } from "../def"
 
 export const pinInputSlotRecipe = defineSlotRecipe({
   className: "pin-input",
-  slots: ["root", "label", "input", "control"],
+  slots: ["root", "label", "input", "control", "hiddenInput"],
   base: {
     input: {
       width: "var(--input-height)",
@@ -22,6 +22,11 @@ export const pinInputSlotRecipe = defineSlotRecipe({
       _invalid: {
         focusRingColor: "var(--error-color)",
         borderColor: "var(--error-color)",
+      },
+      _focus: {
+        _placeholder: {
+          color: "transparent",
+        },
       },
     },
     control: {

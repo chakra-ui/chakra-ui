@@ -19,18 +19,22 @@ export const TreeViewWithColors = () => {
           >
             <TreeView.Label>Tree (colorPalette={colorPalette})</TreeView.Label>
             <TreeView.Tree>
-              <TreeView.Node
+              <TreeView.Nodes
                 render={({ node, nodeState }) =>
                   nodeState.isBranch ? (
-                    <TreeView.BranchControl>
-                      <LuFolder />
-                      <TreeView.BranchText>{node.name}</TreeView.BranchText>
-                    </TreeView.BranchControl>
+                    <TreeView.Node>
+                      <TreeView.Cell>
+                        <LuFolder />
+                        <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                      </TreeView.Cell>
+                    </TreeView.Node>
                   ) : (
-                    <TreeView.Item>
-                      <LuFile />
-                      <TreeView.ItemText>{node.name}</TreeView.ItemText>
-                    </TreeView.Item>
+                    <TreeView.Node>
+                      <TreeView.Cell>
+                        <LuFile />
+                        <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                      </TreeView.Cell>
+                    </TreeView.Node>
                   )
                 }
               />

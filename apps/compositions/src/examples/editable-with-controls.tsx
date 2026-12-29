@@ -1,10 +1,17 @@
+"use client"
+
 import { Editable, IconButton } from "@chakra-ui/react"
+import { useState } from "react"
 import { LuCheck, LuPencilLine, LuX } from "react-icons/lu"
 
 export const EditableWithControls = () => {
+  const [value, setValue] = useState("Click to edit")
   return (
-    <Editable.Root defaultValue="Click to edit">
-      <Editable.Preview />
+    <Editable.Root
+      getValueText={() => value}
+      onCommit={(e) => setValue(e.text)}
+    >
+      <Editable.Preview>{value}</Editable.Preview>
       <Editable.Input />
       <Editable.Control>
         <Editable.EditTrigger asChild>

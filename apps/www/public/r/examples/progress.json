@@ -5,7 +5,7 @@
   "examples": [
     {
       "name": "progress-basic",
-      "content": "export const ProgressBasic = () => {\n  return (\n    <Progress.Root maxW=\"240px\">\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
+      "content": "export const ProgressBasic = () => {\n  return (\n    <Progress.Root value={50} maxW=\"240px\">\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Progress } from \"@chakra-ui/react\""
@@ -134,7 +134,7 @@
     },
     {
       "name": "progress-with-animated-stripes",
-      "content": "export const ProgressWithAnimatedStripes = () => {\n  return (\n    <Progress.Root maxW=\"240px\" striped animated>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
+      "content": "export const ProgressWithAnimatedStripes = () => {\n  return (\n    <Progress.Root value={50} maxW=\"240px\" striped animated>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Progress } from \"@chakra-ui/react\""
@@ -143,7 +143,7 @@
     },
     {
       "name": "progress-with-colors",
-      "content": "export const ProgressWithColors = () => {\n  return (\n    <Stack gap=\"2\" align=\"flex-start\">\n      {colorPalettes.map((colorPalette) => (\n        <Stack\n          align=\"center\"\n          key={colorPalette}\n          direction=\"row\"\n          gap=\"10\"\n          px=\"4\"\n        >\n          <Text minW=\"8ch\">{colorPalette}</Text>\n\n          <Progress.Root\n            width=\"120px\"\n            defaultValue={40}\n            colorPalette={colorPalette}\n            variant=\"outline\"\n          >\n            <Progress.Track>\n              <Progress.Range />\n            </Progress.Track>\n          </Progress.Root>\n          <Progress.Root\n            width=\"120px\"\n            defaultValue={40}\n            colorPalette={colorPalette}\n            variant=\"subtle\"\n          >\n            <Progress.Track>\n              <Progress.Range />\n            </Progress.Track>\n          </Progress.Root>\n        </Stack>\n      ))}\n    </Stack>\n  )\n}\n",
+      "content": "export const ProgressWithColors = () => {\n  return (\n    <Stack gap=\"2\" align=\"flex-start\">\n      {colorPalettes.map((colorPalette) => (\n        <Stack\n          align=\"center\"\n          key={colorPalette}\n          direction=\"row\"\n          gap=\"10\"\n          px=\"4\"\n        >\n          <Text minW=\"8ch\">{colorPalette}</Text>\n\n          <Progress.Root\n            width=\"120px\"\n            value={40}\n            colorPalette={colorPalette}\n            variant=\"outline\"\n          >\n            <Progress.Track>\n              <Progress.Range />\n            </Progress.Track>\n          </Progress.Root>\n          <Progress.Root\n            width=\"120px\"\n            value={40}\n            colorPalette={colorPalette}\n            variant=\"subtle\"\n          >\n            <Progress.Track>\n              <Progress.Range />\n            </Progress.Track>\n          </Progress.Root>\n        </Stack>\n      ))}\n    </Stack>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Progress, Stack, Text } from \"@chakra-ui/react\"",
@@ -153,7 +153,7 @@
     },
     {
       "name": "progress-with-inline-label",
-      "content": "export const ProgressWithInlineLabel = () => {\n  return (\n    <Progress.Root defaultValue={40} maxW=\"sm\">\n      <HStack gap=\"5\">\n        <Progress.Label>Usage</Progress.Label>\n        <Progress.Track flex=\"1\">\n          <Progress.Range />\n        </Progress.Track>\n        <Progress.ValueText>40%</Progress.ValueText>\n      </HStack>\n    </Progress.Root>\n  )\n}\n",
+      "content": "export const ProgressWithInlineLabel = () => {\n  return (\n    <Progress.Root value={40} maxW=\"sm\">\n      <HStack gap=\"5\">\n        <Progress.Label>Usage</Progress.Label>\n        <Progress.Track flex=\"1\">\n          <Progress.Range />\n        </Progress.Track>\n        <Progress.ValueText>40%</Progress.ValueText>\n      </HStack>\n    </Progress.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { HStack, Progress } from \"@chakra-ui/react\""
@@ -162,7 +162,7 @@
     },
     {
       "name": "progress-with-label-info",
-      "content": "export const ProgressWithLabelInfo = () => {\n  return (\n    <Progress.Root maxW=\"240px\">\n      <Progress.Label mb=\"2\">\n        Uploading\n        <InfoTip>Uploading document to the server</InfoTip>\n      </Progress.Label>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
+      "content": "export const ProgressWithLabelInfo = () => {\n  return (\n    <Progress.Root value={50} maxW=\"240px\">\n      <Progress.Label mb=\"2\">\n        Uploading\n        <InfoTip>Uploading document to the server</InfoTip>\n      </Progress.Label>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Progress } from \"@chakra-ui/react\"",
@@ -175,7 +175,7 @@
     },
     {
       "name": "progress-with-label",
-      "content": "export const ProgressWithLabel = () => {\n  return (\n    <Progress.Root defaultValue={40} maxW=\"240px\">\n      <HStack justify=\"space-between\" mb=\"1\">\n        <Progress.Label>Token usage</Progress.Label>\n        <Progress.ValueText />\n      </HStack>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
+      "content": "export const ProgressWithLabel = () => {\n  return (\n    <Progress.Root value={40} maxW=\"240px\">\n      <HStack justify=\"space-between\" mb=\"1\">\n        <Progress.Label>Token usage</Progress.Label>\n        <Progress.ValueText />\n      </HStack>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { HStack, Progress } from \"@chakra-ui/react\""
@@ -184,7 +184,7 @@
     },
     {
       "name": "progress-with-sizes",
-      "content": "export const ProgressWithSizes = () => {\n  return (\n    <Stack gap=\"4\" maxW=\"240px\">\n      <For each={[\"xs\", \"sm\", \"md\", \"lg\"]}>\n        {(size) => (\n          <Progress.Root key={size} size={size}>\n            <Progress.Track>\n              <Progress.Range />\n            </Progress.Track>\n          </Progress.Root>\n        )}\n      </For>\n    </Stack>\n  )\n}\n",
+      "content": "export const ProgressWithSizes = () => {\n  return (\n    <Stack gap=\"4\" maxW=\"240px\">\n      <For each={[\"xs\", \"sm\", \"md\", \"lg\"]}>\n        {(size) => (\n          <Progress.Root value={50} key={size} size={size}>\n            <Progress.Track>\n              <Progress.Range />\n            </Progress.Track>\n          </Progress.Root>\n        )}\n      </For>\n    </Stack>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { For, Progress, Stack } from \"@chakra-ui/react\""
@@ -193,7 +193,7 @@
     },
     {
       "name": "progress-with-stripes",
-      "content": "export const ProgressWithStripes = () => {\n  return (\n    <Progress.Root maxW=\"240px\" striped>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
+      "content": "export const ProgressWithStripes = () => {\n  return (\n    <Progress.Root value={50} maxW=\"240px\" striped>\n      <Progress.Track>\n        <Progress.Range />\n      </Progress.Track>\n    </Progress.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Progress } from \"@chakra-ui/react\""
@@ -202,7 +202,7 @@
     },
     {
       "name": "progress-with-variants",
-      "content": "export const ProgressWithVariants = () => {\n  return (\n    <Stack gap=\"4\" maxW=\"240px\">\n      <Progress.Root variant=\"subtle\">\n        <Progress.Track>\n          <Progress.Range />\n        </Progress.Track>\n      </Progress.Root>\n      <Progress.Root variant=\"outline\">\n        <Progress.Track>\n          <Progress.Range />\n        </Progress.Track>\n      </Progress.Root>\n    </Stack>\n  )\n}\n",
+      "content": "export const ProgressWithVariants = () => {\n  return (\n    <Stack gap=\"4\" maxW=\"240px\">\n      <Progress.Root value={50} variant=\"subtle\">\n        <Progress.Track>\n          <Progress.Range />\n        </Progress.Track>\n      </Progress.Root>\n      <Progress.Root value={50} variant=\"outline\">\n        <Progress.Track>\n          <Progress.Range />\n        </Progress.Track>\n      </Progress.Root>\n    </Stack>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Progress, Stack } from \"@chakra-ui/react\""

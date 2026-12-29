@@ -13,10 +13,18 @@ export const listboxSlotRecipe = defineSlotRecipe({
     },
     content: {
       display: "flex",
+      flexDirection: "column",
       maxH: "96",
+      overflow: "hidden",
+      textStyle: "sm",
+      outline: "none",
+      "--listbox-item-padding-x": "spacing.2",
+      "--listbox-item-padding-y": "spacing.1.5",
+    },
+    list: {
+      display: "flex",
       p: "1",
       gap: "1",
-      textStyle: "sm",
       outline: "none",
       scrollPadding: "1",
       _horizontal: {
@@ -27,8 +35,7 @@ export const listboxSlotRecipe = defineSlotRecipe({
         flexDirection: "column",
         overflowY: "auto",
       },
-      "--listbox-item-padding-x": "spacing.2",
-      "--listbox-item-padding-y": "spacing.1.5",
+      "&:empty": { padding: "0" },
     },
     item: {
       position: "relative",
@@ -56,6 +63,8 @@ export const listboxSlotRecipe = defineSlotRecipe({
     empty: {
       py: "var(--listbox-item-padding-y)",
       px: "var(--listbox-item-padding-x)",
+      margin: "1",
+      "&:empty": { padding: "0", margin: "0" },
     },
 
     itemText: {

@@ -57,12 +57,14 @@ const ComboboxDemo = (props: Partial<Combobox.RootProps>) => {
         </Combobox.Control>
 
         <Combobox.Content>
-          {collection.items.map((item) => (
-            <Combobox.Item key={item.value} item={item}>
-              {item.label}
-              <Combobox.ItemIndicator />
-            </Combobox.Item>
-          ))}
+          <Combobox.List>
+            {collection.items.map((item) => (
+              <Combobox.Item key={item.value} item={item}>
+                {item.label}
+                <Combobox.ItemIndicator />
+              </Combobox.Item>
+            ))}
+          </Combobox.List>
         </Combobox.Content>
       </Combobox.Root>
     </Box>

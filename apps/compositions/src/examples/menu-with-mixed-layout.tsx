@@ -31,27 +31,29 @@ export const MenuWithMixedLayout = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            <Group grow gap="0">
-              {horizontalMenuItems.map((item) => (
-                <Menu.Item
-                  key={item.value}
-                  value={item.value}
-                  width="14"
-                  gap="1"
-                  flexDirection="column"
-                  justifyContent="center"
-                >
+            <Menu.List>
+              <Group grow gap="0">
+                {horizontalMenuItems.map((item) => (
+                  <Menu.Item
+                    key={item.value}
+                    value={item.value}
+                    width="14"
+                    gap="1"
+                    flexDirection="column"
+                    justifyContent="center"
+                  >
+                    {item.icon}
+                    {item.label}
+                  </Menu.Item>
+                ))}
+              </Group>
+              {verticalMenuItems.map((item) => (
+                <Menu.Item key={item.value} value={item.value}>
+                  <Box flex="1">{item.label}</Box>
                   {item.icon}
-                  {item.label}
                 </Menu.Item>
               ))}
-            </Group>
-            {verticalMenuItems.map((item) => (
-              <Menu.Item key={item.value} value={item.value}>
-                <Box flex="1">{item.label}</Box>
-                {item.icon}
-              </Menu.Item>
-            ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

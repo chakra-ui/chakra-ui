@@ -5,7 +5,10 @@ import {
   Combobox as ArkCombobox,
   useComboboxContext,
 } from "@ark-ui/react/combobox"
-import { Dialog as ArkDialog } from "@ark-ui/react/dialog"
+import {
+  Dialog as ArkDialog,
+  isDismissedFromInside,
+} from "@ark-ui/react/dialog"
 import { type JSX, forwardRef, useId, useMemo } from "react"
 import {
   type HTMLChakraProps,
@@ -177,9 +180,14 @@ export const CommandDialogTrigger = DialogTrigger
 export interface CommandDialogProps extends DialogRootProps {}
 
 export const CommandDialog = (props: CommandDialogProps) => {
-  const { children, onEscapeKeyDown, onExitComplete, ...rootProps } = props
+  const { children, dismissable, onExitComplete, ...rootProps } = props
   const provider = useCommandProviderContext()
   const source = provider?.value
+  const canDismiss =
+    dismissable ??
+    (rootProps.modal === false || rootProps.role === "alertdialog"
+      ? isDismissedFromInside
+      : true)
 
   return (
     <DialogRoot
@@ -188,11 +196,16 @@ export const CommandDialog = (props: CommandDialogProps) => {
       placement="top"
       {...rootProps}
       ids={{ title: provider?.labelId, ...rootProps.ids }}
-      onEscapeKeyDown={(event) => {
-        onEscapeKeyDown?.(event)
-        if (!event.defaultPrevented && source?.popPage()) {
-          event.preventDefault()
+      dismissable={(details) => {
+        if (details.reason === "parent-close") return true
+        if (
+          typeof canDismiss === "function" ? !canDismiss(details) : !canDismiss
+        ) {
+          return false
         }
+        const isBack =
+          details.reason === "escape-key" || details.reason === "close-watcher"
+        return !(isBack && source?.popPage())
       }}
       onExitComplete={() => {
         onExitComplete?.()
@@ -361,10 +374,10 @@ export const CommandClearTrigger = withContext<
 ////////////////////////////////////////////////////////////////////////////////////
 
 export interface CommandListProps
-  extends HTMLChakraProps<"div", ArkCombobox.ContentBaseProps>, UnstyledProp {}
+  extends HTMLChakraProps<"div", ArkCombobox.ListBaseProps>, UnstyledProp {}
 
 export const CommandList = withContext<HTMLDivElement, CommandListProps>(
-  ArkCombobox.Content,
+  ArkCombobox.List,
   "list",
   { forwardAsChild: true },
 )

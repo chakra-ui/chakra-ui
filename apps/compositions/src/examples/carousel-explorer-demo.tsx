@@ -6,8 +6,8 @@ const items = Array.from({ length: 5 })
 
 export const CarouselExplorerDemo = () => {
   return (
-    <Carousel.Root slideCount={items.length} spacing="20px" flexGrow="1">
-      <Carousel.ItemGroup p="2">
+    <Carousel.Root count={items.length} spacing="20px" flexGrow="1">
+      <Carousel.Viewport p="2">
         {items.map((_, index) => (
           <Carousel.Item key={index} index={index}>
             <DecorativeBox w="100%" h="300px" rounded="lg" fontSize="2.5rem">
@@ -15,7 +15,7 @@ export const CarouselExplorerDemo = () => {
             </DecorativeBox>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
 
       <Carousel.Control justifyContent="center" gap="4">
         <Carousel.ProgressText textStyle="sm" minW="8" />

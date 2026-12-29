@@ -7,20 +7,26 @@ export const menuSlotRecipe = defineSlotRecipe({
     "arrowTip",
     "content",
     "contextTrigger",
+    "empty",
     "indicator",
+    "input",
     "item",
     "itemGroup",
     "itemGroupLabel",
     "itemIndicator",
     "itemText",
+    "list",
     "positioner",
     "separator",
     "trigger",
     "triggerItem",
+    "viewport",
     "itemCommand",
   ],
   base: {
     content: {
+      display: "flex",
+      flexDirection: "column",
       outline: 0,
       "--menu-bg": "colors.bg.panel",
       bg: "var(--menu-bg)",
@@ -31,7 +37,6 @@ export const menuSlotRecipe = defineSlotRecipe({
       zIndex: "calc(var(--menu-z-index) + var(--layer-index, 0))",
       borderRadius: "l2",
       overflow: "hidden",
-      overflowY: "auto",
       _open: {
         animationStyle: "slide-fade-in",
         animationDuration: "fast",
@@ -40,6 +45,12 @@ export const menuSlotRecipe = defineSlotRecipe({
         animationStyle: "slide-fade-out",
         animationDuration: "faster",
       },
+    },
+    list: {
+      display: "flex",
+      flexDirection: "column",
+      overflowY: "auto",
+      outline: 0,
     },
     item: {
       textDecoration: "none",
@@ -127,6 +138,8 @@ export const menuSlotRecipe = defineSlotRecipe({
       sm: {
         content: {
           minW: "8rem",
+        },
+        list: {
           padding: "1",
           scrollPadding: "1",
         },
@@ -140,6 +153,8 @@ export const menuSlotRecipe = defineSlotRecipe({
       md: {
         content: {
           minW: "8rem",
+        },
+        list: {
           padding: "1.5",
           scrollPadding: "1.5",
         },

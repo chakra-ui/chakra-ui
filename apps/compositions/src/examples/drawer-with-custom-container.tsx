@@ -8,6 +8,7 @@ import {
   Stack,
   type StackProps,
   Text,
+  isDismissedFromInside,
 } from "@chakra-ui/react"
 import { forwardRef, useRef } from "react"
 
@@ -32,7 +33,7 @@ const DrawerContainer = forwardRef<HTMLDivElement, StackProps>(
 export const DrawerWithCustomContainer = () => {
   const portalRef = useRef<HTMLDivElement | null>(null)
   return (
-    <Drawer.Root closeOnInteractOutside={false}>
+    <Drawer.Root dismissable={isDismissedFromInside}>
       <DrawerContainer ref={portalRef}>
         <Text>Render drawer here</Text>
         <Drawer.Trigger asChild>

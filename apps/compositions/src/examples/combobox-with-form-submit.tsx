@@ -62,12 +62,14 @@ export const ComboboxWithFormSubmit = () => {
               <Combobox.Positioner>
                 <Combobox.Content>
                   <Combobox.Empty>No countries found</Combobox.Empty>
-                  {collection.items.map((item) => (
-                    <Combobox.Item key={item.code} item={item}>
-                      {item.flag} {item.country}
-                      <Combobox.ItemIndicator />
-                    </Combobox.Item>
-                  ))}
+                  <Combobox.List>
+                    {collection.items.map((item) => (
+                      <Combobox.Item key={item.code} item={item}>
+                        {item.flag} {item.country}
+                        <Combobox.ItemIndicator />
+                      </Combobox.Item>
+                    ))}
+                  </Combobox.List>
                 </Combobox.Content>
               </Combobox.Positioner>
             </Portal>

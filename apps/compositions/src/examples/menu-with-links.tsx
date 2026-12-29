@@ -11,13 +11,15 @@ export const MenuWithLinks = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            {links.map((link) => (
-              <Menu.Item key={link.href} asChild value={link.title}>
-                <a href={link.href} target="_blank" rel="noreferrer">
-                  {link.title}
-                </a>
-              </Menu.Item>
-            ))}
+            <Menu.List>
+              {links.map((link) => (
+                <Menu.Item key={link.href} asChild value={link.title}>
+                  <a href={link.href} target="_blank" rel="noreferrer">
+                    {link.title}
+                  </a>
+                </Menu.Item>
+              ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

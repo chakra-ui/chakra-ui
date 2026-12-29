@@ -5,7 +5,7 @@ import { isWeekend } from "@internationalized/date"
 
 export const DatePickerCalendarUnavailable = () => {
   return (
-    <DatePicker.Root isDateUnavailable={isWeekend} inline width="fit-content">
+    <DatePicker.Root unavailable={isWeekend} inline width="fit-content">
       <DatePicker.Content unstyled>
         <DatePicker.View view="day">
           <DatePicker.Header />

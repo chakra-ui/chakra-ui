@@ -61,13 +61,19 @@ export const ComboboxWithCustomItem = () => {
         <Combobox.Positioner>
           <Combobox.Content>
             <Combobox.Empty>No items found</Combobox.Empty>
-            {collection.items.map((item) => (
-              <Combobox.Item item={item} key={item.value}>
-                <Image boxSize="5" src={item.logo} alt={item.label + " logo"} />
-                <Span flex="1">{item.label}</Span>
-                <Combobox.ItemIndicator />
-              </Combobox.Item>
-            ))}
+            <Combobox.List>
+              {collection.items.map((item) => (
+                <Combobox.Item item={item} key={item.value}>
+                  <Image
+                    boxSize="5"
+                    src={item.logo}
+                    alt={item.label + " logo"}
+                  />
+                  <Span flex="1">{item.label}</Span>
+                  <Combobox.ItemIndicator />
+                </Combobox.Item>
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

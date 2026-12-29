@@ -70,6 +70,16 @@
       "importPath": "import { Collapsible } from \"@chakra-ui/react\""
     },
     {
+      "name": "collapsible-with-hide-mode",
+      "content": "\"use client\"\nexport const CollapsibleWithHideMode = () => {\n  return (\n    <Collapsible.Root defaultOpen hideMode=\"activity\">\n      <Stack align=\"flex-start\" gap=\"3\">\n        <Collapsible.Trigger asChild>\n          <Button size=\"sm\" variant=\"outline\">\n            Toggle content\n          </Button>\n        </Collapsible.Trigger>\n        <Text color=\"fg.muted\" textStyle=\"sm\">\n          Collapse this for a few seconds, then reopen it. The counter pauses\n          while collapsed and resumes from where it stopped.\n        </Text>\n        <Collapsible.Content width=\"full\">\n          <Box borderWidth=\"1px\" borderRadius=\"md\" p=\"4\">\n            <EffectCounter />\n          </Box>\n        </Collapsible.Content>\n      </Stack>\n    </Collapsible.Root>\n  )\n}\n\nconst EffectCounter = () => {\n  const [count, setCount] = useState(0)\n\n  useEffect(() => {\n    const interval = window.setInterval(() => {\n      setCount((current) => current + 1)\n    }, 1000)\n\n    return () => window.clearInterval(interval)\n  }, [])\n\n  return <Text>Effect ticks: {count}</Text>\n}\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { Box, Button, Collapsible, Stack, Text } from \"@chakra-ui/react\"",
+        "import { useEffect, useState } from \"react\""
+      ],
+      "importPath": "import { Collapsible } from \"@chakra-ui/react\""
+    },
+    {
       "name": "collapsible-with-store",
       "content": "\"use client\"\nexport const CollapsibleWithStore = () => {\n  const collapsible = useCollapsible()\n\n  return (\n    <Stack gap=\"4\" align=\"flex-start\">\n      <Box fontWeight=\"medium\">\n        State: {collapsible.visible ? \"Expanded\" : \"Collapsed\"}\n      </Box>\n\n      <Button\n        size=\"sm\"\n        variant=\"subtle\"\n        onClick={() => collapsible.setOpen(!collapsible.open)}\n      >\n        Toggle\n        <Icon>{collapsible.open ? <LuChevronRight /> : <LuChevronDown />}</Icon>\n      </Button>\n\n      <Collapsible.RootProvider value={collapsible}>\n        <Collapsible.Content>\n          <Box padding=\"4\" borderWidth=\"1px\" rounded=\"l3\">\n            Using the <code>useCollapsible</code> hook and{\" \"}\n            <code>RootProvider</code> allows you to access the collapsible store\n            and control the state from anywhere in your component.\n          </Box>\n        </Collapsible.Content>\n      </Collapsible.RootProvider>\n    </Stack>\n  )\n}\n",
       "hasSnippet": false,

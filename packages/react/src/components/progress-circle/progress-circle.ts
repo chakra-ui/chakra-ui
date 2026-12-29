@@ -30,9 +30,9 @@ export interface ProgressCircleRootProviderBaseProps
     >,
     UnstyledProp {}
 
-export interface ProgressCircleRootProviderProps extends HTMLChakraProps<
-  "div",
-  ProgressCircleRootProviderBaseProps
+export interface ProgressCircleRootProviderProps extends Omit<
+  HTMLChakraProps<"div", ProgressCircleRootProviderBaseProps>,
+  "defaultValue"
 > {}
 
 export const ProgressCircleRootProvider = withProvider<
@@ -47,9 +47,9 @@ export interface ProgressCircleRootBaseProps
     Assign<ArkProgress.RootBaseProps, SlotRecipeProps<"progressCircle">>,
     UnstyledProp {}
 
-export interface ProgressCircleRootProps extends HTMLChakraProps<
-  "div",
-  ProgressCircleRootBaseProps
+export interface ProgressCircleRootProps extends Omit<
+  HTMLChakraProps<"div", ProgressCircleRootBaseProps>,
+  "defaultValue"
 > {}
 
 export const ProgressCircleRoot = withProvider<

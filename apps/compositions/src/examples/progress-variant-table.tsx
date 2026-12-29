@@ -57,7 +57,7 @@ export const ProgressVariantTable = () => {
 
 export const DemoProgress = (props: Progress.RootProps) => {
   return (
-    <Progress.Root {...props}>
+    <Progress.Root value={50} {...props}>
       <Progress.Track>
         <Progress.Range />
       </Progress.Track>

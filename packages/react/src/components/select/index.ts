@@ -56,9 +56,8 @@ export {
 export type {
   UseSelectProps,
   UseSelectReturn,
-  SelectInteractOutsideEvent,
-  SelectFocusOutsideEvent,
-  SelectPointerDownOutsideEvent,
+  SelectDismissDetails,
+  SelectDismissable,
 } from "@ark-ui/react/select"
 
 export * as Select from "./namespace"

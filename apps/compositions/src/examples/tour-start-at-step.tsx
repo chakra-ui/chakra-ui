@@ -28,7 +28,7 @@ export const TourStartAtStep = () => {
         title: lesson.title,
         description: lesson.description,
         actions: [
-          { label: "Back", action: "prev" },
+          { label: "Back", action: "previous" },
           index === lessons.length - 1
             ? { label: "Done", action: "dismiss" }
             : { label: "Next", action: "next" },
@@ -63,10 +63,14 @@ export const TourStartAtStep = () => {
         </HStack>
       </Card.Header>
       <Card.Body gap="6">
-        <Steps.Root defaultStep={1} count={lessons.length}>
+        <Steps.Root defaultValue="tokens" items={lessons}>
           <Steps.List>
-            {lessons.map((lesson, index) => (
-              <Steps.Item key={lesson.id} index={index} data-tour={lesson.id}>
+            {lessons.map((lesson) => (
+              <Steps.Item
+                key={lesson.id}
+                value={lesson.id}
+                data-tour={lesson.id}
+              >
                 <Steps.Indicator />
                 <Steps.Title>{lesson.title}</Steps.Title>
                 <Steps.Separator />
@@ -89,16 +93,20 @@ export const TourStartAtStep = () => {
 const lessons = [
   {
     id: "why",
+    value: "why",
+    completed: true,
     title: "Why design systems",
     description: "What a shared system saves your team.",
   },
   {
     id: "tokens",
+    value: "tokens",
     title: "Design tokens",
     description: "Colors, spacing and type as named values.",
   },
   {
     id: "components",
+    value: "components",
     title: "Components",
     description: "Turn tokens into reusable parts.",
   },

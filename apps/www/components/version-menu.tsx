@@ -34,16 +34,18 @@ export const VersionMenu = (props: Props) => {
       <Portal container={portalRef}>
         <Menu.Positioner>
           <Menu.Content>
-            {restItems.map((item, index) => (
-              <MenuItem value={item.value} key={index} asChild>
-                <Link href={item.url}>
-                  <Span fontWeight="medium" flex="1">
-                    {item.title}
-                  </Span>
-                  <Span color="fg.muted">{item.value}</Span>
-                </Link>
-              </MenuItem>
-            ))}
+            <Menu.List>
+              {restItems.map((item, index) => (
+                <MenuItem value={item.value} key={index} asChild>
+                  <Link href={item.url}>
+                    <Span fontWeight="medium" flex="1">
+                      {item.title}
+                    </Span>
+                    <Span color="fg.muted">{item.value}</Span>
+                  </Link>
+                </MenuItem>
+              ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

@@ -1,8 +1,16 @@
-import { Button, CloseButton, Drawer, Portal } from "@chakra-ui/react"
+"use client"
+
+import {
+  Button,
+  CloseButton,
+  Drawer,
+  Portal,
+  isDismissedFromInside,
+} from "@chakra-ui/react"
 
 export const DrawerNonModal = () => {
   return (
-    <Drawer.Root closeOnInteractOutside={false} modal={false}>
+    <Drawer.Root dismissable={isDismissedFromInside} modal={false}>
       <Drawer.Trigger asChild>
         <Button variant="outline" size="sm">
           Open Drawer

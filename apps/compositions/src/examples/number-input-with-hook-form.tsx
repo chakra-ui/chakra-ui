@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
 const formSchema = z.object({
-  number: z.string({ message: "Number is required" }),
+  number: z.number({ message: "Number is required" }),
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -33,7 +33,7 @@ export const NumberInputWithHookForm = () => {
             <NumberInput.Root
               disabled={field.disabled}
               name={field.name}
-              value={field.value}
+              value={field.value ?? null}
               onValueChange={({ value }) => {
                 field.onChange(value)
               }}

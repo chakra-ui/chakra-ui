@@ -2,7 +2,7 @@ import { defineSlotRecipe } from "../def"
 
 export const fieldsetSlotRecipe = defineSlotRecipe({
   className: "fieldset",
-  slots: ["root", "errorText", "helperText", "legend", "content"],
+  slots: ["root", "legend", "helperText", "errorText", "content"],
   base: {
     root: {
       display: "flex",

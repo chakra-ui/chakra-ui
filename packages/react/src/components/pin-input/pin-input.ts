@@ -78,7 +78,7 @@ export interface PinInputInputProps
 export const PinInputInput = withContext<HTMLInputElement, PinInputInputProps>(
   ArkPinInput.Input,
   "input",
-  { forwardAsChild: true },
+  { forwardAsChild: true, defaultProps: { placeholder: "○" } },
 )
 
 ////////////////////////////////////////////////////////////////////////////////////

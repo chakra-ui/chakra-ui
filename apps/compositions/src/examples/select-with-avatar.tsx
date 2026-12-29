@@ -46,16 +46,22 @@ export const SelectWithAvatar = () => {
       </Select.Control>
       <Select.Positioner>
         <Select.Content>
-          {members.items.map((item) => (
-            <Select.Item item={item} key={item.id} justifyContent="flex-start">
-              <Avatar.Root shape="rounded" size="2xs">
-                <Avatar.Image src={item.avatar} alt={item.name} />
-                <Avatar.Fallback name={item.name} />
-              </Avatar.Root>
-              {item.name}
-              <Select.ItemIndicator />
-            </Select.Item>
-          ))}
+          <Select.List>
+            {members.items.map((item) => (
+              <Select.Item
+                item={item}
+                key={item.id}
+                justifyContent="flex-start"
+              >
+                <Avatar.Root shape="rounded" size="2xs">
+                  <Avatar.Image src={item.avatar} alt={item.name} />
+                  <Avatar.Fallback name={item.name} />
+                </Avatar.Root>
+                {item.name}
+                <Select.ItemIndicator />
+              </Select.Item>
+            ))}
+          </Select.List>
         </Select.Content>
       </Select.Positioner>
     </Select.Root>
