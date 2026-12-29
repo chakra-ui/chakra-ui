@@ -246,7 +246,7 @@ export const FileUploadItems = (props: FileUploadItemsProps) => {
       {(file) => (
         <FileUploadItem
           file={file}
-          key={`${file.name}-${file.size}-${file.type}`}
+          key={`${file.name}-${file.size}-${file.type}-${file.lastModified}`}
           {...rest}
         >
           <FileUploadItemPreview />
