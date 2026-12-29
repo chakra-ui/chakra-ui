@@ -81,8 +81,8 @@ describe("v4/values", () => {
     ['<Combobox.Root inputBehavior="none" />', "<Combobox.Root />"],
     ["<Marquee.Root paused />", "<Marquee.Root playing={false} />"],
     [
-      "<Marquee.Root paused={a || b} />",
-      "<Marquee.Root playing={!(a || b)} />",
+      "<Marquee.Root paused={count > 1} />",
+      "<Marquee.Root playing={!(count > 1)} />",
     ],
     [
       "<Toggle.Root onPressedChange={setPressed} />",
@@ -115,6 +115,7 @@ describe("v4/values", () => {
     "<NumberInput.Root defaultValue='5' formatOptions={options} />",
     '<Combobox.Root inputBehavior="autocomplete" />',
     "<Marquee.Root onPauseChange={onPause} />",
+    "<Marquee.Root paused={a || b} />",
     "<NumberInput.Root onValueChange={(e) => save(e.value)} />",
     '<NumberInput.Root value={String(params.get("qty"))} />',
     "<Slider.Root aria-label={labels} />",
@@ -133,5 +134,23 @@ describe("v4/values", () => {
   ])("leaves %s alone", async (source) => {
     expect(getWarnings(source)).toEqual([])
     expect((await run(source)).replaceAll("'", '"')).toBe(source)
+  })
+
+  test("keeps an optional paused uncontrolled", async () => {
+    expect(await run("<Marquee.Root paused={props.paused} />")).toContain(
+      "playing={props.paused === undefined ? undefined : !props.paused}",
+    )
+  })
+
+  test("inverts paused from boolean state", async () => {
+    const output = await applyTransform(
+      transform,
+      `import { Marquee } from "@chakra-ui/react"
+const App = () => {
+  const [paused, setPaused] = useState(false)
+  return <Marquee.Root paused={paused} />
+}`,
+    )
+    expect(output).toContain("<Marquee.Root playing={!paused} />")
   })
 })

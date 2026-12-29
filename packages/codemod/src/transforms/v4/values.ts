@@ -26,6 +26,24 @@ function invert(node: Node | undefined) {
   return isSimple ? `!${text}` : `!(${text})`
 }
 
+/** Whether it can't be `undefined`, which leaves a prop uncontrolled. */
+function isBoolean(node: Node | undefined): boolean {
+  if (isTrue(node) || Node.isFalseLiteral(node)) return true
+  if (Node.isPrefixUnaryExpression(node)) return node.getText().startsWith("!")
+  if (Node.isBinaryExpression(node))
+    return /^([<>]=?|[!=]==?)$/.test(node.getOperatorToken().getText())
+  if (!Node.isIdentifier(node)) return false
+  return node.getDefinitionNodes().some((definition) =>
+    /^useState(<boolean>)?\((true|false)\)$/.test(
+      definition
+        .getFirstAncestorByKind(SyntaxKind.VariableDeclaration)
+        ?.getInitializer()
+        ?.getText()
+        .replace(/^React\./, "") ?? "",
+    ),
+  )
+}
+
 /** v3 read `"5"` as 5% when the format is a percentage. */
 function getScale(formatOptions: Prop | undefined) {
   if (!formatOptions) return 1
@@ -173,7 +191,13 @@ const PROPS: Record<string, Record<string, Migrate>> = {
     },
   },
   Marquee: {
-    paused: ({ value, set }) => set("playing", invert(value)),
+    paused: ({ value, set, warn }) => {
+      if (isBoolean(value)) return set("playing", invert(value))
+      const text = value!.getText()
+      if (Node.isIdentifier(value) || Node.isPropertyAccessExpression(value))
+        return set("playing", `${text} === undefined ? undefined : !${text}`)
+      warn("`paused` was replaced by `playing`.", "Pass the opposite value.")
+    },
     defaultPaused: ({ value, set }) => set("defaultPlaying", invert(value)),
     onPauseChange: removed(
       "`onPauseChange` was removed.",
