@@ -1,5 +1,5 @@
 import { Node, SyntaxKind } from "ts-morph"
-import type { JsxElement, SourceFile } from "ts-morph"
+import type { JsxElement, JsxSelfClosingElement, SourceFile } from "ts-morph"
 import type { Transform } from "../../transform"
 
 const COMPONENTS = ["Menu", "Select", "Combobox", "Listbox"]
@@ -43,6 +43,32 @@ function isOutside(node: Node) {
   )
 }
 
+/** Whether it's the props of a component, or the rest of them with `children`. */
+function holdsChildren(node: Node | undefined): boolean {
+  if (!Node.isIdentifier(node)) return false
+  return node.getDefinitionNodes().some((definition) => {
+    if (Node.isParameterDeclaration(definition)) return true
+    if (!Node.isBindingElement(definition) || !definition.getDotDotDotToken())
+      return false
+    const pattern = definition.getParentOrThrow()
+    if (!Node.isObjectBindingPattern(pattern)) return false
+    const takesChildren = pattern
+      .getElements()
+      .some(
+        (el) =>
+          (el.getPropertyNameNode() ?? el.getNameNode()).getText() ===
+          "children",
+      )
+    if (takesChildren) return false
+    const owner = pattern.getParent()
+    return (
+      Node.isParameterDeclaration(owner) ||
+      (Node.isVariableDeclaration(owner) &&
+        holdsChildren(owner.getInitializer()))
+    )
+  })
+}
+
 const transform: Transform = (sourceFile, ctx) => {
   const { parts, flat } = getComponents(sourceFile)
 
@@ -55,7 +81,7 @@ const transform: Transform = (sourceFile, ctx) => {
     })
   }
 
-  const getNamespace = (el: JsxElement) => {
+  const getNamespace = (el: JsxElement | JsxSelfClosingElement) => {
     const [namespace, part, ...rest] = getTag(el).split(".")
     if (part !== "Content" || rest.length > 0 || !parts.has(namespace)) return
     return namespace
@@ -77,6 +103,53 @@ const transform: Transform = (sourceFile, ctx) => {
           ) === el,
       )
   }
+
+  /** Wrappers such as `<Select.Content {...rest} />` get their items from a spread. */
+  const migrateWrapper = (content: JsxElement | JsxSelfClosingElement) => {
+    if (!getNamespace(content)) return
+    const element = Node.isJsxElement(content)
+      ? content.getOpeningElement()
+      : content
+    const spreads = element
+      .getAttributes()
+      .filter(Node.isJsxSpreadAttribute)
+      .map((spread) => spread.getExpression())
+    const children = element.getAttribute("children")
+    if (spreads.length === 0 && !children) return
+
+    const tag = getTag(content)
+    const listTag = tag.replace(/Content$/, "List")
+    if (
+      spreads.length !== 1 ||
+      !holdsChildren(spreads[0]) ||
+      children ||
+      element.getAttribute("asChild")
+    )
+      return ctx.report({
+        level: "warn",
+        line: content.getStartLineNumber(),
+        message: `\`${tag}\` now needs its items inside \`${listTag}\`.`,
+        action: `Render the children inside \`${listTag}\`.`,
+      })
+
+    // Keeps a line break before the end, which may close a comment.
+    const text = element.getText().replace(/[ \t]*\/?>$/, "")
+    content.replaceWithText(
+      `${text}><${listTag}>{${spreads[0].getText()}.children}</${listTag}></${tag}>`,
+    )
+  }
+
+  const wrappers = [
+    ...sourceFile.getDescendantsOfKind(SyntaxKind.JsxSelfClosingElement),
+    ...sourceFile
+      .getDescendantsOfKind(SyntaxKind.JsxElement)
+      .filter((el) =>
+        el
+          .getJsxChildren()
+          .every((child) => Node.isJsxText(child) && !child.getText().trim()),
+      ),
+  ]
+  for (const node of wrappers) if (!node.wasForgotten()) migrateWrapper(node)
 
   const skipped = new Set<number>()
 
