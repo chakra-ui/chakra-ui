@@ -244,7 +244,11 @@ export const FileUploadItems = (props: FileUploadItemsProps) => {
   return (
     <For each={acceptedFiles}>
       {(file) => (
-        <FileUploadItem file={file} key={file.name} {...rest}>
+        <FileUploadItem
+          file={file}
+          key={`${file.name}-${file.size}-${file.type}-${file.lastModified}`}
+          {...rest}
+        >
           <FileUploadItemPreview />
           {showSize ? (
             <FileUploadItemContent>
