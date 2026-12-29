@@ -172,8 +172,6 @@ export function useAsyncList<T, C = string>(
           setPending(false)
         },
       )
-
-      return controller
     },
     [loadRef, stateRef],
   )
@@ -181,8 +179,8 @@ export function useAsyncList<T, C = string>(
   const enabled = !!load
 
   useEffect(() => {
-    const controller = start({ cursor: undefined, append: false })
-    return () => controller?.abort()
+    start({ cursor: undefined, append: false })
+    return () => controllerRef.current?.abort()
   }, [filterText, attempt, depsKey, enabled, start])
 
   const loadMore = useCallback(() => {
