@@ -35,6 +35,7 @@ export const FileUploadExplorerDemo = () => {
 
       <FileUpload.Root
         accept="image/*"
+        multiple
         maxFiles={3}
         defaultAcceptedFiles={[createFile("uzumaki_naruto.svg", "#f97316")]}
       >

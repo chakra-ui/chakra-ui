@@ -72,7 +72,7 @@ export const TourWithStepTypes = () => {
         </Button>
       </Card.Header>
       <Card.Body>
-        <FileUpload.Root alignItems="stretch" maxFiles={5}>
+        <FileUpload.Root alignItems="stretch" multiple maxFiles={5}>
           <FileUpload.HiddenInput />
           <FileUpload.Dropzone>
             <Icon size="md" color="fg.muted">

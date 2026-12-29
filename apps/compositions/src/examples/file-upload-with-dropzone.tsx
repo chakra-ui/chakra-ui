@@ -3,7 +3,7 @@ import { LuUpload } from "react-icons/lu"
 
 export const FileUploadWithDropzone = () => {
   return (
-    <FileUpload.Root maxW="xl" alignItems="stretch" maxFiles={10}>
+    <FileUpload.Root maxW="xl" alignItems="stretch" multiple maxFiles={10}>
       <FileUpload.HiddenInput />
       <FileUpload.Dropzone>
         <Icon size="md" color="fg.muted">

@@ -3,7 +3,7 @@ import { HiUpload } from "react-icons/hi"
 
 export const FileUploadMultiple = () => {
   return (
-    <FileUpload.Root maxFiles={5}>
+    <FileUpload.Root multiple maxFiles={5}>
       <FileUpload.HiddenInput />
       <FileUpload.Trigger asChild>
         <Button variant="outline" size="sm">
