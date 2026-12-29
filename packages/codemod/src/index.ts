@@ -2,7 +2,7 @@ import { Command } from "commander"
 import { createRequire } from "node:module"
 import color from "picocolors"
 import { runTransform } from "../src/run-transform"
-import { transforms, upgradeTransforms } from "../src/transforms"
+import { transforms, upgradeTransforms, v4Transforms } from "../src/transforms"
 import { upgrade } from "../src/upgrade"
 
 process.setMaxListeners(Infinity)
@@ -26,6 +26,7 @@ export async function run() {
     .option("--verbose", "Show detailed output during upgrade")
     .option("--dry", "Do a dry-run without making changes")
     .option("--dry-run", "Alias for --dry")
+    .option("--from <version>", "The Chakra UI version you are upgrading from")
     .option("--transform <names...>", "Run only the named transforms")
     .option(
       "--cross-file",
@@ -41,7 +42,7 @@ export async function run() {
     .command("list")
     .description("List the available transforms")
     .action(() => {
-      for (const name of upgradeTransforms) {
+      for (const name of [...upgradeTransforms, ...v4Transforms]) {
         const info = transforms[name]
         console.log(
           `${color.cyan(name)}  ${color.dim(info?.description ?? "")}`,

@@ -33,7 +33,7 @@ function toTitle(input: string) {
  */
 export const transforms: Record<string, TransformInfo> = {}
 
-for (const dir of TRANSFORM_DIRS) {
+for (const dir of [...TRANSFORM_DIRS, "v4"]) {
   const fullDir = path.join(TRANSFORM_ROOT, dir)
 
   if (!fs.existsSync(fullDir)) {
@@ -46,10 +46,11 @@ for (const dir of TRANSFORM_DIRS) {
     .filter((file) => file.endsWith(".js") || file.endsWith(".ts"))
 
   for (const file of files) {
-    const name = file.replace(/\.(js|ts)$/, "")
+    const baseName = file.replace(/\.(js|ts)$/, "")
+    const name = dir === "v4" ? `v4/${baseName}` : baseName
     const transformPath = path.join(fullDir, file)
 
-    const title = toTitle(name)
+    const title = toTitle(baseName)
     const hasMultiple = name.includes("_")
 
     transforms[name] = {
@@ -63,7 +64,12 @@ for (const dir of TRANSFORM_DIRS) {
   }
 }
 
+export const v4Transforms = Object.keys(transforms).filter((name) =>
+  name.startsWith("v4/"),
+)
+
 export const upgradeTransforms = Object.entries(transforms)
+  .filter(([name]) => !v4Transforms.includes(name))
   .map(([name, info]) => ({ name, info }))
   .sort((a, b) => {
     const getDirIndex = (info: TransformInfo) => {

@@ -14,6 +14,8 @@ interface RunTransformOptions {
   upgrade?: boolean
   crossFile?: boolean
   ignorePattern?: string[]
+  /** Reuse the files of an earlier transform, so a dry run builds on its output. */
+  project?: Project
 }
 
 export interface ReExportLocation {
@@ -56,6 +58,24 @@ async function formatSource(filePath: string, source: string): Promise<string> {
   }
 }
 
+export function createProject(targetPath: string): Project {
+  const project = new Project({
+    skipAddingFilesFromTsConfig: true,
+    compilerOptions: { allowJs: true },
+  })
+  if (fs.statSync(targetPath).isDirectory()) {
+    project.addSourceFilesAtPaths([
+      path.join(targetPath, "**/*.{ts,tsx,js,jsx}"),
+      ...DEFAULT_IGNORE.map(
+        (dir) => `!${path.join(targetPath, "**", dir, "**")}`,
+      ),
+    ])
+  } else {
+    project.addSourceFileAtPath(targetPath)
+  }
+  return project
+}
+
 async function loadTransform(transformPath: string): Promise<Transform> {
   const mod = await import(transformPath)
   return mod.default as Transform
@@ -90,17 +110,10 @@ export async function runTransform(
     s.start(`Running codemod: ${transformName}`)
   }
 
-  const project = new Project({
-    skipAddingFilesFromTsConfig: true,
-    compilerOptions: { allowJs: true },
-  })
-
-  const stat = fs.statSync(targetPath)
-  if (stat.isDirectory()) {
-    project.addSourceFilesAtPaths(path.join(targetPath, "**/*.{ts,tsx,js,jsx}"))
-  } else {
-    project.addSourceFileAtPath(targetPath)
-  }
+  const project = options.project ?? createProject(targetPath)
+  const before = new Map(
+    project.getSourceFiles().map((sf) => [sf, sf.getFullText()]),
+  )
 
   const errorFiles: string[] = []
   const diagnostics: Diagnostic[] = []
@@ -136,7 +149,11 @@ export async function runTransform(
   const errorSet = new Set(errorFiles)
   const changed = project
     .getSourceFiles()
-    .filter((sf) => !sf.isSaved() && !isIgnored(sf.getFilePath(), ignore))
+    .filter(
+      (sf) =>
+        sf.getFullText() !== before.get(sf) &&
+        !isIgnored(sf.getFilePath(), ignore),
+    )
     .map((sf) => path.relative(process.cwd(), sf.getFilePath()))
     .filter((rel) => !errorSet.has(rel))
 

@@ -5,20 +5,28 @@ import { type Agent, resolveCommand } from "package-manager-detector"
 import path from "path"
 import picocolors from "picocolors"
 import semver from "semver"
-import { runTransform } from "./run-transform.js"
+import { createProject, runTransform } from "./run-transform.js"
 import type { ReExportLocation } from "./run-transform.js"
 import type { Diagnostic } from "./transform.js"
-import { transforms, upgradeTransforms } from "./transforms.js"
+import { transforms } from "./transforms.js"
 import { getProjectInfo } from "./utils/get-project-info.js"
 import { isGitClean } from "./utils/git.js"
 import { isPackageUsed } from "./utils/is-package-used.js"
 import { getAgent } from "./utils/package-manager.js"
+import {
+  type UpgradePath,
+  findUpgradePath,
+  getMajor,
+  getTransforms,
+  upgradePaths,
+} from "./versions.js"
 
 interface UpgradeOptions {
   dry?: boolean
   dryRun?: boolean
   failOnWarn?: boolean
   transform?: string[]
+  from?: string
   crossFile?: boolean
 }
 
@@ -44,11 +52,14 @@ export async function upgrade(
     return false
   })
 
-  if (revision === "latest") {
-    revision = "^3.0.0"
-  }
-
   p.intro(picocolors.bgCyan(picocolors.black(" ✨ Chakra UI ")))
+
+  const upgradePath = await getUpgradePath(revision, options.from)
+  if (!upgradePath) return abort()
+
+  if (revision === "latest") {
+    revision = `^${upgradePath.to}.0.0`
+  }
 
   section("Preflight Checks")
 
@@ -145,12 +156,15 @@ export async function upgrade(
     p.log.info("[dry-run] Skipping package installation/removal")
   }
 
-  section("Component Snippets")
+  const isFromV2 = upgradePath.from === 2
+  if (isFromV2) section("Component Snippets")
 
-  const installSnippets = await p.confirm({
-    message: "Install Chakra component snippets?",
-    initialValue: true,
-  })
+  const installSnippets =
+    isFromV2 &&
+    (await p.confirm({
+      message: "Install Chakra component snippets?",
+      initialValue: true,
+    }))
 
   if (p.isCancel(installSnippets)) {
     return abort()
@@ -203,11 +217,11 @@ export async function upgrade(
     }
 
     if (preset === "full") {
-      transformsToRun = upgradeTransforms
+      transformsToRun = getTransforms(upgradePath)
     } else {
       const customSelection = await p.multiselect({
         message: "Choose the transforms to run:",
-        options: Object.keys(transforms).map((name, i) => ({
+        options: getTransforms(upgradePath).map((name, i) => ({
           label: `${(i + 1).toString().padStart(2, "0")}-${name}`,
           value: name,
         })),
@@ -231,6 +245,8 @@ export async function upgrade(
 
     const { componentsDir } = getProjectInfo(process.cwd())
 
+    const project = dry ? createProject(process.cwd()) : undefined
+
     const byFile = new Map<string, Set<string>>()
     const errorsByFile = new Map<string, Set<string>>()
     const diagnostics: Diagnostic[] = []
@@ -250,6 +266,7 @@ export async function upgrade(
           upgrade: true,
           crossFile,
           ignorePattern: ["node_modules", componentsDir],
+          project,
         })
         res.files.forEach((f) => add(byFile, f, name))
         res.errorFiles.forEach((f) => add(errorsByFile, f, name))
@@ -292,6 +309,38 @@ export async function upgrade(
       ),
     )
   }
+}
+
+async function getUpgradePath(
+  revision: string,
+  from?: string,
+): Promise<UpgradePath | undefined> {
+  const installed = getMajor(from ?? getInstalledRange())
+  const target = revision === "latest" ? undefined : getMajor(revision)
+
+  const known = findUpgradePath(installed, target)
+  if (known) return known
+
+  const answer = await p.select({
+    message: "Which upgrade do you want to run?",
+    initialValue:
+      upgradePaths.find((path) => path.from === installed) ?? upgradePaths[0],
+    options: upgradePaths.map((path) => ({
+      value: path,
+      label: `v${path.from} to v${path.to}`,
+      hint:
+        path.to - path.from > 1
+          ? "runs each version's codemods in order"
+          : undefined,
+    })),
+  })
+  return p.isCancel(answer) ? undefined : answer
+}
+
+function getInstalledRange(): string | undefined {
+  if (!fs.existsSync("package.json")) return
+  const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"))
+  return { ...pkg.devDependencies, ...pkg.dependencies }["@chakra-ui/react"]
 }
 
 async function runResolved(
@@ -344,7 +393,7 @@ function humanize(name: string): string {
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join("")
   }
-  return name.replace(/-/g, " ")
+  return name.replace(/[-/]/g, " ")
 }
 
 function labelsFor(names: Set<string>): string {
