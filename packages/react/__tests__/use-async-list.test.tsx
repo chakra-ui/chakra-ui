@@ -49,6 +49,26 @@ describe("useAsyncList", () => {
     expect(result.current.loading).toBe(false)
   })
 
+  test("should cancel the next page when unmounted", async () => {
+    const { load, signals } = createLoader()
+    const { result, unmount } = renderHook(() =>
+      useAsyncList({
+        load: (details) =>
+          details.cursor
+            ? load(details)
+            : Promise.resolve({ items: ["Apple"], cursor: "2" }),
+      }),
+    )
+
+    await act(async () => {})
+    act(() => result.current.loadMore())
+    expect(signals[0].aborted).toBe(false)
+
+    unmount()
+
+    expect(signals[0].aborted).toBe(true)
+  })
+
   test("should cancel the request when load is removed for the same text", async () => {
     const signals: AbortSignal[] = []
     let resolve!: (items: string[]) => void
