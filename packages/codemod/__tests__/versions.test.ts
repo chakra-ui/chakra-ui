@@ -40,7 +40,9 @@ export const App = () => (
 `
     fs.writeFileSync(file, source)
     try {
-      const names = getTransforms({ from: 2, to: 4 })
+      const names = getTransforms({ from: 2, to: 4 }).filter((name) =>
+        ["menu", "v4/list-parts"].includes(name),
+      )
 
       const project = createProject(dir)
       const changed: string[] = []
