@@ -4,7 +4,7 @@ export const NumberInputWithFormatOptions = () => {
   return (
     <Stack gap="5" maxW="200px">
       <NumberInput.Root
-        defaultValue="5"
+        defaultValue={0.05}
         step={0.01}
         formatOptions={{
           style: "percent",
@@ -15,7 +15,7 @@ export const NumberInputWithFormatOptions = () => {
       </NumberInput.Root>
 
       <NumberInput.Root
-        defaultValue="45"
+        defaultValue={45}
         formatOptions={{
           style: "currency",
           currency: "EUR",
@@ -28,7 +28,7 @@ export const NumberInputWithFormatOptions = () => {
       </NumberInput.Root>
 
       <NumberInput.Root
-        defaultValue="4"
+        defaultValue={4}
         formatOptions={{
           style: "unit",
           unit: "inch",

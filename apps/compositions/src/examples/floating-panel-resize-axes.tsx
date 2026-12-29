@@ -41,7 +41,7 @@ export const FloatingPanelResizeAxes = () => {
                 Only the south, east, and southeast handles are enabled.
               </Text>
             </FloatingPanel.Body>
-            <FloatingPanel.ResizeTriggers axes={["s", "e", "se"]} />
+            <FloatingPanel.ResizeTriggers placements={["s", "e", "se"]} />
           </FloatingPanel.Content>
         </FloatingPanel.Positioner>
       </Portal>

@@ -42,8 +42,8 @@ Each `NavigationMenu.Item` needs a unique `value` and holds either a trigger
 with content, or a link.
 
 The viewport's size comes from Zag as `--viewport-width` and
-`--viewport-height`. Its offset comes from Zag too, as `--viewport-x` in a
-horizontal menu and `--viewport-y` in a vertical one.
+`--viewport-height`. Use `align` on the `ViewportPositioner` to line it up with
+the trigger. In RTL, `start` is the right edge.
 
 ## Examples
 

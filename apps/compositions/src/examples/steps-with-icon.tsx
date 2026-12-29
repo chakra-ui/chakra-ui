@@ -3,10 +3,10 @@ import { LuCalendar, LuCheck, LuUser, LuWallet } from "react-icons/lu"
 
 export const StepsWithIcon = () => {
   return (
-    <Steps.Root defaultStep={1} count={steps.length} size="sm">
+    <Steps.Root defaultValue="step-2" items={steps} size="sm">
       <Steps.List>
-        {steps.map((step, index) => (
-          <Steps.Item key={index} index={index}>
+        {steps.map((step) => (
+          <Steps.Item key={step.value} value={step.value}>
             <Steps.Indicator>
               <Steps.Status incomplete={step.icon} complete={<LuCheck />} />
             </Steps.Indicator>
@@ -15,8 +15,8 @@ export const StepsWithIcon = () => {
         ))}
       </Steps.List>
 
-      {steps.map((step, index) => (
-        <Steps.Content key={index} index={index}>
+      {steps.map((step) => (
+        <Steps.Content key={step.value} value={step.value}>
           {step.description}
         </Steps.Content>
       ))}
@@ -36,14 +36,18 @@ export const StepsWithIcon = () => {
 
 const steps = [
   {
+    value: "step-1",
+    completed: true,
     icon: <LuUser />,
     description: "Contact Details",
   },
   {
+    value: "step-2",
     icon: <LuWallet />,
     description: "Payment",
   },
   {
+    value: "step-3",
     icon: <LuCalendar />,
     description: "Book an Appointment",
   },

@@ -83,7 +83,7 @@ export const MenuItemGroup = React.forwardRef<
   )
 })
 
-export interface MenuTriggerItemProps extends ChakraMenu.ItemProps {
+export interface MenuTriggerItemProps extends ChakraMenu.TriggerItemProps {
   startIcon?: React.ReactNode
 }
 

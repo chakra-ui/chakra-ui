@@ -5,6 +5,7 @@ export const accordionSlotRecipe = defineSlotRecipe({
   slots: [
     "root",
     "item",
+    "itemHeader",
     "itemTrigger",
     "itemContent",
     "itemIndicator",

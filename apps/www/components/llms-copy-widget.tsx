@@ -85,21 +85,23 @@ const ActionMenu = (props: IconButtonProps & { data: Docs }) => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content minW="200px">
-            {items.map((item) => (
-              <Menu.Item
-                value={item.label}
-                cursor="pointer"
-                textDecoration="underline"
-                textDecorationColor="border"
-                textUnderlineOffset="4px"
-                asChild
-                key={item.label}
-              >
-                <NextLink href={item.href}>
-                  <item.icon width="1em" height="1em" /> {item.label}
-                </NextLink>
-              </Menu.Item>
-            ))}
+            <Menu.List>
+              {items.map((item) => (
+                <Menu.Item
+                  value={item.label}
+                  cursor="pointer"
+                  textDecoration="underline"
+                  textDecorationColor="border"
+                  textUnderlineOffset="4px"
+                  asChild
+                  key={item.label}
+                >
+                  <NextLink href={item.href}>
+                    <item.icon width="1em" height="1em" /> {item.label}
+                  </NextLink>
+                </Menu.Item>
+              ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

@@ -2,15 +2,15 @@ import { defineSlotRecipe } from "../def"
 
 export const editableSlotRecipe = defineSlotRecipe({
   slots: [
-    "root",
-    "area",
-    "label",
     "preview",
     "input",
+    "root",
+    "label",
+    "area",
+    "control",
     "editTrigger",
     "submitTrigger",
     "cancelTrigger",
-    "control",
     "textarea",
   ],
   className: "editable",

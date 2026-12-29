@@ -7,17 +7,19 @@ export const ListboxWithDescription = () => {
     <Listbox.Root collection={frameworks} maxW="400px">
       <Listbox.Label>Select framework</Listbox.Label>
       <Listbox.Content>
-        {frameworks.items.map((framework) => (
-          <Listbox.Item item={framework} key={framework.value}>
-            <Box flex="1">
-              <Listbox.ItemText>{framework.label}</Listbox.ItemText>
-              <Text fontSize="xs" color="fg.muted" mt="1">
-                {framework.description}
-              </Text>
-            </Box>
-            <Listbox.ItemIndicator />
-          </Listbox.Item>
-        ))}
+        <Listbox.List>
+          {frameworks.items.map((framework) => (
+            <Listbox.Item item={framework} key={framework.value}>
+              <Box flex="1">
+                <Listbox.ItemText>{framework.label}</Listbox.ItemText>
+                <Text fontSize="xs" color="fg.muted" mt="1">
+                  {framework.description}
+                </Text>
+              </Box>
+              <Listbox.ItemIndicator />
+            </Listbox.Item>
+          ))}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

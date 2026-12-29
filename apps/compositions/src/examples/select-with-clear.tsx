@@ -24,12 +24,14 @@ export const SelectWithClear = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content>
-            {animeMovies.items.map((anime) => (
-              <Select.Item item={anime} key={anime.value}>
-                {anime.label}
-                <Select.ItemIndicator />
-              </Select.Item>
-            ))}
+            <Select.List>
+              {animeMovies.items.map((anime) => (
+                <Select.Item item={anime} key={anime.value}>
+                  {anime.label}
+                  <Select.ItemIndicator />
+                </Select.Item>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

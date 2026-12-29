@@ -8,6 +8,8 @@ export const selectSlotRecipe = defineSlotRecipe({
     "trigger",
     "indicator",
     "clearTrigger",
+    "input",
+    "empty",
     "item",
     "itemText",
     "itemIndicator",
@@ -18,6 +20,8 @@ export const selectSlotRecipe = defineSlotRecipe({
     "root",
     "control",
     "valueText",
+    "scrollArrow",
+    "status",
     "indicatorGroup",
   ],
   base: {
@@ -79,7 +83,7 @@ export const selectSlotRecipe = defineSlotRecipe({
       borderRadius: "l2",
       outline: 0,
       maxH: "96",
-      overflowY: "auto",
+      overflow: "hidden",
       boxShadow: "md",
       _open: {
         animationStyle: "slide-fade-in",
@@ -89,6 +93,12 @@ export const selectSlotRecipe = defineSlotRecipe({
         animationStyle: "slide-fade-out",
         animationDuration: "fastest",
       },
+    },
+    list: {
+      display: "flex",
+      flexDirection: "column",
+      overflowY: "auto",
+      outline: 0,
     },
     item: {
       position: "relative",
@@ -183,9 +193,12 @@ export const selectSlotRecipe = defineSlotRecipe({
           "--select-trigger-padding-x": "spacing.2",
         },
         content: {
-          p: "1",
-          gap: "1",
           textStyle: "xs",
+        },
+        list: {
+          p: "1",
+          scrollPadding: "1",
+          gap: "1",
         },
         trigger: {
           textStyle: "xs",
@@ -212,8 +225,11 @@ export const selectSlotRecipe = defineSlotRecipe({
           "--select-trigger-padding-x": "spacing.2.5",
         },
         content: {
-          p: "1",
           textStyle: "sm",
+        },
+        list: {
+          p: "1",
+          scrollPadding: "1",
         },
         trigger: {
           textStyle: "sm",
@@ -243,8 +259,11 @@ export const selectSlotRecipe = defineSlotRecipe({
           "--select-trigger-padding-x": "spacing.3",
         },
         content: {
-          p: "1",
           textStyle: "sm",
+        },
+        list: {
+          p: "1",
+          scrollPadding: "1",
         },
         itemGroup: {
           mt: "1.5",
@@ -279,8 +298,11 @@ export const selectSlotRecipe = defineSlotRecipe({
           "--select-trigger-padding-x": "spacing.4",
         },
         content: {
-          p: "1.5",
           textStyle: "md",
+        },
+        list: {
+          p: "1.5",
+          scrollPadding: "1.5",
         },
         itemGroup: {
           mt: "2",

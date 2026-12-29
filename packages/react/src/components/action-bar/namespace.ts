@@ -22,7 +22,6 @@ export type {
 } from "./action-bar"
 
 export type {
-  PopoverInteractOutsideEvent as InteractOutsideEvent,
-  PopoverFocusOutsideEvent as FocusOutsideEvent,
-  PopoverPointerDownOutsideEvent as PointerDownOutsideEvent,
+  PopoverDismissDetails as DismissDetails,
+  PopoverDismissable as Dismissable,
 } from "@ark-ui/react/popover"

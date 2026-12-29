@@ -40,21 +40,25 @@ export const ComboboxWithCreateable = () => {
       <Portal>
         <Combobox.Positioner>
           <Combobox.Content>
-            {combobox.collection.items.map((item) => (
-              <Combobox.Item key={item.value} item={item}>
-                {isNewItemValue(item.value) ? (
-                  <Combobox.ItemText>
-                    {`+ Create "${item.label}"`}
-                  </Combobox.ItemText>
-                ) : (
-                  <HStack justify="space-between" flex="1">
-                    <Combobox.ItemText flex="0">{item.label}</Combobox.ItemText>
-                    {item.isNew && <Span textStyle="xs">NEW</Span>}
-                  </HStack>
-                )}
-                <Combobox.ItemIndicator />
-              </Combobox.Item>
-            ))}
+            <Combobox.List>
+              {combobox.collection.items.map((item) => (
+                <Combobox.Item key={item.value} item={item}>
+                  {isNewItemValue(item.value) ? (
+                    <Combobox.ItemText>
+                      {`+ Create "${item.label}"`}
+                    </Combobox.ItemText>
+                  ) : (
+                    <HStack justify="space-between" flex="1">
+                      <Combobox.ItemText flex="0">
+                        {item.label}
+                      </Combobox.ItemText>
+                      {item.isNew && <Span textStyle="xs">NEW</Span>}
+                    </HStack>
+                  )}
+                  <Combobox.ItemIndicator />
+                </Combobox.Item>
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

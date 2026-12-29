@@ -25,22 +25,23 @@ const TreeNodeContextMenu = (props: TreeNodeContextMenuProps) => {
   const treeStyles = useTreeViewStyles()
   const nodeState = useTreeViewNodeContext()
 
-  const attrs = nodeState.isBranch
-    ? treeView.getBranchControlProps({ node, indexPath: nodeState.indexPath })
-    : treeView.getItemProps({ node, indexPath: nodeState.indexPath })
-
-  const styles = nodeState.isBranch ? treeStyles.branchControl : treeStyles.item
+  const attrs = treeView.getNodeProps({
+    node,
+    indexPath: nodeState.indexPath,
+  })
 
   return (
     <Menu.Root {...rest} ids={{ contextTrigger: getNodeId(uid, node.id) }}>
-      <Menu.ContextTrigger as="div" {...attrs} css={styles}>
-        {children}
+      <Menu.ContextTrigger as="div" {...attrs} css={treeStyles.node}>
+        <TreeView.Cell>{children}</TreeView.Cell>
       </Menu.ContextTrigger>
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            <Menu.Item value="rename">Rename</Menu.Item>
-            <Menu.Item value="delete">Delete</Menu.Item>
+            <Menu.List>
+              <Menu.Item value="rename">Rename</Menu.Item>
+              <Menu.Item value="delete">Delete</Menu.Item>
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>
@@ -60,18 +61,18 @@ export const TreeViewContextMenu = () => {
     >
       <TreeView.Label>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node
-          indentGuide={<TreeView.BranchIndentGuide />}
+        <TreeView.Nodes
+          indentGuide={<TreeView.IndentGuide />}
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
               <TreeNodeContextMenu uid={uid} node={node}>
                 <LuFolder />
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
+                <TreeView.NodeText>{node.name}</TreeView.NodeText>
               </TreeNodeContextMenu>
             ) : (
               <TreeNodeContextMenu uid={uid} node={node}>
                 <LuFile />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
+                <TreeView.NodeText>{node.name}</TreeView.NodeText>
               </TreeNodeContextMenu>
             )
           }

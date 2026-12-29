@@ -12,7 +12,7 @@ const items = [
 export const CarouselVariableSize = () => {
   return (
     <Carousel.Root
-      slideCount={items.length}
+      count={items.length}
       autoSize
       spacing="8px"
       maxW="xl"
@@ -32,7 +32,7 @@ export const CarouselVariableSize = () => {
         </Carousel.NextTrigger>
       </Carousel.Control>
 
-      <Carousel.ItemGroup>
+      <Carousel.Viewport>
         {items.map((item, index) => (
           <Carousel.Item
             key={item.id}
@@ -50,7 +50,7 @@ export const CarouselVariableSize = () => {
             </Center>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
     </Carousel.Root>
   )
 }

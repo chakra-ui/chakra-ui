@@ -42,7 +42,7 @@ export const SelectWithHookForm = () => {
                 name={field.name}
                 value={field.value}
                 onValueChange={({ value }) => field.onChange(value)}
-                onInteractOutside={() => field.onBlur()}
+                onOpenChange={({ open }) => !open && field.onBlur()}
                 collection={frameworks}
               >
                 <Select.HiddenSelect />
@@ -57,12 +57,14 @@ export const SelectWithHookForm = () => {
                 <Portal>
                   <Select.Positioner>
                     <Select.Content>
-                      {frameworks.items.map((framework) => (
-                        <Select.Item item={framework} key={framework.value}>
-                          {framework.label}
-                          <Select.ItemIndicator />
-                        </Select.Item>
-                      ))}
+                      <Select.List>
+                        {frameworks.items.map((framework) => (
+                          <Select.Item item={framework} key={framework.value}>
+                            {framework.label}
+                            <Select.ItemIndicator />
+                          </Select.Item>
+                        ))}
+                      </Select.List>
                     </Select.Content>
                   </Select.Positioner>
                 </Portal>

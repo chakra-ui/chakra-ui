@@ -44,7 +44,7 @@ export const MarqueeWithStore = () => {
         <Button hidden={marquee.paused} onClick={() => marquee.pause()}>
           <LuPause /> Pause
         </Button>
-        <Button hidden={!marquee.paused} onClick={() => marquee.resume()}>
+        <Button hidden={!marquee.paused} onClick={() => marquee.play()}>
           <LuPlay />
           Resume
         </Button>

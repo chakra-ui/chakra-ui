@@ -16,7 +16,7 @@ export const ProgressWithColors = () => {
 
           <Progress.Root
             width="120px"
-            defaultValue={40}
+            value={40}
             colorPalette={colorPalette}
             variant="outline"
           >
@@ -26,7 +26,7 @@ export const ProgressWithColors = () => {
           </Progress.Root>
           <Progress.Root
             width="120px"
-            defaultValue={40}
+            value={40}
             colorPalette={colorPalette}
             variant="subtle"
           >

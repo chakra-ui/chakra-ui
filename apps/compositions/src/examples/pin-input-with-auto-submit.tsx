@@ -14,7 +14,11 @@ export const PinInputWithAutoSubmit = () => {
       }}
     >
       <Stack gap="3">
-        <PinInput.Root autoSubmit onValueChange={() => setSubmitted(false)}>
+        <PinInput.Root
+          count={4}
+          autoSubmit
+          onValueChange={() => setSubmitted(false)}
+        >
           <PinInput.HiddenInput name="pin" />
           <PinInput.Control>
             <PinInput.Input index={0} />

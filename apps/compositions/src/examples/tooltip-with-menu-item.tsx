@@ -12,12 +12,14 @@ export const TooltipWithMenuItem = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            <MenuItem value="new-txt" title="This is the tooltip content">
-              Open tooltip
-            </MenuItem>
-            <MenuItem value="new-file">New File...</MenuItem>
-            <MenuItem value="new-win">New Window</MenuItem>
-            <MenuItem value="export">Export</MenuItem>
+            <Menu.List>
+              <MenuItem value="new-txt" title="This is the tooltip content">
+                Open tooltip
+              </MenuItem>
+              <MenuItem value="new-file">New File...</MenuItem>
+              <MenuItem value="new-win">New Window</MenuItem>
+              <MenuItem value="export">Export</MenuItem>
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

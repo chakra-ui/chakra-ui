@@ -115,7 +115,6 @@ export const RatingGroupItemIndicator = forwardRef<
       {...rest}
       data-highlighted={itemState.highlighted ? "" : undefined}
       data-checked={itemState.checked ? "" : undefined}
-      data-half={itemState.half ? "" : undefined}
       css={[styles.itemIndicator, props.css]}
       ref={ref}
     >

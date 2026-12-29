@@ -7,25 +7,29 @@ export const TreeViewWithLinks = () => {
   return (
     <TreeView.Root collection={collection} maxW="2xs">
       <TreeView.Tree>
-        <TreeView.Node
+        <TreeView.Nodes
           render={({ node, nodeState }) =>
             nodeState.isBranch ? (
-              <TreeView.BranchControl>
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-                <TreeView.BranchIndicator>
-                  <LuChevronRight />
-                </TreeView.BranchIndicator>
-              </TreeView.BranchControl>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                  <TreeView.NodeIndicator type="expanded">
+                    <LuChevronRight />
+                  </TreeView.NodeIndicator>
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item asChild>
+              <TreeView.Node asChild>
                 <a href={node.href}>
-                  <LuFile />
-                  <TreeView.ItemText>{node.name}</TreeView.ItemText>
-                  {node.href?.startsWith("http") && (
-                    <LuExternalLink size={12} />
-                  )}
+                  <TreeView.Cell>
+                    <LuFile />
+                    <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                    {node.href?.startsWith("http") && (
+                      <LuExternalLink size={12} />
+                    )}
+                  </TreeView.Cell>
                 </a>
-              </TreeView.Item>
+              </TreeView.Node>
             )
           }
         />

@@ -3,7 +3,7 @@ import { LuMinus, LuPlus } from "react-icons/lu"
 
 export const NumberInputWithStepper = () => {
   return (
-    <NumberInput.Root defaultValue="3" unstyled spinOnPress={false}>
+    <NumberInput.Root defaultValue={3} unstyled spinOnPress={false}>
       <HStack gap="2">
         <NumberInput.DecrementTrigger asChild>
           <IconButton variant="outline" size="sm">

@@ -12,13 +12,13 @@ export const CarouselControlled = () => {
 
   return (
     <Carousel.Root
-      slideCount={items.length}
+      count={items.length}
       maxW="md"
       mx="auto"
       page={page}
       onPageChange={(e) => setPage(e.page)}
     >
-      <Carousel.ItemGroup>
+      <Carousel.Viewport>
         {items.map((_, index) => (
           <Carousel.Item key={index} index={index}>
             <DecorativeBox w="100%" h="300px" rounded="lg" fontSize="2.5rem">
@@ -26,7 +26,7 @@ export const CarouselControlled = () => {
             </DecorativeBox>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
 
       <Carousel.Control justifyContent="center" gap="4">
         <Carousel.PrevTrigger asChild>

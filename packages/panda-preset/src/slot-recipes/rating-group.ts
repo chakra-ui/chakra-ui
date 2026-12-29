@@ -2,7 +2,7 @@ import { defineSlotRecipe } from "../def"
 
 export const ratingGroupSlotRecipe = defineSlotRecipe({
   className: "rating-group",
-  slots: ["root", "label", "item", "control", "itemIndicator"],
+  slots: ["root", "label", "item", "control", "hiddenInput", "itemIndicator"],
   base: {
     root: {
       display: "inline-flex",
@@ -25,8 +25,8 @@ export const ratingGroupSlotRecipe = defineSlotRecipe({
       height: "1em",
       position: "relative",
       "--clip-path": {
-        base: "inset(0 50% 0 0)",
-        _rtl: "inset(0 0 0 50%)",
+        base: "inset(0 calc(100% - var(--rating-group-item-fill)) 0 0)",
+        _rtl: "inset(0 0 0 calc(100% - var(--rating-group-item-fill)))",
       },
       _icon: {
         stroke: "currentColor",
@@ -44,12 +44,7 @@ export const ratingGroupSlotRecipe = defineSlotRecipe({
       "& [data-fg]": {
         color: "transparent",
       },
-      "&[data-highlighted]:not([data-half])": {
-        "& [data-fg]": {
-          color: "colorPalette.solid",
-        },
-      },
-      "&[data-half]": {
+      "&[data-highlighted]": {
         "& [data-fg]": {
           color: "colorPalette.solid",
           clipPath: "var(--clip-path)",

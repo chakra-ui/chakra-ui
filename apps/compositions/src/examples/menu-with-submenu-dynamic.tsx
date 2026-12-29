@@ -45,9 +45,11 @@ const MenuItem = ({ item }: { item: Item }) => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            {item.children.map((child) => (
-              <MenuItem key={child.value} item={child} />
-            ))}
+            <Menu.List>
+              {item.children.map((child) => (
+                <MenuItem key={child.value} item={child} />
+              ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>
@@ -64,9 +66,11 @@ export const MenuWithSubmenuDynamic = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            {items.map((item) => (
-              <MenuItem key={item.value} item={item} />
-            ))}
+            <Menu.List>
+              {items.map((item) => (
+                <MenuItem key={item.value} item={item} />
+              ))}
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

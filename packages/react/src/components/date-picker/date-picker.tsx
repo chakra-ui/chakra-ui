@@ -198,7 +198,7 @@ export interface DatePickerPrevTriggerProps
 export const DatePickerPrevTrigger = withContext<
   HTMLButtonElement,
   DatePickerPrevTriggerProps
->(ArkDatePicker.PrevTrigger, "prevTrigger", {
+>(ArkDatePicker.PrevTrigger, "previousTrigger", {
   forwardAsChild: true,
   defaultProps: {
     children: <ChevronLeftIcon />,

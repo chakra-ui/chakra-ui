@@ -9,14 +9,14 @@ export const CarouselSpacing = () => {
     <Carousel.Root
       spacing="48px"
       slidesPerPage={1.5}
-      slideCount={items.length}
+      count={items.length}
       maxW="xl"
       mx="auto"
     >
       <HStack textStyle="sm" mb="4">
         {"spacing='48px'"}
       </HStack>
-      <Carousel.ItemGroup>
+      <Carousel.Viewport>
         {items.map((_, index) => (
           <Carousel.Item key={index} index={index}>
             <DecorativeBox w="100%" h="300px" rounded="lg" fontSize="2.5rem">
@@ -24,7 +24,7 @@ export const CarouselSpacing = () => {
             </DecorativeBox>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
 
       <Carousel.Control justifyContent="center" gap="4">
         <Carousel.PrevTrigger asChild>

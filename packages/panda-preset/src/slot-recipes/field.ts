@@ -4,13 +4,11 @@ export const fieldSlotRecipe = defineSlotRecipe({
   className: "field",
   slots: [
     "root",
-    "errorText",
-    "helperText",
-    "input",
     "label",
-    "select",
-    "textarea",
-    "requiredIndicator",
+    "control",
+    "helperText",
+    "errorText",
+    "indicator",
     "requiredIndicator",
   ],
   base: {

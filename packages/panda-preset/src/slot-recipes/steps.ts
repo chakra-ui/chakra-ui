@@ -60,7 +60,7 @@ export const stepsSlotRecipe = defineSlotRecipe({
       flex: "1 0 0",
       "&:last-of-type": {
         flex: "initial",
-        "& [data-part=separator]": {
+        "& [data-steps-separator]": {
           display: "none",
         },
       },
@@ -131,7 +131,7 @@ export const stepsSlotRecipe = defineSlotRecipe({
             borderColor: "colorPalette.solid",
             color: "colorPalette.fg",
           },
-          _complete: {
+          "&[data-complete]:not([data-current])": {
             bg: "colorPalette.solid",
             borderColor: "colorPalette.solid",
             color: "colorPalette.contrast",
@@ -152,7 +152,7 @@ export const stepsSlotRecipe = defineSlotRecipe({
             bg: "colorPalette.muted",
             color: "colorPalette.fg",
           },
-          _complete: {
+          "&[data-complete]:not([data-current])": {
             bg: "colorPalette.emphasized",
             color: "colorPalette.fg",
           },

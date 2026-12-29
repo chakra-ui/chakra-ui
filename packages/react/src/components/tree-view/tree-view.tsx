@@ -71,121 +71,109 @@ export const TreeViewPropsProvider = PropsProvider as React.Provider<
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface TreeViewBranchProps
-  extends HTMLChakraProps<"div", ArkTreeView.BranchBaseProps>, UnstyledProp {}
+export interface TreeViewNodeProps
+  extends HTMLChakraProps<"div", ArkTreeView.NodeBaseProps>, UnstyledProp {}
 
-export const TreeViewBranch = withContext<HTMLDivElement, TreeViewBranchProps>(
-  ArkTreeView.Branch,
-  "branch",
+export const TreeViewNode = withContext<HTMLDivElement, TreeViewNodeProps>(
+  ArkTreeView.Node,
+  "node",
   { forwardAsChild: true },
 )
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface TreeViewBranchContentProps
-  extends
-    HTMLChakraProps<"div", ArkTreeView.BranchContentBaseProps>,
-    UnstyledProp {}
+export interface TreeViewCellProps
+  extends HTMLChakraProps<"div", ArkTreeView.CellBaseProps>, UnstyledProp {}
 
-export const TreeViewBranchContent = withContext<
-  HTMLDivElement,
-  TreeViewBranchContentProps
->(ArkTreeView.BranchContent, "branchContent", { forwardAsChild: true })
-
-////////////////////////////////////////////////////////////////////////////////////
-
-export interface TreeViewBranchControlProps
-  extends
-    HTMLChakraProps<"div", ArkTreeView.BranchControlBaseProps>,
-    UnstyledProp {}
-
-export const TreeViewBranchControl = withContext<
-  HTMLDivElement,
-  TreeViewBranchControlProps
->(ArkTreeView.BranchControl, "branchControl", { forwardAsChild: true })
-
-////////////////////////////////////////////////////////////////////////////////////
-
-export interface TreeViewBranchTriggerProps
-  extends
-    HTMLChakraProps<"button", ArkTreeView.BranchTriggerBaseProps>,
-    UnstyledProp {}
-
-export const TreeViewBranchTrigger = withContext<
-  HTMLDivElement,
-  TreeViewBranchTriggerProps
->(ArkTreeView.BranchTrigger, "branchTrigger", { forwardAsChild: true })
-
-////////////////////////////////////////////////////////////////////////////////////
-
-export interface TreeViewBranchIndicatorProps
-  extends
-    HTMLChakraProps<"div", ArkTreeView.BranchIndicatorBaseProps>,
-    UnstyledProp {}
-
-export const TreeViewBranchIndicator = withContext<
-  HTMLDivElement,
-  TreeViewBranchIndicatorProps
->(ArkTreeView.BranchIndicator, "branchIndicator", { forwardAsChild: true })
-
-////////////////////////////////////////////////////////////////////////////////////
-
-export interface TreeViewBranchTextProps
-  extends
-    HTMLChakraProps<"span", ArkTreeView.BranchTextBaseProps>,
-    UnstyledProp {}
-
-export const TreeViewBranchText = withContext<
-  HTMLSpanElement,
-  TreeViewBranchTextProps
->(ArkTreeView.BranchText, "branchText", { forwardAsChild: true })
-
-////////////////////////////////////////////////////////////////////////////////////
-
-export interface TreeViewBranchIndentGuideProps
-  extends
-    HTMLChakraProps<"div", ArkTreeView.BranchIndentGuideBaseProps>,
-    UnstyledProp {}
-
-export const TreeViewBranchIndentGuide = withContext<
-  HTMLDivElement,
-  TreeViewBranchIndentGuideProps
->(ArkTreeView.BranchIndentGuide, "branchIndentGuide", { forwardAsChild: true })
-
-////////////////////////////////////////////////////////////////////////////////////
-
-export interface TreeViewItemProps
-  extends HTMLChakraProps<"div", ArkTreeView.ItemBaseProps>, UnstyledProp {}
-
-export const TreeViewItem = withContext<HTMLDivElement, TreeViewItemProps>(
-  ArkTreeView.Item,
-  "item",
+export const TreeViewCell = withContext<HTMLDivElement, TreeViewCellProps>(
+  ArkTreeView.Cell,
+  "cell",
   { forwardAsChild: true },
 )
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface TreeViewItemIndicatorProps
+export interface TreeViewNodeGroupProps
   extends
-    HTMLChakraProps<"div", ArkTreeView.ItemIndicatorBaseProps>,
+    HTMLChakraProps<"div", ArkTreeView.NodeGroupBaseProps>,
     UnstyledProp {}
 
-export const TreeViewItemIndicator = withContext<
+export const TreeViewNodeGroup = withContext<
   HTMLDivElement,
-  TreeViewItemIndicatorProps
->(ArkTreeView.ItemIndicator, "itemIndicator", { forwardAsChild: true })
+  TreeViewNodeGroupProps
+>(ArkTreeView.NodeGroup, "nodeGroup", { forwardAsChild: true })
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface TreeViewItemTextProps
+export interface TreeViewNodeGroupContentProps
   extends
-    HTMLChakraProps<"span", ArkTreeView.ItemTextBaseProps>,
+    HTMLChakraProps<"div", ArkTreeView.NodeGroupContentBaseProps>,
     UnstyledProp {}
 
-export const TreeViewItemText = withContext<
+export const TreeViewNodeGroupContent = withContext<
+  HTMLDivElement,
+  TreeViewNodeGroupContentProps
+>(ArkTreeView.NodeGroupContent, "nodeGroupContent", { forwardAsChild: true })
+
+////////////////////////////////////////////////////////////////////////////////////
+
+export interface TreeViewNodeExpandTriggerProps
+  extends
+    HTMLChakraProps<"div", ArkTreeView.NodeExpandTriggerBaseProps>,
+    UnstyledProp {}
+
+export const TreeViewNodeExpandTrigger = withContext<
+  HTMLDivElement,
+  TreeViewNodeExpandTriggerProps
+>(ArkTreeView.NodeExpandTrigger, "nodeExpandTrigger", { forwardAsChild: true })
+
+////////////////////////////////////////////////////////////////////////////////////
+
+export interface TreeViewNodeIndicatorProps
+  extends
+    HTMLChakraProps<"div", ArkTreeView.NodeIndicatorBaseProps>,
+    UnstyledProp {}
+
+export const TreeViewNodeIndicator = withContext<
+  HTMLDivElement,
+  TreeViewNodeIndicatorProps
+>(ArkTreeView.NodeIndicator, "nodeIndicator", { forwardAsChild: true })
+
+////////////////////////////////////////////////////////////////////////////////////
+
+export interface TreeViewNodeTextProps
+  extends
+    HTMLChakraProps<"span", ArkTreeView.NodeTextBaseProps>,
+    UnstyledProp {}
+
+export const TreeViewNodeText = withContext<
   HTMLSpanElement,
-  TreeViewItemTextProps
->(ArkTreeView.ItemText, "itemText", { forwardAsChild: true })
+  TreeViewNodeTextProps
+>(ArkTreeView.NodeText, "nodeText", { forwardAsChild: true })
+
+////////////////////////////////////////////////////////////////////////////////////
+
+export interface TreeViewNodeRenameInputProps
+  extends
+    HTMLChakraProps<"input", ArkTreeView.NodeRenameInputBaseProps>,
+    UnstyledProp {}
+
+export const TreeViewNodeRenameInput = withContext<
+  HTMLInputElement,
+  TreeViewNodeRenameInputProps
+>(ArkTreeView.NodeRenameInput, "nodeRenameInput", { forwardAsChild: true })
+
+////////////////////////////////////////////////////////////////////////////////////
+
+export interface TreeViewIndentGuideProps
+  extends
+    HTMLChakraProps<"div", ArkTreeView.IndentGuideBaseProps>,
+    UnstyledProp {}
+
+export const TreeViewIndentGuide = withContext<
+  HTMLDivElement,
+  TreeViewIndentGuideProps
+>(ArkTreeView.IndentGuide, "indentGuide", { forwardAsChild: true })
 
 ////////////////////////////////////////////////////////////////////////////////////
 
@@ -223,24 +211,24 @@ export const TreeViewNodeCheckbox = withContext<
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface TreeViewNodeRenderProps<T = TreeNode> {
+export interface TreeViewNodesRenderProps<T = TreeNode> {
   node: T
   indexPath: number[]
   nodeState: ArkTreeView.NodeState
 }
 
-export interface TreeViewNodeProps<T = TreeNode> {
+export interface TreeViewNodesProps<T = TreeNode> {
   indentGuide?: React.ReactElement
-  render: (props: TreeViewNodeRenderProps<T>) => React.ReactNode
-  renderBranch?: (props: TreeViewNodeRenderProps<T>) => React.ReactNode
-  branchProps?: TreeViewBranchProps
-  branchContentProps?: TreeViewBranchContentProps
+  render: (props: TreeViewNodesRenderProps<T>) => React.ReactNode
+  renderBranch?: (props: TreeViewNodesRenderProps<T>) => React.ReactNode
+  groupProps?: TreeViewNodeGroupProps
+  groupContentProps?: TreeViewNodeGroupContentProps
 }
 
-export function TreeViewNode<T extends TreeNode = TreeNode>(
-  props: TreeViewNodeProps<T>,
+export function TreeViewNodes<T extends TreeNode = TreeNode>(
+  props: TreeViewNodesProps<T>,
 ): React.ReactNode {
-  const { render, renderBranch, indentGuide, branchProps, branchContentProps } =
+  const { render, renderBranch, indentGuide, groupProps, groupContentProps } =
     props
   const tree = useTreeViewContext()
 
@@ -252,23 +240,20 @@ export function TreeViewNode<T extends TreeNode = TreeNode>(
     >
       <ArkTreeView.NodeContext>
         {(nodeState) => {
-          if (nodeState.isBranch) {
-            return (
-              <TreeViewBranch {...branchProps}>
-                {(renderBranch ?? render)({ node, indexPath, nodeState })}
-                <TreeViewBranchContent {...branchContentProps}>
-                  {indentGuide}
-                  {tree.collection
-                    .getNodeChildren(node)
-                    .map((child, index) =>
-                      renderNode(child as T, [...indexPath, index]),
-                    )}
-                </TreeViewBranchContent>
-              </TreeViewBranch>
-            )
-          } else {
-            return render({ node, indexPath, nodeState })
-          }
+          if (!nodeState.isBranch) return render({ node, indexPath, nodeState })
+          return (
+            <TreeViewNodeGroup {...groupProps}>
+              {(renderBranch ?? render)({ node, indexPath, nodeState })}
+              <TreeViewNodeGroupContent {...groupContentProps}>
+                {indentGuide}
+                {tree.collection
+                  .getNodeChildren(node)
+                  .map((child, index) =>
+                    renderNode(child as T, [...indexPath, index]),
+                  )}
+              </TreeViewNodeGroupContent>
+            </TreeViewNodeGroup>
+          )
         }}
       </ArkTreeView.NodeContext>
     </ArkTreeView.NodeProvider>

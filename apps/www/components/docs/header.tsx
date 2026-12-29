@@ -161,7 +161,6 @@ const HeaderSocialLinks = () => (
 
 const HeaderMobileMenuDropdown = () => {
   const [isOpen, setIsOpen] = useState(false)
-  const closeMenu = () => setIsOpen(false)
 
   const route = useRoute()
   const primaryNavItems = route.getPrimaryNavItems()
@@ -182,8 +181,6 @@ const HeaderMobileMenuDropdown = () => {
     <DrawerRoot
       open={isOpen}
       placement="bottom"
-      onPointerDownOutside={closeMenu}
-      onEscapeKeyDown={closeMenu}
       onOpenChange={(e) => setIsOpen(e.open)}
     >
       <DrawerTrigger asChild>

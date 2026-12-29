@@ -1,12 +1,18 @@
 "use client"
 
 import { Editable, HStack, IconButton, Text, VStack } from "@chakra-ui/react"
+import { useState } from "react"
 import { LuCheck, LuPencilLine, LuX } from "react-icons/lu"
 
 export const EditableExplorerDemo = () => {
+  const [value, setValue] = useState("Click to edit")
   return (
     <VStack p="6" maxW="600px" mx="auto" gap="6" align="stretch">
-      <Editable.Root defaultValue="Click to edit" defaultEdit>
+      <Editable.Root
+        getValueText={() => value}
+        onCommit={(e) => setValue(e.text)}
+        defaultEditingValue=""
+      >
         <VStack align="stretch" gap="3">
           <Editable.Label>
             <Text fontSize="sm" color="fg.muted">
@@ -15,14 +21,14 @@ export const EditableExplorerDemo = () => {
           </Editable.Label>
 
           <Editable.Area>
-            <Editable.Preview p="2" minH="40px" />
-            <Editable.Input p="2" mt="1" />
+            <Editable.Preview p="2" minH="40px">
+              {value}
+            </Editable.Preview>
           </Editable.Area>
 
           <Editable.Textarea
             placeholder="Editable textarea"
             minH="80px"
-            data-part="textarea"
             border={"1px solid"}
             borderColor="fg.muted"
             p="2"

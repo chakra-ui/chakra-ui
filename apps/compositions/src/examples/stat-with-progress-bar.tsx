@@ -13,7 +13,7 @@ export const StatWithProgressBar = () => {
         />
       </Stat.ValueText>
       <Stat.HelpText mb="2">+12% from last week</Stat.HelpText>
-      <Progress.Root>
+      <Progress.Root value={50}>
         <Progress.Track>
           <Progress.Range />
         </Progress.Track>

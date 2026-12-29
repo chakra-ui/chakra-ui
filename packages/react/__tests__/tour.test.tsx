@@ -34,7 +34,7 @@ const steps: TourStep[] = [
     title: "Middle",
     description: "Keep going",
     actions: [
-      { label: "Back", action: "prev" },
+      { label: "Back", action: "previous" },
       { label: "Jump to end", action: ({ goto }) => goto("end") },
       { label: "Next", action: "next" },
     ],
@@ -154,8 +154,8 @@ describe("Tour", () => {
     )
   })
 
-  test("keeps the tour open on Escape when closeOnEscape is false", async () => {
-    const { user } = render(<Demo closeOnEscape={false} />)
+  test("keeps the tour open on Escape when dismissable is false", async () => {
+    const { user } = render(<Demo dismissable={false} />)
     await start()
     await user.keyboard("{Escape}")
     expect(screen.getByRole("dialog")).toBeInTheDocument()

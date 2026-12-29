@@ -21,7 +21,7 @@ export {
 } from "./steps"
 
 export type {
-  StepsChangeDetails,
+  StepsValueChangeDetails,
   StepsCompletedContentProps,
   StepsContentProps,
   StepsDescriptionProps,

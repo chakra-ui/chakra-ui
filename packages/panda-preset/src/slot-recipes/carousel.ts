@@ -4,11 +4,11 @@ export const carouselSlotRecipe = defineSlotRecipe({
   className: "carousel",
   slots: [
     "root",
-    "itemGroup",
+    "viewport",
     "item",
     "control",
     "nextTrigger",
-    "prevTrigger",
+    "previousTrigger",
     "indicatorGroup",
     "indicator",
     "autoplayTrigger",

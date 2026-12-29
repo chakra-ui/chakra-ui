@@ -1,5 +1,6 @@
 export {
   ListboxContent,
+  ListboxList,
   ListboxContext,
   ListboxInput,
   ListboxItem,
@@ -19,6 +20,7 @@ export {
 
 export type {
   ListboxContentProps,
+  ListboxListProps,
   ListboxEmptyProps,
   ListboxHighlightChangeDetails,
   ListboxInputProps,

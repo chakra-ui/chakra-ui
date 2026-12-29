@@ -56,7 +56,11 @@ export const TourBasic = () => {
         </HStack>
 
         <Stack gap="1" data-tour="seek">
-          <Slider.Root size="sm" defaultValue={[35]} aria-label={["Seek"]}>
+          <Slider.Root
+            size="sm"
+            defaultValue={[35]}
+            getAriaLabel={() => "Seek"}
+          >
             <Slider.Control>
               <Slider.Track>
                 <Slider.Range />
@@ -77,7 +81,7 @@ export const TourBasic = () => {
               size="sm"
               flex="1"
               defaultValue={[70]}
-              aria-label={["Volume"]}
+              getAriaLabel={() => "Volume"}
             >
               <Slider.Control>
                 <Slider.Track>
@@ -117,7 +121,7 @@ export const TourBasic = () => {
 type Target = (id: string) => () => HTMLElement | null
 
 const nav: TourStep["actions"] = [
-  { label: "Back", action: "prev" },
+  { label: "Back", action: "previous" },
   { label: "Next", action: "next" },
 ]
 
@@ -165,7 +169,7 @@ const getSteps = (target: Target): TourStep[] => [
     title: "Up next",
     description: "See and reorder what plays after this song.",
     actions: [
-      { label: "Back", action: "prev" },
+      { label: "Back", action: "previous" },
       { label: "Done", action: "dismiss" },
     ],
   },

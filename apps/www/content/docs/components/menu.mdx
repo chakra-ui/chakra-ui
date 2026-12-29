@@ -21,24 +21,26 @@ import { Menu } from "@chakra-ui/react"
   <Menu.Trigger />
   <Menu.Positioner>
     <Menu.Content>
-      <Menu.Item />
-
-      <Menu.ItemGroup>
-        <Menu.Item />
-      </Menu.ItemGroup>
-
-      <Menu.Separator />
       <Menu.Arrow />
+      <Menu.List>
+        <Menu.Item />
 
-      <Menu.CheckboxItem>
-        <Menu.ItemIndicator />
-      </Menu.CheckboxItem>
+        <Menu.ItemGroup>
+          <Menu.Item />
+        </Menu.ItemGroup>
 
-      <Menu.RadioItemGroup>
-        <Menu.RadioItem>
+        <Menu.Separator />
+
+        <Menu.CheckboxItem>
           <Menu.ItemIndicator />
-        </Menu.RadioItem>
-      </Menu.RadioItemGroup>
+        </Menu.CheckboxItem>
+
+        <Menu.RadioItemGroup>
+          <Menu.RadioItem>
+            <Menu.ItemIndicator />
+          </Menu.RadioItem>
+        </Menu.RadioItemGroup>
+      </Menu.List>
     </Menu.Content>
   </Menu.Positioner>
 </Menu.Root>
@@ -195,7 +197,9 @@ To use the `Menu` within a `Dialog`, you need to avoid portalling the
 -<Portal>
   <Menu.Positioner>
     <Menu.Content>
-      {/* ... */}
+      <Menu.List>
+        {/* ... */}
+      </Menu.List>
     </Menu.Content>
   </Menu.Positioner>
 -</Portal>

@@ -11,15 +11,17 @@ export const MenuWithDangerItem = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            <Menu.Item value="rename">Rename</Menu.Item>
-            <Menu.Item value="export">Export</Menu.Item>
-            <Menu.Item
-              value="delete"
-              color="fg.error"
-              _hover={{ bg: "bg.error", color: "fg.error" }}
-            >
-              Delete...
-            </Menu.Item>
+            <Menu.List>
+              <Menu.Item value="rename">Rename</Menu.Item>
+              <Menu.Item value="export">Export</Menu.Item>
+              <Menu.Item
+                value="delete"
+                color="fg.error"
+                _hover={{ bg: "bg.error", color: "fg.error" }}
+              >
+                Delete...
+              </Menu.Item>
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

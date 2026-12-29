@@ -46,33 +46,37 @@ export const TreeViewWithFilter = () => {
       >
         <TreeView.Label srOnly>Tree</TreeView.Label>
         <TreeView.Tree>
-          <TreeView.Node
-            indentGuide={<TreeView.BranchIndentGuide />}
+          <TreeView.Nodes
+            indentGuide={<TreeView.IndentGuide />}
             render={({ node, nodeState }) =>
               nodeState.isBranch ? (
-                <TreeView.BranchControl>
-                  <LuFolder />
-                  <TreeView.BranchText>
-                    <Highlight
-                      query={[query]}
-                      styles={{ bg: "gray.emphasized" }}
-                    >
-                      {node.name}
-                    </Highlight>
-                  </TreeView.BranchText>
-                </TreeView.BranchControl>
+                <TreeView.Node>
+                  <TreeView.Cell>
+                    <LuFolder />
+                    <TreeView.NodeText>
+                      <Highlight
+                        query={[query]}
+                        styles={{ bg: "gray.emphasized" }}
+                      >
+                        {node.name}
+                      </Highlight>
+                    </TreeView.NodeText>
+                  </TreeView.Cell>
+                </TreeView.Node>
               ) : (
-                <TreeView.Item>
-                  <LuFile />
-                  <TreeView.ItemText>
-                    <Highlight
-                      query={[query]}
-                      styles={{ bg: "gray.emphasized" }}
-                    >
-                      {node.name}
-                    </Highlight>
-                  </TreeView.ItemText>
-                </TreeView.Item>
+                <TreeView.Node>
+                  <TreeView.Cell>
+                    <LuFile />
+                    <TreeView.NodeText>
+                      <Highlight
+                        query={[query]}
+                        styles={{ bg: "gray.emphasized" }}
+                      >
+                        {node.name}
+                      </Highlight>
+                    </TreeView.NodeText>
+                  </TreeView.Cell>
+                </TreeView.Node>
               )
             }
           />

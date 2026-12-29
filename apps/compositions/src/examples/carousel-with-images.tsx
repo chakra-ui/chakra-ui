@@ -6,7 +6,7 @@ import { LuArrowLeft, LuArrowRight } from "react-icons/lu"
 export const CarouselWithImages = () => {
   return (
     <Carousel.Root
-      slideCount={items.length}
+      count={items.length}
       maxW="2xl"
       mx="auto"
       gap="4"
@@ -20,7 +20,7 @@ export const CarouselWithImages = () => {
           </ActionButton>
         </Carousel.PrevTrigger>
 
-        <Carousel.ItemGroup width="full">
+        <Carousel.Viewport width="full">
           {items.map((src, index) => (
             <Carousel.Item key={index} index={index}>
               <AspectRatio ratio={16 / 9} maxH="72vh" w="full">
@@ -32,7 +32,7 @@ export const CarouselWithImages = () => {
               </AspectRatio>
             </Carousel.Item>
           ))}
-        </Carousel.ItemGroup>
+        </Carousel.Viewport>
 
         <Carousel.NextTrigger asChild>
           <ActionButton insetEnd="4">

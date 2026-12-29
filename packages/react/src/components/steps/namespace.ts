@@ -35,5 +35,5 @@ export type {
   StepsNextTriggerProps as NextTriggerProps,
   StepsDescriptionProps as DescriptionProps,
   StepsCompletedContentProps as CompletedContentProps,
-  StepsChangeDetails as ChangeDetails,
+  StepsValueChangeDetails as ValueChangeDetails,
 } from "./steps"

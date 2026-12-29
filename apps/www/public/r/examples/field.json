@@ -95,6 +95,15 @@
       "importPath": "import { Field } from \"@chakra-ui/react\""
     },
     {
+      "name": "field-with-target-control",
+      "content": "export const FieldWithTargetControl = () => {\n  return (\n    <Field.Root target=\"amount\" maxW=\"sm\">\n      <Field.Label>Price</Field.Label>\n      <HStack gap=\"2\">\n        <Field.Item value=\"currency\">\n          <NativeSelect.Root width=\"150px\">\n            <NativeSelect.Field aria-label=\"Currency\" defaultValue=\"USD\">\n              <option value=\"USD\">USD</option>\n              <option value=\"EUR\">EUR</option>\n              <option value=\"GBP\">GBP</option>\n            </NativeSelect.Field>\n            <NativeSelect.Indicator />\n          </NativeSelect.Root>\n        </Field.Item>\n        <Field.Item value=\"amount\">\n          <Input type=\"number\" placeholder=\"0.00\" />\n        </Field.Item>\n      </HStack>\n    </Field.Root>\n  )\n}\n",
+      "hasSnippet": false,
+      "importPaths": [
+        "import { Field, HStack, Input, NativeSelect } from \"@chakra-ui/react\""
+      ],
+      "importPath": "import { Field } from \"@chakra-ui/react\""
+    },
+    {
       "name": "field-with-textarea",
       "content": "export const FieldWithTextarea = () => {\n  return (\n    <Field.Root>\n      <Field.Label>Email</Field.Label>\n      <Textarea placeholder=\"Email\" />\n    </Field.Root>\n  )\n}\n",
       "hasSnippet": false,

@@ -14,19 +14,23 @@ export const TreeViewControlledExpansion = () => {
     >
       <TreeView.Label>Tree</TreeView.Label>
       <TreeView.Tree>
-        <TreeView.Node<Node>
-          indentGuide={<TreeView.BranchIndentGuide />}
+        <TreeView.Nodes<Node>
+          indentGuide={<TreeView.IndentGuide />}
           render={({ node }) =>
             node.children ? (
-              <TreeView.BranchControl>
-                <LuFolder />
-                <TreeView.BranchText>{node.name}</TreeView.BranchText>
-              </TreeView.BranchControl>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <LuFolder />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             ) : (
-              <TreeView.Item>
-                <LuFile />
-                <TreeView.ItemText>{node.name}</TreeView.ItemText>
-              </TreeView.Item>
+              <TreeView.Node>
+                <TreeView.Cell>
+                  <LuFile />
+                  <TreeView.NodeText>{node.name}</TreeView.NodeText>
+                </TreeView.Cell>
+              </TreeView.Node>
             )
           }
         />

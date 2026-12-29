@@ -74,11 +74,11 @@ export const SegmentGroupPropsProvider =
 
 export interface SegmentGroupItemProps
   extends
-    HTMLChakraProps<"label", ArkSegmentGroup.ItemBaseProps>,
+    HTMLChakraProps<"button", ArkSegmentGroup.ItemBaseProps>,
     UnstyledProp {}
 
 export const SegmentGroupItem = withContext<
-  HTMLLabelElement,
+  HTMLButtonElement,
   SegmentGroupItemProps
 >(ArkSegmentGroup.Item, "item", { forwardAsChild: true })
 
@@ -132,25 +132,27 @@ export const SegmentGroupItems = (props: SegmentGroupItemsProps) => {
   const { items, ...rest } = props
   const data = useMemo(() => normalize(items), [items])
   return (
-    <For each={data}>
-      {(item) => (
-        <SegmentGroupItem
-          key={item.value}
-          value={item.value}
-          disabled={item.disabled}
-          {...rest}
-        >
-          <SegmentGroupItemText>{item.label}</SegmentGroupItemText>
-          <SegmentGroupItemHiddenInput />
-        </SegmentGroupItem>
-      )}
-    </For>
+    <>
+      <For each={data}>
+        {(item) => (
+          <SegmentGroupItem
+            key={item.value}
+            value={item.value}
+            disabled={item.disabled}
+            {...rest}
+          >
+            <SegmentGroupItemText>{item.label}</SegmentGroupItemText>
+          </SegmentGroupItem>
+        )}
+      </For>
+      <SegmentGroupHiddenInput />
+    </>
   )
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export const SegmentGroupItemHiddenInput = ArkSegmentGroup.ItemHiddenInput
+export const SegmentGroupHiddenInput = ArkSegmentGroup.HiddenInput
 
 export const SegmentGroupContext = ArkSegmentGroup.Context
 export const SegmentGroupItemContext = ArkSegmentGroup.ItemContext

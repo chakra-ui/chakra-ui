@@ -14,16 +14,21 @@ export const StepsWithValidation = () => {
 
   return (
     <Steps.Root
-      count={stepsData.length}
+      items={stepsData.map((step) => ({
+        value: step.value,
+        title: step.title,
+        invalid: !step.validate(formData),
+      }))}
       linear
-      isStepValid={(index) => stepsData[index]?.validate(formData) ?? true}
-      onStepInvalid={(details) => {
-        setError(`Step ${details.step + 1} is invalid`)
+      onNavigationBlocked={(details) => {
+        if (details.reason === "invalid") {
+          setError(`Step ${details.index + 1} is invalid`)
+        }
       }}
     >
       <Steps.List>
-        {stepsData.map((step, index) => (
-          <Steps.Item key={index} index={index}>
+        {stepsData.map((step) => (
+          <Steps.Item key={step.value} value={step.value}>
             <Steps.Trigger>
               <Steps.Indicator />
               <Box>
@@ -36,8 +41,8 @@ export const StepsWithValidation = () => {
         ))}
       </Steps.List>
 
-      {stepsData.map((step, index) => (
-        <Steps.Content key={index} index={index} maxW="xl">
+      {stepsData.map((step) => (
+        <Steps.Content key={step.value} value={step.value} maxW="xl">
           {step.render({ formData, setFormData, setError })}
           {error && (
             <Box color="red.fg" textStyle="sm" mt="3">
@@ -76,6 +81,7 @@ interface StepRenderContext {
 }
 
 interface StepData {
+  value: string
   title: string
   description: string
   validate: (data: FormData) => boolean
@@ -84,6 +90,7 @@ interface StepData {
 
 const stepsData: StepData[] = [
   {
+    value: "step-1",
     title: "Name",
     description: "Enter your name",
     validate(data) {
@@ -103,6 +110,7 @@ const stepsData: StepData[] = [
     },
   },
   {
+    value: "step-2",
     title: "Email",
     description: "Enter your email",
     validate(data) {
@@ -123,6 +131,7 @@ const stepsData: StepData[] = [
     },
   },
   {
+    value: "step-3",
     title: "Password",
     description: "Create a password",
     validate(data) {

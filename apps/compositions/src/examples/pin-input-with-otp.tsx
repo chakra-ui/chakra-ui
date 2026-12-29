@@ -2,7 +2,7 @@ import { PinInput } from "@chakra-ui/react"
 
 export const PinInputWithOtp = () => {
   return (
-    <PinInput.Root otp>
+    <PinInput.Root count={4} otp>
       <PinInput.HiddenInput />
       <PinInput.Control>
         <PinInput.Input index={0} />

@@ -18,7 +18,7 @@
     },
     {
       "name": "toggle-controlled",
-      "content": "\"use client\"\nexport const ToggleControlled = () => {\n  const [pressed, setPressed] = useState(false)\n\n  return (\n    <Stack align=\"flex-start\">\n      <Toggle.Root asChild pressed={pressed} onPressedChange={setPressed}>\n        <Button variant={{ base: \"subtle\", _pressed: \"solid\" }}>Pressed</Button>\n      </Toggle.Root>\n\n      <Code size=\"sm\" fontWeight=\"medium\">\n        Pressed: {pressed ? \"true\" : \"false\"}\n      </Code>\n    </Stack>\n  )\n}\n",
+      "content": "\"use client\"\nexport const ToggleControlled = () => {\n  const [pressed, setPressed] = useState(false)\n\n  return (\n    <Stack align=\"flex-start\">\n      <Toggle.Root\n        asChild\n        pressed={pressed}\n        onPressedChange={(e) => setPressed(e.pressed)}\n      >\n        <Button variant={{ base: \"subtle\", _pressed: \"solid\" }}>Pressed</Button>\n      </Toggle.Root>\n\n      <Code size=\"sm\" fontWeight=\"medium\">\n        Pressed: {pressed ? \"true\" : \"false\"}\n      </Code>\n    </Stack>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Button, Code, Stack, Toggle } from \"@chakra-ui/react\"",
@@ -58,7 +58,7 @@
     },
     {
       "name": "toggle-tip-close-on-escape",
-      "content": "export const ToggleTipCloseOnEscape = () => {\n  return (\n    <Flex justify=\"center\">\n      <InfoTip\n        closeOnEscape={false}\n        content=\"This is some additional information.\"\n      />\n    </Flex>\n  )\n}\n",
+      "content": "\"use client\"\nexport const ToggleTipCloseOnEscape = () => {\n  return (\n    <Flex justify=\"center\">\n      <InfoTip\n        dismissable={(details) => details.reason !== \"escape-key\"}\n        content=\"This is some additional information.\"\n      />\n    </Flex>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { Flex } from \"@chakra-ui/react\"",
@@ -71,10 +71,10 @@
     },
     {
       "name": "toggle-tip-close-on-interact-outside",
-      "content": "export const ToggleTipCloseOnInteractOutside = () => {\n  return (\n    <Flex justify=\"center\">\n      <InfoTip\n        closeOnInteractOutside={false}\n        content=\"This is some additional information.\"\n      />\n    </Flex>\n  )\n}\n",
+      "content": "export const ToggleTipCloseOnInteractOutside = () => {\n  return (\n    <Flex justify=\"center\">\n      <InfoTip\n        dismissable={isDismissedFromInside}\n        content=\"This is some additional information.\"\n      />\n    </Flex>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
-        "import { Flex } from \"@chakra-ui/react\"",
+        "import { Flex, isDismissedFromInside } from \"@chakra-ui/react\"",
         "import { InfoTip } from \"@/components/ui/toggle-tip\""
       ],
       "importPath": "import { InfoTip } from \"@/components/ui/toggle-tip\"",

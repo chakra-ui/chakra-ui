@@ -18,8 +18,16 @@ import { Editable } from "@chakra-ui/react"
 
 ```jsx
 <Editable.Root>
-  <Editable.Preview />
-  <Editable.Input />
+  <Editable.Label />
+  <Editable.Area>
+    <Editable.Preview />
+    <Editable.Input />
+  </Editable.Area>
+  <Editable.Control>
+    <Editable.EditTrigger />
+    <Editable.CancelTrigger />
+    <Editable.SubmitTrigger />
+  </Editable.Control>
 </Editable.Root>
 ```
 

@@ -6,16 +6,11 @@ const items = Array.from({ length: 5 })
 
 export const CarouselSlidesPerPage = () => {
   return (
-    <Carousel.Root
-      slideCount={items.length}
-      slidesPerPage={2}
-      maxW="xl"
-      mx="auto"
-    >
+    <Carousel.Root count={items.length} slidesPerPage={2} maxW="xl" mx="auto">
       <HStack textStyle="sm" mb="4">
         {"slidesPerPage={2}"}
       </HStack>
-      <Carousel.ItemGroup>
+      <Carousel.Viewport>
         {items.map((_, index) => (
           <Carousel.Item key={index} index={index}>
             <DecorativeBox w="100%" h="300px" rounded="lg" fontSize="2.5rem">
@@ -23,7 +18,7 @@ export const CarouselSlidesPerPage = () => {
             </DecorativeBox>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
 
       <Carousel.Control justifyContent="center" gap="4">
         <Carousel.PrevTrigger asChild>

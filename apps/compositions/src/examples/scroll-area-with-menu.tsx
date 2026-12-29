@@ -1,10 +1,8 @@
 import { Button, Menu, Portal, ScrollArea } from "@chakra-ui/react"
-import { useId } from "react"
 
 export const ScrollAreaWithMenu = () => {
-  const contentId = useId()
   return (
-    <Menu.Root ids={{ content: contentId }}>
+    <Menu.Root>
       <Menu.Trigger asChild>
         <Button variant="outline" size="sm">
           Open Menu with Scroll
@@ -12,32 +10,25 @@ export const ScrollAreaWithMenu = () => {
       </Menu.Trigger>
       <Portal>
         <Menu.Positioner>
-          <MenuContent maxH="80" w="64" id={contentId}>
-            {menuItems.map((item) => (
-              <Menu.Item key={item.value} value={item.value}>
-                {item.label}
-              </Menu.Item>
-            ))}
-          </MenuContent>
+          <Menu.Content maxH="80" w="64">
+            <ScrollArea.Root flex="1" minH="0">
+              <ScrollArea.Viewport asChild>
+                <Menu.List>
+                  {menuItems.map((item) => (
+                    <Menu.Item key={item.value} value={item.value}>
+                      {item.label}
+                    </Menu.Item>
+                  ))}
+                </Menu.List>
+              </ScrollArea.Viewport>
+              <ScrollArea.Scrollbar bg="transparent">
+                <ScrollArea.Thumb />
+              </ScrollArea.Scrollbar>
+            </ScrollArea.Root>
+          </Menu.Content>
         </Menu.Positioner>
       </Portal>
     </Menu.Root>
-  )
-}
-
-function MenuContent(props: Menu.ContentProps) {
-  const { id, children, ...rest } = props
-  return (
-    <ScrollArea.Root overflow="visible" ids={{ viewport: id }}>
-      <ScrollArea.Viewport asChild>
-        <Menu.Content {...rest}>
-          {children}
-          <ScrollArea.Scrollbar bg="transparent">
-            <ScrollArea.Thumb />
-          </ScrollArea.Scrollbar>
-        </Menu.Content>
-      </ScrollArea.Viewport>
-    </ScrollArea.Root>
   )
 }
 

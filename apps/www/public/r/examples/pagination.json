@@ -98,7 +98,7 @@
     },
     {
       "name": "pagination-with-custom-format",
-      "content": "export const PaginationWithCustomFormat = () => {\n  return (\n    <Pagination.Root count={50} pageSize={5} defaultPage={1} maxW=\"240px\">\n      <ButtonGroup variant=\"ghost\" size=\"sm\" w=\"full\">\n        <Pagination.PageText\n          flex=\"1\"\n          format={({ page, totalPages }) => `Page ${page} de ${totalPages}`}\n        />\n        <Pagination.PrevTrigger asChild>\n          <IconButton>\n            <LuChevronLeft />\n          </IconButton>\n        </Pagination.PrevTrigger>\n        <Pagination.NextTrigger asChild>\n          <IconButton>\n            <LuChevronRight />\n          </IconButton>\n        </Pagination.NextTrigger>\n      </ButtonGroup>\n    </Pagination.Root>\n  )\n}\n",
+      "content": "\"use client\"\nexport const PaginationWithCustomFormat = () => {\n  return (\n    <Pagination.Root count={50} pageSize={5} defaultPage={1} maxW=\"240px\">\n      <ButtonGroup variant=\"ghost\" size=\"sm\" w=\"full\">\n        <Pagination.PageText\n          flex=\"1\"\n          format={({ page, totalPages }) => `Page ${page} de ${totalPages}`}\n        />\n        <Pagination.PrevTrigger asChild>\n          <IconButton>\n            <LuChevronLeft />\n          </IconButton>\n        </Pagination.PrevTrigger>\n        <Pagination.NextTrigger asChild>\n          <IconButton>\n            <LuChevronRight />\n          </IconButton>\n        </Pagination.NextTrigger>\n      </ButtonGroup>\n    </Pagination.Root>\n  )\n}\n",
       "hasSnippet": false,
       "importPaths": [
         "import { ButtonGroup, IconButton, Pagination } from \"@chakra-ui/react\"",

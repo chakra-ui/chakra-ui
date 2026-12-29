@@ -34,14 +34,14 @@ const FileImageList = () => {
           pos="relative"
         >
           <Float placement="top-start">
-            <FileUpload.ItemDeleteTrigger
+            <FileUpload.ItemRemoveTrigger
               p="0.5"
               rounded="l1"
               bg="bg"
               borderWidth="1px"
             >
               <HiX />
-            </FileUpload.ItemDeleteTrigger>
+            </FileUpload.ItemRemoveTrigger>
           </Float>
           <FileUpload.ItemPreviewImage
             boxSize="12"

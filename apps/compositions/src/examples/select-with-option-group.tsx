@@ -19,17 +19,19 @@ export const SelectWithOptionGroup = () => {
       <Portal>
         <Select.Positioner>
           <Select.Content>
-            {categories.map(([category, items]) => (
-              <Select.ItemGroup key={category}>
-                <Select.ItemGroupLabel>{category}</Select.ItemGroupLabel>
-                {items.map((item) => (
-                  <Select.Item item={item} key={item.value}>
-                    {item.label}
-                    <Select.ItemIndicator />
-                  </Select.Item>
-                ))}
-              </Select.ItemGroup>
-            ))}
+            <Select.List>
+              {categories.map(([category, items]) => (
+                <Select.ItemGroup key={category}>
+                  <Select.ItemGroupLabel>{category}</Select.ItemGroupLabel>
+                  {items.map((item) => (
+                    <Select.Item item={item} key={item.value}>
+                      {item.label}
+                      <Select.ItemIndicator />
+                    </Select.Item>
+                  ))}
+                </Select.ItemGroup>
+              ))}
+            </Select.List>
           </Select.Content>
         </Select.Positioner>
       </Portal>

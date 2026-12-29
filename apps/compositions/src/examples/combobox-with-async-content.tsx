@@ -50,30 +50,32 @@ export const ComboboxWithAsyncContent = () => {
       <Portal>
         <Combobox.Positioner>
           <Combobox.Content minW="sm">
-            {state.loading ? (
-              <HStack p="2">
-                <Spinner size="xs" borderWidth="1px" />
-                <Span>Loading...</Span>
-              </HStack>
-            ) : state.error ? (
-              <Span p="2" color="fg.error">
-                Error fetching
-              </Span>
-            ) : (
-              collection.items?.map((character) => (
-                <Combobox.Item key={character.name} item={character}>
-                  <HStack justify="space-between" textStyle="sm">
-                    <Span fontWeight="medium" truncate>
-                      {character.name}
-                    </Span>
-                    <Span color="fg.muted" truncate>
-                      {character.height}cm / {character.mass}kg
-                    </Span>
-                  </HStack>
-                  <Combobox.ItemIndicator />
-                </Combobox.Item>
-              ))
-            )}
+            <Combobox.List>
+              {state.loading ? (
+                <HStack p="2">
+                  <Spinner size="xs" borderWidth="1px" />
+                  <Span>Loading...</Span>
+                </HStack>
+              ) : state.error ? (
+                <Span p="2" color="fg.error">
+                  Error fetching
+                </Span>
+              ) : (
+                collection.items?.map((character) => (
+                  <Combobox.Item key={character.name} item={character}>
+                    <HStack justify="space-between" textStyle="sm">
+                      <Span fontWeight="medium" truncate>
+                        {character.name}
+                      </Span>
+                      <Span color="fg.muted" truncate>
+                        {character.height}cm / {character.mass}kg
+                      </Span>
+                    </HStack>
+                    <Combobox.ItemIndicator />
+                  </Combobox.Item>
+                ))
+              )}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

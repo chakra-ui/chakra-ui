@@ -12,7 +12,7 @@ export const datePickerSlotRecipe = defineSlotRecipe({
     "nextTrigger",
     "positioner",
     "presetTrigger",
-    "prevTrigger",
+    "previousTrigger",
     "rangeText",
     "root",
     "table",
@@ -151,7 +151,7 @@ export const datePickerSlotRecipe = defineSlotRecipe({
         bg: "colorPalette.subtle",
       },
     },
-    prevTrigger: {
+    previousTrigger: {
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",

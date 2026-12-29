@@ -3,7 +3,7 @@ export {
   SegmentGroupIndicator as Indicator,
   SegmentGroupItem as Item,
   SegmentGroupItemContext as ItemContext,
-  SegmentGroupItemHiddenInput as ItemHiddenInput,
+  SegmentGroupHiddenInput as HiddenInput,
   SegmentGroupItemText as ItemText,
   SegmentGroupPropsProvider as PropsProvider,
   SegmentGroupRoot as Root,

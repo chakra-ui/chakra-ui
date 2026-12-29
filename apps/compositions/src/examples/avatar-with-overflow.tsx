@@ -28,14 +28,16 @@ export const AvatarWithOverflow = () => {
           <Portal>
             <Menu.Positioner>
               <Menu.Content>
-                {overflow.map((item) => (
-                  <Menu.Item value={item} key={item}>
-                    <Avatar.Root size="xs" colorPalette={pickPalette(item)}>
-                      <Avatar.Fallback name={item} />
-                    </Avatar.Root>
-                    {item}
-                  </Menu.Item>
-                ))}
+                <Menu.List>
+                  {overflow.map((item) => (
+                    <Menu.Item value={item} key={item}>
+                      <Avatar.Root size="xs" colorPalette={pickPalette(item)}>
+                        <Avatar.Fallback name={item} />
+                      </Avatar.Root>
+                      {item}
+                    </Menu.Item>
+                  ))}
+                </Menu.List>
               </Menu.Content>
             </Menu.Positioner>
           </Portal>

@@ -29,7 +29,6 @@ export { useHoverCard, useHoverCardContext } from "@ark-ui/react/hover-card"
 export type {
   UseHoverCardProps,
   UseHoverCardReturn,
-  HoverCardInteractOutsideEvent,
-  HoverCardFocusOutsideEvent,
-  HoverCardPointerDownOutsideEvent,
+  HoverCardDismissDetails,
+  HoverCardDismissable,
 } from "@ark-ui/react/hover-card"

@@ -7,10 +7,12 @@ export {
   EditableContext,
   EditableTextarea,
   EditableControl,
+  EditableLabel,
   EditableArea,
   EditableEditTrigger,
   EditableCancelTrigger,
   EditableSubmitTrigger,
+  useEditable,
   useEditableStyles,
 } from "./editable"
 
@@ -21,22 +23,23 @@ export type {
   EditableRootProviderProps,
   EditableTextareaProps,
   EditableControlProps,
+  EditableLabelProps,
   EditableAreaProps,
   EditableEditTriggerProps,
   EditableCancelTriggerProps,
   EditableSubmitTriggerProps,
 } from "./editable"
 
-export { useEditable, useEditableContext } from "@ark-ui/react/editable"
+export { useEditableContext } from "@ark-ui/react/editable"
 
 export type {
   UseEditableProps,
   UseEditableReturn,
-  EditableEditChangeDetails,
-  EditableValueChangeDetails,
-  EditableInteractOutsideEvent,
-  EditableFocusOutsideEvent,
-  EditablePointerDownOutsideEvent,
+  EditableEditingValueChangeDetails,
+  EditableCommitDetails,
+  EditableInteractOutsideDetails,
+  EditableCancelDetails,
+  EditableValidateDetails,
 } from "@ark-ui/react/editable"
 
 export * as Editable from "./namespace"

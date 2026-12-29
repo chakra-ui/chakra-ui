@@ -8,13 +8,17 @@ export const StepsWithColors = () => {
         {(colorPalette) => (
           <Steps.Root
             key={colorPalette}
-            defaultStep={1}
-            count={steps.length}
+            defaultValue="step-2"
+            items={steps}
             colorPalette={colorPalette}
           >
             <Steps.List>
-              {steps.map((step, index) => (
-                <Steps.Item key={index} index={index} title={step.title}>
+              {steps.map((step) => (
+                <Steps.Item
+                  key={step.value}
+                  value={step.value}
+                  title={step.title}
+                >
                   <Steps.Indicator />
                   <Steps.Title>{step.title}</Steps.Title>
                   <Steps.Separator />
@@ -22,8 +26,8 @@ export const StepsWithColors = () => {
               ))}
             </Steps.List>
 
-            {steps.map((step, index) => (
-              <Steps.Content key={index} index={index}>
+            {steps.map((step) => (
+              <Steps.Content key={step.value} value={step.value}>
                 {step.description}
               </Steps.Content>
             ))}
@@ -48,14 +52,18 @@ export const StepsWithColors = () => {
 
 const steps = [
   {
+    value: "step-1",
+    completed: true,
     title: "Step 1",
     description: "Step 1 description",
   },
   {
+    value: "step-2",
     title: "Step 2",
     description: "Step 2 description",
   },
   {
+    value: "step-3",
     title: "Step 3",
     description: "Step 3 description",
   },

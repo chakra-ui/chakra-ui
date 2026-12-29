@@ -6,8 +6,8 @@ const items = Array.from({ length: 5 })
 
 export const CarouselWithProgressText = () => {
   return (
-    <Carousel.Root slideCount={items.length} slidesPerPage={1.6} spacing="32px">
-      <Carousel.ItemGroup scrollMarginInline="12">
+    <Carousel.Root count={items.length} slidesPerPage={1.6} spacing="32px">
+      <Carousel.Viewport scrollMarginInline="12">
         {items.map((_, index) => (
           <Carousel.Item key={index} index={index}>
             <DecorativeBox w="100%" h="300px" rounded="lg" fontSize="2.5rem">
@@ -15,7 +15,7 @@ export const CarouselWithProgressText = () => {
             </DecorativeBox>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
 
       <Carousel.Control gap="4">
         <Carousel.PrevTrigger asChild>

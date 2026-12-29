@@ -25,11 +25,11 @@ export const comboboxSlotRecipe = defineSlotRecipe({
       pos: "relative",
       "--padding-factor": "1",
       "--combobox-input-padding-end": "var(--combobox-input-padding-x)",
-      "&:has([data-part=trigger]), &:has([data-part=clear-trigger])": {
+      "&:has([data-combobox-trigger]), &:has([data-combobox-clear-trigger])": {
         "--combobox-input-padding-end":
           "calc(var(--combobox-input-height) * var(--padding-factor))",
       },
-      "&:has([data-part=trigger]):has([data-part=clear-trigger]:not([hidden]))":
+      "&:has([data-combobox-trigger]):has([data-combobox-clear-trigger]:not([hidden]))":
         {
           "--padding-factor": "1.5",
         },
@@ -105,7 +105,7 @@ export const comboboxSlotRecipe = defineSlotRecipe({
       borderRadius: "l2",
       outline: 0,
       maxH: "96",
-      overflowY: "auto",
+      overflow: "hidden",
       boxShadow: "md",
       _open: {
         animationStyle: "slide-fade-in",
@@ -115,10 +115,17 @@ export const comboboxSlotRecipe = defineSlotRecipe({
         animationStyle: "slide-fade-out",
         animationDuration: "0s",
       },
-      "&[data-empty]:not([data-loading]):not(:has([data-scope=combobox][data-part=empty]))":
-        {
-          opacity: 0,
-        },
+      "&[data-empty]:not([data-loading]):not(:has([data-combobox-empty]))": {
+        opacity: 0,
+      },
+    },
+
+    list: {
+      display: "flex",
+      flexDirection: "column",
+      overflowY: "auto",
+      outline: 0,
+      "&:empty": { padding: "0" },
     },
 
     item: {
@@ -149,6 +156,8 @@ export const comboboxSlotRecipe = defineSlotRecipe({
     empty: {
       py: "var(--combobox-item-padding-y)",
       px: "var(--combobox-item-padding-x)",
+      margin: "1",
+      "&:empty": { padding: "0", margin: "0" },
     },
 
     itemText: {
@@ -221,8 +230,11 @@ export const comboboxSlotRecipe = defineSlotRecipe({
           "--combobox-item-padding-x": "spacing.1.5",
           "--combobox-item-padding-y": "spacing.1",
           "--combobox-indicator-size": "sizes.3.5",
-          p: "1",
           textStyle: "xs",
+        },
+        list: {
+          p: "1",
+          scrollPadding: "1",
         },
         trigger: {
           textStyle: "xs",
@@ -243,8 +255,11 @@ export const comboboxSlotRecipe = defineSlotRecipe({
           "--combobox-item-padding-x": "spacing.2",
           "--combobox-item-padding-y": "spacing.1.5",
           "--combobox-indicator-size": "sizes.4",
-          p: "1",
           textStyle: "sm",
+        },
+        list: {
+          p: "1",
+          scrollPadding: "1",
         },
         trigger: {
           textStyle: "sm",
@@ -265,8 +280,11 @@ export const comboboxSlotRecipe = defineSlotRecipe({
           "--combobox-item-padding-x": "spacing.2",
           "--combobox-item-padding-y": "spacing.1.5",
           "--combobox-indicator-size": "sizes.4",
-          p: "1",
           textStyle: "sm",
+        },
+        list: {
+          p: "1",
+          scrollPadding: "1",
         },
         itemIndicator: {
           display: "flex",
@@ -292,8 +310,11 @@ export const comboboxSlotRecipe = defineSlotRecipe({
           "--combobox-item-padding-y": "spacing.2",
           "--combobox-item-padding-x": "spacing.3",
           "--combobox-indicator-size": "sizes.5",
-          p: "1.5",
           textStyle: "md",
+        },
+        list: {
+          p: "1.5",
+          scrollPadding: "1.5",
         },
         trigger: {
           textStyle: "md",

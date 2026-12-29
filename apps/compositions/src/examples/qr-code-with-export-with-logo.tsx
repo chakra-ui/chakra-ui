@@ -1,23 +1,16 @@
-import { Button, QrCode } from "@chakra-ui/react"
+import { Box, Button, QrCode } from "@chakra-ui/react"
 
 export const QrCodeWithExportWithLogo = () => {
   return (
     <QrCode.Root value="https://www.google.com">
-      <QrCode.Frame>
-        <QrCode.Pattern />
-        <foreignObject x="0" y="0" width="100%" height="100%">
-          <QrCode.Overlay
-            style={{
-              width: "33%",
-              height: "33%",
-              padding: "8px",
-              background: "white",
-            }}
-          >
-            <Logo />
-          </QrCode.Overlay>
-        </foreignObject>
-      </QrCode.Frame>
+      <Box position="relative">
+        <QrCode.Frame>
+          <QrCode.Pattern />
+        </QrCode.Frame>
+        <QrCode.Overlay>
+          <Logo />
+        </QrCode.Overlay>
+      </Box>
 
       <QrCode.DownloadTrigger
         fileName="qr-code-with-logo.png"

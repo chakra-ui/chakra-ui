@@ -30,12 +30,14 @@ export const ListboxWithInput = () => {
         onChange={(e) => filter(e.target.value)}
       />
       <Listbox.Content maxH="200px">
-        {collection.items.map((framework) => (
-          <Listbox.Item item={framework} key={framework.value}>
-            <Listbox.ItemText>{framework.label}</Listbox.ItemText>
-            <Listbox.ItemIndicator />
-          </Listbox.Item>
-        ))}
+        <Listbox.List>
+          {collection.items.map((framework) => (
+            <Listbox.Item item={framework} key={framework.value}>
+              <Listbox.ItemText>{framework.label}</Listbox.ItemText>
+              <Listbox.ItemIndicator />
+            </Listbox.Item>
+          ))}
+        </Listbox.List>
 
         <Listbox.Empty>No frameworks found</Listbox.Empty>
       </Listbox.Content>

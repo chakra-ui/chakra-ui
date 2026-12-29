@@ -54,43 +54,45 @@ export const ComboboxVirtualized = () => {
       </Combobox.Control>
       <Portal>
         <Combobox.Positioner>
-          <Combobox.Content ref={contentRef}>
-            <div
-              style={{
-                height: `${virtualizer.getTotalSize()}px`,
-                width: "100%",
-                position: "relative",
-              }}
-            >
-              {virtualizer.getVirtualItems().map((virtualItem) => {
-                const item = collection.items[virtualItem.index]
-                return (
-                  <Combobox.Item
-                    key={item.value}
-                    item={item}
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      width: "100%",
-                      height: `${virtualItem.size}px`,
-                      transform: `translateY(${virtualItem.start}px)`,
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    <Combobox.ItemText truncate>
-                      <span aria-hidden style={{ marginRight: 4 }}>
-                        {item.emoji}
-                      </span>
-                      {item.label}
-                    </Combobox.ItemText>
-                    <Combobox.ItemIndicator />
-                  </Combobox.Item>
-                )
-              })}
-            </div>
+          <Combobox.Content>
+            <Combobox.List ref={contentRef}>
+              <div
+                style={{
+                  height: `${virtualizer.getTotalSize()}px`,
+                  width: "100%",
+                  position: "relative",
+                }}
+              >
+                {virtualizer.getVirtualItems().map((virtualItem) => {
+                  const item = collection.items[virtualItem.index]
+                  return (
+                    <Combobox.Item
+                      key={item.value}
+                      item={item}
+                      style={{
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        width: "100%",
+                        height: `${virtualItem.size}px`,
+                        transform: `translateY(${virtualItem.start}px)`,
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      <Combobox.ItemText truncate>
+                        <span aria-hidden style={{ marginRight: 4 }}>
+                          {item.emoji}
+                        </span>
+                        {item.label}
+                      </Combobox.ItemText>
+                      <Combobox.ItemIndicator />
+                    </Combobox.Item>
+                  )
+                })}
+              </div>
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

@@ -197,16 +197,18 @@ export function createSelectControl(config: SelectControlConfig) {
         <Portal>
           <Select.Positioner>
             <Select.Content minW="20">
-              {options.map((opt) => (
-                <Select.Item key={opt.value} item={opt.value}>
-                  {opt.icon && (
-                    <Box as="span" marginEnd="2">
-                      {opt.icon}
-                    </Box>
-                  )}
-                  <Select.ItemText>{opt.label}</Select.ItemText>
-                </Select.Item>
-              ))}
+              <Select.List>
+                {options.map((opt) => (
+                  <Select.Item key={opt.value} item={opt.value}>
+                    {opt.icon && (
+                      <Box as="span" marginEnd="2">
+                        {opt.icon}
+                      </Box>
+                    )}
+                    <Select.ItemText>{opt.label}</Select.ItemText>
+                  </Select.Item>
+                ))}
+              </Select.List>
             </Select.Content>
           </Select.Positioner>
         </Portal>

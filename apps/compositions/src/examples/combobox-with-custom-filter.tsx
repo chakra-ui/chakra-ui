@@ -35,7 +35,6 @@ export const ComboboxWithCustomFilter = () => {
     <Combobox.Root
       width="320px"
       collection={collection}
-      inputBehavior="autocomplete"
       placeholder="Search by name, email, or role..."
       onInputValueChange={handleInputChange}
     >
@@ -53,19 +52,21 @@ export const ComboboxWithCustomFilter = () => {
         <Combobox.Positioner>
           <Combobox.Content>
             <Combobox.Empty>No matches found</Combobox.Empty>
-            {collection.items.map((person) => (
-              <Combobox.Item item={person} key={person.id}>
-                <Stack gap={0}>
-                  <Span textStyle="sm" fontWeight="medium">
-                    {person.name}
-                  </Span>
-                  <Span textStyle="xs" color="fg.muted">
-                    {person.email}
-                  </Span>
-                </Stack>
-                <Combobox.ItemIndicator />
-              </Combobox.Item>
-            ))}
+            <Combobox.List>
+              {collection.items.map((person) => (
+                <Combobox.Item item={person} key={person.id}>
+                  <Stack gap={0}>
+                    <Span textStyle="sm" fontWeight="medium">
+                      {person.name}
+                    </Span>
+                    <Span textStyle="xs" color="fg.muted">
+                      {person.email}
+                    </Span>
+                  </Stack>
+                  <Combobox.ItemIndicator />
+                </Combobox.Item>
+              ))}
+            </Combobox.List>
           </Combobox.Content>
         </Combobox.Positioner>
       </Portal>

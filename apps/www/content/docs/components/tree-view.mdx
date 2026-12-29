@@ -21,17 +21,19 @@ import { TreeView } from "@chakra-ui/react"
 <TreeView.Root>
   <TreeView.Label />
   <TreeView.Tree>
-    <TreeView.Branch>
-      <TreeView.BranchControl>
-        <TreeView.BranchIndicator />
-        <TreeView.BranchText />
-      </TreeView.BranchControl>
-      <TreeView.BranchContent>
-        <TreeView.BranchIndentGuide />
-        <TreeView.Item />
-      </TreeView.BranchContent>
-    </TreeView.Branch>
-    <TreeView.Item />
+    <TreeView.NodeGroup>
+      <TreeView.Node>
+        <TreeView.Cell>
+          <TreeView.NodeIndicator />
+          <TreeView.NodeText />
+        </TreeView.Cell>
+      </TreeView.Node>
+      <TreeView.NodeGroupContent>
+        <TreeView.IndentGuide />
+        <TreeView.Node />
+      </TreeView.NodeGroupContent>
+    </TreeView.NodeGroup>
+    <TreeView.Node />
   </TreeView.Tree>
 </TreeView.Root>
 ```
@@ -42,25 +44,21 @@ import { TreeView } from "@chakra-ui/react"
 
 ## Shortcuts
 
-### `TreeView.Node`
+### `TreeView.Nodes`
 
-This component is a helper to manage the recursive rendering of the branch and
-leaf nodes.
+This component renders every node in the collection for you, including the
+nested groups.
 
 ```tsx
-<TreeView.Node
-  showIndentGuide
-  render={({ node, nodeState }) =>
-    nodeState.isBranch ? (
-      <TreeView.BranchControl>
-        <TreeView.BranchText>{node.name}</TreeView.BranchText>
-      </TreeView.BranchControl>
-    ) : (
-      <TreeView.Item>
-        <TreeView.ItemText>{node.name}</TreeView.ItemText>
-      </TreeView.Item>
-    )
-  }
+<TreeView.Nodes
+  indentGuide={<TreeView.IndentGuide />}
+  render={({ node }) => (
+    <TreeView.Node>
+      <TreeView.Cell>
+        <TreeView.NodeText>{node.name}</TreeView.NodeText>
+      </TreeView.Cell>
+    </TreeView.Node>
+  )}
 />
 ```
 
@@ -69,15 +67,22 @@ is equivalent to:
 ```tsx
 const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
   const { node, indexPath } = props
+
+  const row = (
+    <TreeView.Node>
+      <TreeView.Cell>
+        <TreeView.NodeText>{node.name}</TreeView.NodeText>
+      </TreeView.Cell>
+    </TreeView.Node>
+  )
+
   return (
-    <TreeView.NodeProvider key={node.id} node={node} indexPath={indexPath}>
+    <TreeView.NodeProvider node={node} indexPath={indexPath}>
       {node.children ? (
-        <TreeView.Branch>
-          <TreeView.BranchControl>
-            <TreeView.BranchText>{node.name}</TreeView.BranchText>
-          </TreeView.BranchControl>
-          <TreeView.BranchContent>
-            <TreeView.BranchIndentGuide />
+        <TreeView.NodeGroup>
+          {row}
+          <TreeView.NodeGroupContent>
+            <TreeView.IndentGuide />
             {node.children.map((child, index) => (
               <TreeNode
                 key={child.id}
@@ -85,12 +90,10 @@ const TreeNode = (props: TreeView.NodeProviderProps<Node>) => {
                 indexPath={[...indexPath, index]}
               />
             ))}
-          </TreeView.BranchContent>
-        </TreeView.Branch>
+          </TreeView.NodeGroupContent>
+        </TreeView.NodeGroup>
       ) : (
-        <TreeView.Item>
-          <TreeView.ItemText>{node.name}</TreeView.ItemText>
-        </TreeView.Item>
+        row
       )}
     </TreeView.NodeProvider>
   )
@@ -133,10 +136,8 @@ node expansion behavior.
 
 ### Explicit Expand
 
-Render the `TreeView.BranchTrigger` to manually control node expansion behavior.
-
-> You might need to set `role="none"` on the `TreeView.BranchControl` to avoid
-> accessibility issues.
+Render the `TreeView.NodeExpandTrigger` to manually control node expansion
+behavior.
 
 <ExampleTabs name="tree-view-explicit-expand" />
 
@@ -204,7 +205,7 @@ the tree view programmatically.
 ### Links
 
 Render the tree items as links by leveraging the `asChild` prop on the
-`TreeView.Item` component.
+`TreeView.Node` component.
 
 <ExampleTabs name="tree-view-with-links" />
 

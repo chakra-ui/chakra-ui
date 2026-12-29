@@ -27,9 +27,9 @@ export interface ProgressRootProviderBaseProps
     Assign<ArkProgress.RootProviderBaseProps, SlotRecipeProps<"progress">>,
     UnstyledProp {}
 
-export interface ProgressRootProviderProps extends HTMLChakraProps<
-  "div",
-  ProgressRootProviderBaseProps
+export interface ProgressRootProviderProps extends Omit<
+  HTMLChakraProps<"div", ProgressRootProviderBaseProps>,
+  "defaultValue"
 > {}
 
 export const ProgressRootProvider = withProvider<
@@ -44,9 +44,9 @@ export interface ProgressRootBaseProps
     Assign<ArkProgress.RootBaseProps, SlotRecipeProps<"progress">>,
     UnstyledProp {}
 
-export interface ProgressRootProps extends HTMLChakraProps<
-  "div",
-  ProgressRootBaseProps
+export interface ProgressRootProps extends Omit<
+  HTMLChakraProps<"div", ProgressRootBaseProps>,
+  "defaultValue"
 > {}
 
 export const ProgressRoot = withProvider<HTMLDivElement, ProgressRootProps>(

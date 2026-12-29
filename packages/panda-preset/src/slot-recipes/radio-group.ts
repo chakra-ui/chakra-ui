@@ -8,7 +8,7 @@ export const radioGroupSlotRecipe = defineSlotRecipe({
     "item",
     "itemText",
     "itemControl",
-    "indicator",
+    "hiddenInput",
     "itemAddon",
     "itemIndicator",
   ],

@@ -87,7 +87,7 @@ export const tagsInputSlotRecipe = defineSlotRecipe({
       maxWidth: "100%",
     },
 
-    itemDeleteTrigger: {
+    itemRemoveTrigger: {
       display: "flex",
       alignItems: "center",
       justifyContent: "center",

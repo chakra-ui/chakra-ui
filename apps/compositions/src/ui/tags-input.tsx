@@ -46,7 +46,7 @@ export const TagsInputItem = React.forwardRef<
   return (
     <ChakraTagsInput.Item {...rest} ref={ref}>
       <ChakraTagsInput.ItemText>{children}</ChakraTagsInput.ItemText>
-      <ChakraTagsInput.ItemDeleteTrigger asChild>
+      <ChakraTagsInput.ItemRemoveTrigger asChild>
         <CloseButton
           size="2xs"
           variant="plain"
@@ -54,7 +54,7 @@ export const TagsInputItem = React.forwardRef<
           focusRingWidth="2px"
           pointerEvents="auto"
         />
-      </ChakraTagsInput.ItemDeleteTrigger>
+      </ChakraTagsInput.ItemRemoveTrigger>
     </ChakraTagsInput.Item>
   )
 })

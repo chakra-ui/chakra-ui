@@ -34,25 +34,27 @@ export const ListboxExplorerDemo = () => {
         onChange={(e) => filter(e.target.value)}
       />
 
-      <Listbox.Content maxH="240px" divideY="1px">
-        {collection.group().map(([category, items]) => (
-          <Listbox.ItemGroup key={category}>
-            <Listbox.ItemGroupLabel>{category}</Listbox.ItemGroupLabel>
-            {items.map((item) => (
-              <Listbox.Item item={item} key={item.value}>
-                <Box display="flex" alignItems="center" gap="3" flex="1">
-                  {item.icon && (
-                    <Box color="fg.muted" flexShrink="0">
-                      {item.icon}
-                    </Box>
-                  )}
-                  <Listbox.ItemText>{item.label}</Listbox.ItemText>
-                </Box>
-                <Listbox.ItemIndicator />
-              </Listbox.Item>
-            ))}
-          </Listbox.ItemGroup>
-        ))}
+      <Listbox.Content maxH="240px">
+        <Listbox.List divideY="1px">
+          {collection.group().map(([category, items]) => (
+            <Listbox.ItemGroup key={category}>
+              <Listbox.ItemGroupLabel>{category}</Listbox.ItemGroupLabel>
+              {items.map((item) => (
+                <Listbox.Item item={item} key={item.value}>
+                  <Box display="flex" alignItems="center" gap="3" flex="1">
+                    {item.icon && (
+                      <Box color="fg.muted" flexShrink="0">
+                        {item.icon}
+                      </Box>
+                    )}
+                    <Listbox.ItemText>{item.label}</Listbox.ItemText>
+                  </Box>
+                  <Listbox.ItemIndicator />
+                </Listbox.Item>
+              ))}
+            </Listbox.ItemGroup>
+          ))}
+        </Listbox.List>
         <Listbox.Empty>No results found</Listbox.Empty>
       </Listbox.Content>
     </Listbox.Root>

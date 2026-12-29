@@ -69,12 +69,14 @@ function LanguageSwitcher(props: Select.RootProviderProps) {
       </Select.Control>
       <Select.Positioner>
         <Select.Content>
-          {select.collection.items.map((item) => (
-            <Select.Item item={item} key={item.value}>
-              {item.icon}
-              <Select.ItemText>{item.value}</Select.ItemText>
-            </Select.Item>
-          ))}
+          <Select.List>
+            {select.collection.items.map((item) => (
+              <Select.Item item={item} key={item.value}>
+                {item.icon}
+                <Select.ItemText>{item.value}</Select.ItemText>
+              </Select.Item>
+            ))}
+          </Select.List>
         </Select.Content>
       </Select.Positioner>
     </Select.RootProvider>

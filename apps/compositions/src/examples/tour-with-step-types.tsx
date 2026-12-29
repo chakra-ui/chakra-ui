@@ -6,6 +6,7 @@ import {
   Card,
   FileUpload,
   Icon,
+  isDismissedFromInside,
   useTour,
   waitForElement,
 } from "@chakra-ui/react"
@@ -19,7 +20,7 @@ export const TourWithStepTypes = () => {
     ref.current?.querySelector<HTMLElement>(selector) ?? null
 
   const tour = useTour({
-    closeOnInteractOutside: false,
+    dismissable: isDismissedFromInside,
     steps: [
       {
         id: "welcome",
@@ -31,7 +32,7 @@ export const TourWithStepTypes = () => {
       {
         id: "upload",
         type: "tooltip",
-        target: target("[data-scope=file-upload][data-part=dropzone]"),
+        target: target("[data-file-upload-dropzone]"),
         title: "Upload your first file",
         description: "Press Got it, then drop or pick any file.",
         actions: [{ label: "Got it", action: "next" }],
@@ -43,7 +44,7 @@ export const TourWithStepTypes = () => {
         description: "",
         effect({ next }) {
           const [promise, cancel] = waitForElement(
-            target("[data-scope=file-upload][data-part=item]"),
+            target("[data-file-upload-item]"),
             {
               timeout: Infinity,
             },

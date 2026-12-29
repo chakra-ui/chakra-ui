@@ -118,15 +118,15 @@ export const TagsInputItemText = withContext<
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface TagsInputItemDeleteTriggerProps
+export interface TagsInputItemRemoveTriggerProps
   extends
-    HTMLChakraProps<"button", ArkTagsInput.ItemDeleteTriggerBaseProps>,
+    HTMLChakraProps<"button", ArkTagsInput.ItemRemoveTriggerBaseProps>,
     UnstyledProp {}
 
-export const TagsInputItemDeleteTrigger = withContext<
+export const TagsInputItemRemoveTrigger = withContext<
   HTMLButtonElement,
-  TagsInputItemDeleteTriggerProps
->(ArkTagsInput.ItemDeleteTrigger, "itemDeleteTrigger", {
+  TagsInputItemRemoveTriggerProps
+>(ArkTagsInput.ItemRemoveTrigger, "itemRemoveTrigger", {
   forwardAsChild: true,
   defaultProps: { children: <CloseIcon /> },
 })
@@ -185,7 +185,7 @@ export const TagsInputItems = (props: TagsInputItemsProps) => {
         <TagsInputItem key={index} index={index} value={item} {...props}>
           <TagsInputItemPreview>
             <TagsInputItemText>{item}</TagsInputItemText>
-            <TagsInputItemDeleteTrigger />
+            <TagsInputItemRemoveTrigger />
           </TagsInputItemPreview>
           <TagsInputItemInput />
         </TagsInputItem>

@@ -1,6 +1,14 @@
 "use client"
 
-import { Button, Card, HStack, Stack, Text, useTour } from "@chakra-ui/react"
+import {
+  Button,
+  Card,
+  HStack,
+  Stack,
+  Text,
+  isDismissedFromInside,
+  useTour,
+} from "@chakra-ui/react"
 import { Tour } from "compositions/ui/tour"
 import { useRef, useState } from "react"
 
@@ -13,7 +21,7 @@ export const TourPreventInteraction = () => {
 
   const tour = useTour({
     preventInteraction: true,
-    closeOnInteractOutside: false,
+    dismissable: isDismissedFromInside,
     steps: [
       {
         id: "delete",

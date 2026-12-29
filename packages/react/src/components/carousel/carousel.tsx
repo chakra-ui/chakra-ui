@@ -74,15 +74,13 @@ export const CarouselPropsProvider =
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface CarouselItemGroupProps
-  extends
-    HTMLChakraProps<"div", ArkCarousel.ItemGroupBaseProps>,
-    UnstyledProp {}
+export interface CarouselViewportProps
+  extends HTMLChakraProps<"div", ArkCarousel.ViewportBaseProps>, UnstyledProp {}
 
-export const CarouselItemGroup = withContext<
+export const CarouselViewport = withContext<
   HTMLDivElement,
-  CarouselItemGroupProps
->(ArkCarousel.ItemGroup, "itemGroup", { forwardAsChild: true })
+  CarouselViewportProps
+>(ArkCarousel.Viewport, "viewport", { forwardAsChild: true })
 
 ////////////////////////////////////////////////////////////////////////////////////
 
@@ -115,7 +113,7 @@ export interface CarouselPrevTriggerProps
 export const CarouselPrevTrigger = withContext<
   HTMLButtonElement,
   CarouselPrevTriggerProps
->(ArkCarousel.PrevTrigger, "prevTrigger", {
+>(ArkCarousel.PrevTrigger, "previousTrigger", {
   forwardAsChild: true,
   defaultProps: { children: <ChevronLeftIcon /> },
 })
@@ -228,8 +226,8 @@ export const CarouselContext = ArkCarousel.Context
 export interface CarouselPageChangeDetails
   extends ArkCarousel.PageChangeDetails {}
 
-export interface CarouselAutoplayStatusDetails
-  extends ArkCarousel.AutoplayStatusDetails {}
+export interface CarouselPlayingChangeDetails
+  extends ArkCarousel.PlayingChangeDetails {}
 
 export interface CarouselDragStatusDetails
   extends ArkCarousel.DragStatusDetails {}

@@ -8,7 +8,11 @@ export const ToggleControlled = () => {
 
   return (
     <Stack align="flex-start">
-      <Toggle.Root asChild pressed={pressed} onPressedChange={setPressed}>
+      <Toggle.Root
+        asChild
+        pressed={pressed}
+        onPressedChange={(e) => setPressed(e.pressed)}
+      >
         <Button variant={{ base: "subtle", _pressed: "solid" }}>Pressed</Button>
       </Toggle.Root>
 

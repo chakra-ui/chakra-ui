@@ -52,29 +52,30 @@ export const ListboxWithEmojiGrid = () => {
         placeholder="Type to filter frameworks..."
         onChange={(e) => filter(e.target.value)}
       />
-      <Listbox.Content
-        w="374px"
-        display="grid"
-        gridTemplateColumns="repeat(8, 1fr)"
-        gap="1"
-      >
-        {collection.items.map((item, index) => (
-          <Listbox.Item
-            item={item}
-            key={index}
-            css={{
-              width: "40px",
-              height: "40px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: "md",
-              fontSize: "22px",
-            }}
-          >
-            {item.unicode}
-          </Listbox.Item>
-        ))}
+      <Listbox.Content w="374px">
+        <Listbox.List
+          display="grid"
+          gridTemplateColumns="repeat(8, 1fr)"
+          gap="1"
+        >
+          {collection.items.map((item, index) => (
+            <Listbox.Item
+              item={item}
+              key={index}
+              css={{
+                width: "40px",
+                height: "40px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: "md",
+                fontSize: "22px",
+              }}
+            >
+              {item.unicode}
+            </Listbox.Item>
+          ))}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

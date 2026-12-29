@@ -8,18 +8,18 @@ export const CarouselVertical = () => {
   return (
     <Carousel.Root
       orientation="vertical"
-      slideCount={items.length}
+      count={items.length}
       mx="auto"
       height="320px"
       maxW="xl"
     >
-      <Carousel.ItemGroup flex="1">
+      <Carousel.Viewport flex="1">
         {items.map((_, index) => (
           <Carousel.Item key={index} index={index}>
             <DecorativeBox fontSize="2.5rem">{index + 1}</DecorativeBox>
           </Carousel.Item>
         ))}
-      </Carousel.ItemGroup>
+      </Carousel.Viewport>
       <Carousel.Control h="100%" justifyContent="space-between" gap="4">
         <Carousel.PrevTrigger asChild>
           <IconButton size="xs" variant="ghost">

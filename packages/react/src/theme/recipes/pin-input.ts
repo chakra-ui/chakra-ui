@@ -13,6 +13,7 @@ export const pinInputSlotRecipe = defineSlotRecipe({
       ...inputRecipe.base,
       textAlign: "center",
       width: "var(--input-height)",
+      _focus: { _placeholder: { color: "transparent" } },
     },
     control: {
       display: "inline-flex",

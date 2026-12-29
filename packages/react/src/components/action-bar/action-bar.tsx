@@ -55,7 +55,7 @@ export const ActionBarRoot = withRootProvider<ActionBarRootProps>(
   ArkPopover.Root,
   {
     defaultProps: {
-      autoFocus: false,
+      initialFocusEl: false,
       lazyMount: true,
       unmountOnExit: true,
     },

@@ -16,7 +16,7 @@ export const NumberInputExplorerDemo = () => {
         </Text>
       </VStack>
 
-      <NumberInput.Root defaultValue="10" min={1} max={100} width="full">
+      <NumberInput.Root defaultValue={10} min={1} max={100} width="full">
         <VStack align="start" gap="2" w="full">
           <NumberInput.Label fontSize="sm" fontWeight="medium" color="gray.700">
             Quantity

@@ -39,7 +39,7 @@ export const segmentGroupSlotRecipe = defineSlotRecipe({
         opacity: "0.5",
         cursor: "disabled",
       },
-      "&:has(input:focus-visible)": {
+      _focusVisible: {
         focusRing: "outside",
       },
 
@@ -72,7 +72,7 @@ export const segmentGroupSlotRecipe = defineSlotRecipe({
         },
       },
 
-      "&[data-state=checked][data-ssr]": {
+      "&[data-state=checked][data-indicator-pending]": {
         shadow: "sm",
         bg: "bg",
         borderRadius: "var(--segment-radius)",

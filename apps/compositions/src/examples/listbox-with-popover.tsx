@@ -73,14 +73,15 @@ export const ListboxWithPopover = () => {
                   borderWidth="0"
                   borderTopWidth="1px"
                   roundedTop="0"
-                  gap="0"
                 >
-                  {collection.items.map((framework) => (
-                    <Listbox.Item item={framework} key={framework.value}>
-                      <Listbox.ItemText>{framework.label}</Listbox.ItemText>
-                      <Listbox.ItemIndicator />
-                    </Listbox.Item>
-                  ))}
+                  <Listbox.List gap="0">
+                    {collection.items.map((framework) => (
+                      <Listbox.Item item={framework} key={framework.value}>
+                        <Listbox.ItemText>{framework.label}</Listbox.ItemText>
+                        <Listbox.ItemIndicator />
+                      </Listbox.Item>
+                    ))}
+                  </Listbox.List>
                 </Listbox.Content>
               </Listbox.RootProvider>
             </Popover.Body>

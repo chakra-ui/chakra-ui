@@ -4,7 +4,7 @@ import { TagsInput, Text } from "@chakra-ui/react"
 
 export const TagsInputWithSanitizedValue = () => {
   return (
-    <TagsInput.Root sanitizeValue={(value) => value.trim().toLowerCase()}>
+    <TagsInput.Root normalizeValue={(value) => value.trim().toLowerCase()}>
       <TagsInput.Label>Frameworks</TagsInput.Label>
       <TagsInput.Control>
         <TagsInput.Items />

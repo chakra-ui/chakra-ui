@@ -15,20 +15,22 @@ export const MenuWithCheckboxItems = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            <Menu.ItemGroup>
-              <Menu.ItemGroupLabel>Features</Menu.ItemGroupLabel>
-              {items.map(({ title, value }) => (
-                <Menu.CheckboxItem
-                  key={value}
-                  value={value}
-                  checked={group.isChecked(value)}
-                  onCheckedChange={() => group.toggleValue(value)}
-                >
-                  {title}
-                  <Menu.ItemIndicator />
-                </Menu.CheckboxItem>
-              ))}
-            </Menu.ItemGroup>
+            <Menu.List>
+              <Menu.ItemGroup>
+                <Menu.ItemGroupLabel>Features</Menu.ItemGroupLabel>
+                {items.map(({ title, value }) => (
+                  <Menu.CheckboxItem
+                    key={value}
+                    value={value}
+                    checked={group.isChecked(value)}
+                    onCheckedChange={() => group.toggleValue(value)}
+                  >
+                    {title}
+                    <Menu.ItemIndicator />
+                  </Menu.CheckboxItem>
+                ))}
+              </Menu.ItemGroup>
+            </Menu.List>
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

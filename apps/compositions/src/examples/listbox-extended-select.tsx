@@ -9,12 +9,14 @@ export const ListboxExtendedSelect = () => {
         Select frameworks (hold <Kbd>⌘</Kbd> or <Kbd>^</Kbd> to select multiple)
       </Listbox.Label>
       <Listbox.Content maxW="320px">
-        {frameworks.items.map((framework) => (
-          <Listbox.Item item={framework} key={framework.value}>
-            <Listbox.ItemText>{framework.label}</Listbox.ItemText>
-            <Listbox.ItemIndicator />
-          </Listbox.Item>
-        ))}
+        <Listbox.List>
+          {frameworks.items.map((framework) => (
+            <Listbox.Item item={framework} key={framework.value}>
+              <Listbox.ItemText>{framework.label}</Listbox.ItemText>
+              <Listbox.ItemIndicator />
+            </Listbox.Item>
+          ))}
+        </Listbox.List>
       </Listbox.Content>
     </Listbox.Root>
   )

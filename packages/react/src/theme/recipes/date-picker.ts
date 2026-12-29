@@ -178,7 +178,7 @@ export const datePickerSlotRecipe = defineSlotRecipe({
       },
     },
 
-    prevTrigger: navTriggerStyle,
+    previousTrigger: navTriggerStyle,
     nextTrigger: navTriggerStyle,
 
     rangeText: {

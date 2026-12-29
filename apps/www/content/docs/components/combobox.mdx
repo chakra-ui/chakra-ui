@@ -34,12 +34,14 @@ import { Combobox } from "@chakra-ui/react"
   <Combobox.Positioner>
     <Combobox.Content>
       <Combobox.Empty />
-      <Combobox.Item />
-
-      <Combobox.ItemGroup>
-        <Combobox.ItemGroupLabel />
+      <Combobox.List>
         <Combobox.Item />
-      </Combobox.ItemGroup>
+
+        <Combobox.ItemGroup>
+          <Combobox.ItemGroupLabel />
+          <Combobox.Item />
+        </Combobox.ItemGroup>
+      </Combobox.List>
     </Combobox.Content>
   </Combobox.Positioner>
 </Combobox.Root>
@@ -331,7 +333,9 @@ To use the combobox within a dialog or popover component, avoid wrapping the
 -<Portal>
   <Combobox.Positioner>
     <Combobox.Content>
-      {/* ... */}
+      <Combobox.List>
+        {/* ... */}
+      </Combobox.List>
     </Combobox.Content>
   </Combobox.Positioner>
 -</Portal>
