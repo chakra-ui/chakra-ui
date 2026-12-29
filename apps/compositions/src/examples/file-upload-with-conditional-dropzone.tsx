@@ -31,7 +31,12 @@ const ConditionalDropzone = () => {
 
 export const FileUploadWithConditionalDropzone = () => {
   return (
-    <FileUpload.Root maxW="xl" alignItems="stretch" maxFiles={MAX_FILES}>
+    <FileUpload.Root
+      maxW="xl"
+      alignItems="stretch"
+      multiple
+      maxFiles={MAX_FILES}
+    >
       <FileUpload.HiddenInput />
       <ConditionalDropzone />
       <FileUpload.List clearable />

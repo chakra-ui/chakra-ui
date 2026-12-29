@@ -56,7 +56,7 @@ const FileImageList = () => {
 
 export const FileUploadWithPasteEvent = () => {
   return (
-    <FileUpload.Root maxFiles={3} accept="image/*">
+    <FileUpload.Root multiple maxFiles={3} accept="image/*">
       <FileUpload.HiddenInput />
       <FileImageList />
       <FilePasteInput placeholder="Paste image here..." />
