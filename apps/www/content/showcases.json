@@ -154,5 +154,11 @@
     "description": "Screenshot SaaS",
     "url": "https://tweetpik.com",
     "image": "showcases/Tweetpik.jpg"
+  },
+  {
+    "title": "World Cube Association",
+    "description": "Speedcubing governing body",
+    "url": "https://www.worldcubeassociation.org/",
+    "image": "showcases/world-cube-association.png"
   }
 ]

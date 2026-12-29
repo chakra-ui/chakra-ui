@@ -892,6 +892,37 @@ export type MenuVariantMap = {
   [K in keyof MenuVariant]: Array<MenuVariant[K]>
 }
 
+// NavigationMenu
+
+export type NavigationMenuSlot =
+  | "root"
+  | "viewportPositioner"
+  | "viewport"
+  | "trigger"
+  | "content"
+  | "list"
+  | "item"
+  | "link"
+  | "indicator"
+  | "itemIndicator"
+  | "arrow"
+  | "triggerIndicator"
+
+export interface NavigationMenuVariant {
+  /** @default "subtle" */
+  variant?: "subtle" | "solid" | "plain" | undefined
+  /** @default "md" */
+  size?: "sm" | "md" | "lg" | undefined
+}
+
+export type NavigationMenuVariantProps = {
+  [K in keyof NavigationMenuVariant]?: ConditionalValue<NavigationMenuVariant[K]> | undefined
+}
+
+export type NavigationMenuVariantMap = {
+  [K in keyof NavigationMenuVariant]: Array<NavigationMenuVariant[K]>
+}
+
 // NativeSelect
 
 export type NativeSelectSlot = "root" | "field" | "indicator"
@@ -1197,6 +1228,39 @@ export type ComboboxVariantMap = {
   [K in keyof ComboboxVariant]: Array<ComboboxVariant[K]>
 }
 
+// Command
+
+export type CommandSlot =
+  | "root"
+  | "label"
+  | "control"
+  | "indicator"
+  | "input"
+  | "clearTrigger"
+  | "list"
+  | "itemGroup"
+  | "itemGroupLabel"
+  | "item"
+  | "itemText"
+  | "itemCommand"
+  | "empty"
+  | "loading"
+  | "separator"
+  | "footer"
+
+export interface CommandVariant {
+  /** @default "md" */
+  size?: "sm" | "md" | "lg" | undefined
+}
+
+export type CommandVariantProps = {
+  [K in keyof CommandVariant]?: ConditionalValue<CommandVariant[K]> | undefined
+}
+
+export type CommandVariantMap = {
+  [K in keyof CommandVariant]: Array<CommandVariant[K]>
+}
+
 // Slider
 
 export type SliderSlot =
@@ -1423,6 +1487,32 @@ export type TooltipVariantMap = {
   [K in keyof TooltipVariant]: Array<TooltipVariant[K]>
 }
 
+// Tour
+
+export type TourSlot =
+  | "content"
+  | "actionTrigger"
+  | "closeTrigger"
+  | "progressText"
+  | "title"
+  | "description"
+  | "positioner"
+  | "arrow"
+  | "arrowTip"
+  | "backdrop"
+  | "spotlight"
+  | "control"
+
+export interface TourVariant {}
+
+export type TourVariantProps = {
+  [K in keyof TourVariant]?: ConditionalValue<TourVariant[K]> | undefined
+}
+
+export type TourVariantMap = {
+  [K in keyof TourVariant]: Array<TourVariant[K]>
+}
+
 // Status
 
 export type StatusSlot = "root" | "indicator"
@@ -1624,6 +1714,7 @@ export interface ConfigSlotRecipes {
   list: SystemSlotRecipeFn<ListSlot, ListVariantProps, ListVariantMap>
   listbox: SystemSlotRecipeFn<ListboxSlot, ListboxVariantProps, ListboxVariantMap>
   menu: SystemSlotRecipeFn<MenuSlot, MenuVariantProps, MenuVariantMap>
+  navigationMenu: SystemSlotRecipeFn<NavigationMenuSlot, NavigationMenuVariantProps, NavigationMenuVariantMap>
   nativeSelect: SystemSlotRecipeFn<NativeSelectSlot, NativeSelectVariantProps, NativeSelectVariantMap>
   numberInput: SystemSlotRecipeFn<NumberInputSlot, NumberInputVariantProps, NumberInputVariantMap>
   pinInput: SystemSlotRecipeFn<PinInputSlot, PinInputVariantProps, PinInputVariantMap>
@@ -1637,6 +1728,7 @@ export interface ConfigSlotRecipes {
   segmentGroup: SystemSlotRecipeFn<SegmentGroupSlot, SegmentGroupVariantProps, SegmentGroupVariantMap>
   select: SystemSlotRecipeFn<SelectSlot, SelectVariantProps, SelectVariantMap>
   combobox: SystemSlotRecipeFn<ComboboxSlot, ComboboxVariantProps, ComboboxVariantMap>
+  command: SystemSlotRecipeFn<CommandSlot, CommandVariantProps, CommandVariantMap>
   slider: SystemSlotRecipeFn<SliderSlot, SliderVariantProps, SliderVariantMap>
   splitter: SystemSlotRecipeFn<SplitterSlot, SplitterVariantProps, SplitterVariantMap>
   stat: SystemSlotRecipeFn<StatSlot, StatVariantProps, StatVariantMap>
@@ -1648,6 +1740,7 @@ export interface ConfigSlotRecipes {
   tagsInput: SystemSlotRecipeFn<TagsInputSlot, TagsInputVariantProps, TagsInputVariantMap>
   toast: SystemSlotRecipeFn<ToastSlot, ToastVariantProps, ToastVariantMap>
   tooltip: SystemSlotRecipeFn<TooltipSlot, TooltipVariantProps, TooltipVariantMap>
+  tour: SystemSlotRecipeFn<TourSlot, TourVariantProps, TourVariantMap>
   status: SystemSlotRecipeFn<StatusSlot, StatusVariantProps, StatusVariantMap>
   timeline: SystemSlotRecipeFn<TimelineSlot, TimelineVariantProps, TimelineVariantMap>
   colorPicker: SystemSlotRecipeFn<ColorPickerSlot, ColorPickerVariantProps, ColorPickerVariantMap>
@@ -1684,6 +1777,7 @@ export interface ConfigRecipeSlots {
   list: ListSlot
   listbox: ListboxSlot
   menu: MenuSlot
+  navigationMenu: NavigationMenuSlot
   nativeSelect: NativeSelectSlot
   numberInput: NumberInputSlot
   pinInput: PinInputSlot
@@ -1697,6 +1791,7 @@ export interface ConfigRecipeSlots {
   segmentGroup: SegmentGroupSlot
   select: SelectSlot
   combobox: ComboboxSlot
+  command: CommandSlot
   slider: SliderSlot
   splitter: SplitterSlot
   stat: StatSlot
@@ -1708,6 +1803,7 @@ export interface ConfigRecipeSlots {
   tagsInput: TagsInputSlot
   toast: ToastSlot
   tooltip: TooltipSlot
+  tour: TourSlot
   status: StatusSlot
   timeline: TimelineSlot
   colorPicker: ColorPickerSlot

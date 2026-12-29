@@ -125,7 +125,7 @@ const docsLinks: NavItem = {
         {
           title: "Date and Time",
           items: [
-            { title: "Date Input", url: "date-input", status: "new" },
+            { title: "Date Input", url: "date-input" },
             { title: "Date Picker", url: "date-picker" },
             { title: "Calendar", url: "calendar" },
           ],
@@ -160,6 +160,11 @@ const docsLinks: NavItem = {
           title: "Collections",
           items: [
             { title: "Combobox", url: "combobox" },
+            {
+              title: "Command",
+              url: "command",
+              status: "new",
+            },
             { title: "Listbox", url: "listbox" },
             { title: "Select", url: "select" },
             { title: "Tree View", url: "tree-view" },
@@ -250,6 +255,34 @@ const docsLinks: NavItem = {
       ],
     },
 
+    {
+      title: "Utilities",
+      url: "utilities",
+      items: [
+        {
+          title: "Concepts",
+          items: [{ title: "Overview", url: "overview" }],
+        },
+        {
+          title: "Hooks",
+          items: [
+            { title: "useAsyncList", url: "use-async-list" },
+            { title: "useBreakpoint", url: "use-breakpoint" },
+            { title: "useCallbackRef", url: "use-callback-ref" },
+            { title: "useConst", url: "use-const" },
+            {
+              title: "useControllableState",
+              url: "use-controllable-state",
+            },
+            { title: "useDisclosure", url: "use-disclosure" },
+            { title: "useElementRect", url: "use-element-rect" },
+            { title: "useMediaQuery", url: "use-media-query" },
+            { title: "usePrevious", url: "use-previous" },
+            { title: "useUpdateEffect", url: "use-update-effect" },
+          ],
+        },
+      ],
+    },
     {
       title: "Charts",
       url: "charts",

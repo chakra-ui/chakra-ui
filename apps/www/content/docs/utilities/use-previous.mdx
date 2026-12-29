@@ -1,0 +1,22 @@
+---
+title: usePrevious
+description: Used to get the previous value of a state or prop.
+links:
+  source: hooks/use-previous.ts
+---
+
+<ExampleTabs name="use-previous-basic" />
+
+## Usage
+
+The `usePrevious` hook returns the value from before the last change. It returns
+`undefined` until the value changes.
+
+```tsx
+import { usePrevious } from "@chakra-ui/react"
+```
+
+```tsx
+const [count, setCount] = useState(0)
+const previous = usePrevious(count)
+```

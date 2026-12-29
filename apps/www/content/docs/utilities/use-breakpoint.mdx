@@ -1,0 +1,72 @@
+---
+title: useBreakpoint
+description: Used to read the current breakpoint and pick values for it.
+links:
+  source: hooks/use-breakpoint.ts
+---
+
+<ExampleTabs name="use-breakpoint-basic" />
+
+## Usage
+
+The `useBreakpoint` hook returns the name of the current breakpoint. The
+`useBreakpointValue` hook returns the value for the current breakpoint.
+
+```tsx
+import { useBreakpoint, useBreakpointValue } from "@chakra-ui/react"
+```
+
+```tsx
+const breakpoint = useBreakpoint()
+const columns = useBreakpointValue({ base: 1, md: 2, lg: 4 })
+```
+
+> For styles, use [responsive style props](/docs/styling/responsive-design)
+> instead. These hooks are for values you need in JavaScript.
+
+## Examples
+
+### Responsive value
+
+Pass an object with a value for each breakpoint. The value for the largest
+matching breakpoint is returned.
+
+<ExampleTabs name="use-breakpoint-value" />
+
+You can also pass an array, with one value per breakpoint starting from `base`.
+
+```tsx
+const columns = useBreakpointValue([1, 2, 3, 4])
+```
+
+### Specific breakpoints
+
+Use the `breakpoints` option to only check some breakpoints.
+
+```tsx
+const breakpoint = useBreakpoint({ breakpoints: ["base", "md", "lg"] })
+```
+
+### Server-side rendering
+
+On the server, the hooks return the `fallback` breakpoint, which is `"base"` by
+default. Set `ssr` to `false` to read the breakpoint on the first client render.
+
+```tsx
+const breakpoint = useBreakpoint({ fallback: "md" })
+const columns = useBreakpointValue({ base: 1, lg: 4 }, { ssr: false })
+```
+
+## Options
+
+`useBreakpointValue` takes these as its second argument, except `breakpoints`.
+
+| Option        | Type                        | Default  | Description                                |
+| ------------- | --------------------------- | -------- | ------------------------------------------ |
+| `fallback`    | `BreakpointName`            | `"base"` | The breakpoint to use on the server        |
+| `ssr`         | `boolean`                   | `true`   | Wait for the client to read the breakpoint |
+| `getWindow`   | `() => Window \| undefined` |          | Returns the `window` to use                |
+| `breakpoints` | `BreakpointName[]`          |          | The breakpoints to check                   |
+
+See [breakpoints](/docs/theming/breakpoints) for the default breakpoint names
+and sizes.

@@ -1,0 +1,275 @@
+---
+title: Tour
+description: Guide users through your interface one highlighted step at a time.
+links:
+  source: components/tour
+  storybook: components-tour--basic
+  recipe: tour
+  ark: https://ark-ui.com/docs/components/tour
+---
+
+<ExampleTabs name="tour-basic" />
+
+## Usage
+
+```jsx
+import { Portal, Tour, useTour } from "@chakra-ui/react"
+```
+
+```jsx
+const tour = useTour({ steps })
+
+<Tour.Root tour={tour}>
+  <Portal>
+    <Tour.Backdrop />
+    <Tour.Spotlight />
+    <Tour.Positioner>
+      <Tour.Content>
+        <Tour.Arrow>
+          <Tour.ArrowTip />
+        </Tour.Arrow>
+        <Tour.CloseTrigger />
+        <Tour.Title />
+        <Tour.Description />
+        <Tour.Control>
+          <Tour.ProgressText />
+          <Tour.Actions>
+            {(actions) =>
+              actions.map((action) => (
+                <Tour.ActionTrigger key={action.label} action={action}>
+                  {action.label}
+                </Tour.ActionTrigger>
+              ))
+            }
+          </Tour.Actions>
+        </Tour.Control>
+      </Tour.Content>
+    </Tour.Positioner>
+  </Portal>
+</Tour.Root>
+```
+
+## Examples
+
+### Step Types
+
+Use the `type` property to set how a step shows: `dialog`, `tooltip`,
+`floating`, or `wait` for a step that pauses until something happens.
+
+<ExampleTabs name="tour-with-step-types" />
+
+### Placement
+
+Use the `placement` property to set where the step sits around its target.
+
+<ExampleTabs name="tour-with-placement" />
+
+### Spotlight
+
+Use `spotlightOffset` and `spotlightRadius` to shape the cutout, and
+`backdrop: false` to hide the backdrop on a step.
+
+<ExampleTabs name="tour-with-spotlight" />
+
+### Prevent Interaction
+
+Use the `preventInteraction` prop to block clicks on the page while the tour is
+open.
+
+<ExampleTabs name="tour-prevent-interaction" />
+
+### Custom Content
+
+Compose the parts directly and read the tour state from `Tour.Context`.
+
+<ExampleTabs name="tour-with-custom-content" />
+
+### Custom Actions
+
+Pass a function as the `action` to send people to a different step with `goto`.
+
+<ExampleTabs name="tour-with-custom-actions" />
+
+### Wait for Action
+
+Use `waitForElementValue`, `waitForEvent` or `waitForElement` in a step's
+`effect` to move on once the user acts.
+
+<ExampleTabs name="tour-wait-for-action" />
+
+### Async Step
+
+Use `waitForPromise` in a step's `effect` to load data, then call `show()`.
+
+<ExampleTabs name="tour-async-step" />
+
+### Start at Step
+
+Pass a step id to `tour.start()` to begin or resume from that step.
+
+<ExampleTabs name="tour-start-at-step" />
+
+### Localization
+
+Use the `translations` prop to change the progress text and close label.
+
+<ExampleTabs name="tour-with-translations" />
+
+## Guides
+
+### Popups Inside a Step
+
+Set `closeOnInteractOutside: false` to keep the tour open while a menu or
+popover is used.
+
+<ExampleTabs name="tour-with-popup" />
+
+### Scrolling
+
+Use the `scrollToTargetFn` prop to control how each target scrolls into view.
+
+<ExampleTabs name="tour-with-scroll-container" />
+
+### Multi-page Tours
+
+Keep `useTour` in a layout that stays mounted across pages. In the step that
+lives on the next page, navigate in its `effect`, wait for the target with
+`waitForElement`, then call `show()`.
+
+```tsx
+"use client"
+
+import { Tour } from "@/components/ui/tour"
+import { useTour, waitForElement } from "@chakra-ui/react"
+import { useRouter } from "next/navigation"
+
+export function OnboardingLayout({ children }) {
+  const router = useRouter()
+
+  const tour = useTour({
+    steps: [
+      {
+        id: "new-project",
+        type: "tooltip",
+        target: () => document.querySelector("#new-project"),
+        title: "Create a project",
+        description: "Projects hold your boards and docs.",
+        actions: [{ label: "Next", action: "next" }],
+      },
+      {
+        id: "settings",
+        type: "tooltip",
+        target: () => document.querySelector("#billing"),
+        title: "Billing lives in settings",
+        description: "Change your plan or download invoices here.",
+        actions: [
+          { label: "Back", action: "prev" },
+          { label: "Done", action: "dismiss" },
+        ],
+        effect({ show }) {
+          router.push("/settings")
+          const [promise, cancel] = waitForElement(() =>
+            document.querySelector("#billing"),
+          )
+          promise.then(show)
+          return cancel
+        },
+      },
+    ],
+  })
+
+  return (
+    <>
+      {children}
+      <Tour tour={tour} />
+    </>
+  )
+}
+```
+
+Going back works the same way: the first step's `effect` can push back to the
+first page before it shows.
+
+### Closed Component
+
+For ease of use, create a closed component composition for the `Tour` component.
+It renders the full anatomy and composes `Button` and `CloseButton`.
+
+<SnippetCode name="tour" />
+
+Alternatively, you can add it to your project using the following command.
+
+```sh
+npx @chakra-ui/cli snippet add tour
+```
+
+```jsx
+import { useTour } from "@chakra-ui/react"
+import { Tour } from "@/components/ui/tour"
+
+const tour = useTour({ steps })
+
+<Tour tour={tour} />
+```
+
+## Accessibility
+
+- Each step is a dialog, labelled by its title and described by its description.
+- Focus moves into the step when it opens and stays inside it.
+- Focus returns to where it was when the tour ends.
+- Step changes are announced to screen readers.
+- Arrow keys don't change steps while focus is in a text field.
+
+## Props
+
+### Root
+
+<PropTable component="Tour" part="Root" />
+
+### Control
+
+<PropTable component="Tour" part="Control" />
+
+### Content
+
+<PropTable component="Tour" part="Content" />
+
+### Positioner
+
+<PropTable component="Tour" part="Positioner" />
+
+### Title
+
+<PropTable component="Tour" part="Title" />
+
+### ActionTrigger
+
+<PropTable component="Tour" part="ActionTrigger" />
+
+### CloseTrigger
+
+<PropTable component="Tour" part="CloseTrigger" />
+
+### ProgressText
+
+<PropTable component="Tour" part="ProgressText" />
+
+### Description
+
+<PropTable component="Tour" part="Description" />
+
+### Arrow
+
+<PropTable component="Tour" part="Arrow" />
+
+### ArrowTip
+
+<PropTable component="Tour" part="ArrowTip" />
+
+### Backdrop
+
+<PropTable component="Tour" part="Backdrop" />
+
+### Spotlight
+
+<PropTable component="Tour" part="Spotlight" />

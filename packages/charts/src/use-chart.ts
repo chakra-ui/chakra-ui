@@ -71,14 +71,17 @@ export function useChart<T = any>(props: UseChartProps<T>) {
 
   const getSeries = (item: unknown) => {
     if (!isObject(item)) return
-    const result = series.find((s) => {
+    const match = series.find((s) => {
       return (
         s.name === item.name ||
         s.name === getProp(item.payload, "name") ||
         s.name === item.dataKey ||
         s.name === getProp(item.payload, "dataKey")
       )
-    }) || { color: undefined }
+    })
+
+    // copy, so one item's color or label doesn't stick to the shared series
+    const result: SeriesItem<T> = { ...match }
 
     result.color ||= getProp(item.payload, "color")
     result.label ||=
@@ -91,9 +94,10 @@ export function useChart<T = any>(props: UseChartProps<T>) {
     return data.reduce((acc, d) => acc + Number(d[key]), 0)
   }
 
-  function getPayloadTotal<T extends { value?: string }>(
-    payload: Array<T> | undefined,
-  ) {
+  // mirrors recharts' tooltip `ValueType` (not exported from the root in 3.7)
+  function getPayloadTotal<
+    T extends { value?: string | number | ReadonlyArray<string | number> },
+  >(payload: Array<T> | undefined) {
     return payload?.reduce((acc, item) => {
       if (!item.value) return acc
       const num = Number(item.value)
@@ -122,7 +126,7 @@ export function useChart<T = any>(props: UseChartProps<T>) {
 
   const sortedData = React.useMemo(() => {
     if (!sort) return data
-    return data.sort((a, b) => {
+    return [...data].sort((a, b) => {
       const aValue = Number(a[sort.by])
       const bValue = Number(b[sort.by])
       return sort.direction === "desc" ? bValue - aValue : aValue - bValue
@@ -135,7 +139,7 @@ export function useChart<T = any>(props: UseChartProps<T>) {
   }
 
   const groupByImpl = (key: ItemDataKey<T>) => {
-    return groupBy(data, key)
+    return groupBy(sortedData, key)
   }
 
   return {

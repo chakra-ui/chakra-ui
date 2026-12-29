@@ -1,0 +1,49 @@
+---
+title: useMediaQuery
+description: Used to check if CSS media queries match.
+links:
+  source: hooks/use-media-query.ts
+---
+
+<ExampleTabs name="use-media-query-basic" />
+
+## Usage
+
+The `useMediaQuery` hook takes a list of media queries and returns whether each
+one matches. It updates when they change.
+
+```tsx
+import { useMediaQuery } from "@chakra-ui/react"
+```
+
+```tsx
+const [isWide, prefersDark] = useMediaQuery([
+  "(min-width: 768px)",
+  "(prefers-color-scheme: dark)",
+])
+```
+
+> For styles, use [responsive style props](/docs/styling/responsive-design)
+> instead. This hook is for values you need in JavaScript.
+
+## Examples
+
+### Server-side rendering
+
+On the server, each query returns its `fallback` value, or `false`. Set `ssr` to
+`false` to check the queries on the first client render.
+
+```tsx
+const [isWide] = useMediaQuery(["(min-width: 768px)"], {
+  fallback: [true],
+  ssr: false,
+})
+```
+
+## Options
+
+| Option      | Type                        | Default | Description                              |
+| ----------- | --------------------------- | ------- | ---------------------------------------- |
+| `fallback`  | `boolean[]`                 | `[]`    | The values to use on the server          |
+| `ssr`       | `boolean`                   | `true`  | Wait for the client to check the queries |
+| `getWindow` | `() => Window \| undefined` |         | Returns the `window` to use              |

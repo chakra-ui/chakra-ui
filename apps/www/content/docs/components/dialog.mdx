@@ -86,6 +86,9 @@ component.
 
 <ExampleTabs name="dialog-controlled" />
 
+To manage the open state with a hook, see
+[`useDisclosure`](/docs/utilities/use-disclosure#with-a-dialog).
+
 ### Multiple Triggers
 
 Don't mount a dialog per row. Put `value` on each `Trigger` under one `Root`.
@@ -135,6 +138,14 @@ confirmation.
 Use the `initialFocusEl` prop to set the initial focus of the dialog component.
 
 <ExampleTabs name="dialog-with-initial-focus" />
+
+Without `initialFocusEl`, focus moves to the first element marked
+`data-autofocus`, falling back to the first tabbable element that is not marked
+`data-no-autofocus`.
+
+```tsx
+<Input data-autofocus />
+```
 
 ### Inside Scroll
 

@@ -81,6 +81,12 @@ Here's how to use the field component with a native select.
 
 <ExampleTabs name="field-with-native-select" />
 
+### Target Control
+
+Set the `target` prop on `Field.Root` to the item the label should point to.
+
+<ExampleTabs name="field-with-target-control" />
+
 ### Required
 
 Pass the `required` prop to `Field.Root` and use the `Field.RequiredIndicator`
@@ -115,10 +121,16 @@ The Field component has multiple slots that can be customized. Use the
 [Explorer](#explorer) below to see all available slots.
 
 ```tsx title="theme.ts"
-import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
-import { fieldSlotRecipe } from "@chakra-ui/react/recipes"
+import {
+  createSystem,
+  defaultConfig,
+  defineConfig,
+  defineSlotRecipe,
+} from "@chakra-ui/react"
+import { fieldAnatomy } from "@chakra-ui/react/anatomy"
 
-const customFieldRecipe = fieldSlotRecipe.extend({
+const customFieldRecipe = defineSlotRecipe({
+  slots: fieldAnatomy.keys(),
   base: {
     label: {
       color: "blue.600",
@@ -154,7 +166,8 @@ export const system = createSystem(defaultConfig, config)
 Extend the Field recipe to add new layout or style variants:
 
 ```tsx title="theme.ts"
-const customFieldRecipe = fieldSlotRecipe.extend({
+const customFieldRecipe = defineSlotRecipe({
+  slots: fieldAnatomy.keys(),
   variants: {
     variant: {
       // Add a new style variant

@@ -12,6 +12,7 @@ import { codeBlockSlotRecipe } from "./recipes/code-block"
 import { collapsibleSlotRecipe } from "./recipes/collapsible"
 import { colorPickerSlotRecipe } from "./recipes/color-picker"
 import { comboboxSlotRecipe } from "./recipes/combobox"
+import { commandSlotRecipe } from "./recipes/command"
 import { dataListSlotRecipe } from "./recipes/data-list"
 import { dateInputSlotRecipe } from "./recipes/date-input"
 import { datePickerSlotRecipe } from "./recipes/date-picker"
@@ -29,6 +30,7 @@ import { listboxSlotRecipe } from "./recipes/listbox"
 import { marqueeSlotRecipe } from "./recipes/marquee"
 import { menuSlotRecipe } from "./recipes/menu"
 import { nativeSelectSlotRecipe } from "./recipes/native-select"
+import { navigationMenuSlotRecipe } from "./recipes/navigation-menu"
 import { numberInputSlotRecipe } from "./recipes/number-input"
 import { pinInputSlotRecipe } from "./recipes/pin-input"
 import { popoverSlotRecipe } from "./recipes/popover"
@@ -54,6 +56,7 @@ import { tagsInputSlotRecipe } from "./recipes/tags-input"
 import { timelineSlotRecipe } from "./recipes/timeline"
 import { toastSlotRecipe } from "./recipes/toast"
 import { tooltipSlotRecipe } from "./recipes/tooltip"
+import { tourSlotRecipe } from "./recipes/tour"
 import { treeViewSlotRecipe } from "./recipes/tree-view"
 
 export const slotRecipes = {
@@ -83,6 +86,7 @@ export const slotRecipes = {
   list: listSlotRecipe,
   listbox: listboxSlotRecipe,
   menu: menuSlotRecipe,
+  navigationMenu: navigationMenuSlotRecipe,
   nativeSelect: nativeSelectSlotRecipe,
   numberInput: numberInputSlotRecipe,
   pinInput: pinInputSlotRecipe,
@@ -96,6 +100,7 @@ export const slotRecipes = {
   segmentGroup: segmentGroupSlotRecipe,
   select: selectSlotRecipe,
   combobox: comboboxSlotRecipe,
+  command: commandSlotRecipe,
   slider: sliderSlotRecipe,
   splitter: splitterSlotRecipe,
   stat: statSlotRecipe,
@@ -107,6 +112,7 @@ export const slotRecipes = {
   tagsInput: tagsInputSlotRecipe,
   toast: toastSlotRecipe,
   tooltip: tooltipSlotRecipe,
+  tour: tourSlotRecipe,
   status: statusSlotRecipe,
   timeline: timelineSlotRecipe,
   colorPicker: colorPickerSlotRecipe,

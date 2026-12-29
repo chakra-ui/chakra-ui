@@ -101,7 +101,7 @@ By donating \$5 or more you can support the ongoing development of this project.
 We'll appreciate some support. Thank you to all our supporters! 🙏
 [[Contribute](https://opencollective.com/chakra-ui/contribute)]
 
-<a href="https://opencollective.com/chakra-ui"><img src="https://opencollective.com/chakra-ui/individuals.svg?width=890" /></a>
+<a href="https://opencollective.com/chakra-ui"><img alt="Chakra UI and its individual supporters on Open Collective" src="https://opencollective.com/chakra-ui/individuals.svg?width=890" /></a>
 
 ## Testimonials
 

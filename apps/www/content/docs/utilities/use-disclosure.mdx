@@ -1,0 +1,63 @@
+---
+title: useDisclosure
+description: Used to manage the open and closed state of a component.
+links:
+  source: hooks/use-disclosure.ts
+---
+
+<ExampleTabs name="use-disclosure-basic" />
+
+## Usage
+
+The `useDisclosure` hook returns the open state and functions to open, close,
+and toggle it.
+
+```tsx
+import { useDisclosure } from "@chakra-ui/react"
+```
+
+```tsx
+const { open, onOpen, onClose, onToggle } = useDisclosure()
+```
+
+## Examples
+
+### Dialog
+
+Pass `open` to the dialog, and call `onOpen` or `onClose` from `onOpenChange`.
+
+<ExampleTabs name="use-disclosure-with-dialog" />
+
+### Controlled
+
+Pass `open` to control the state from the parent. The returned functions call
+`onOpen` and `onClose`, but don't change the value themselves.
+
+```tsx
+const [open, setOpen] = useState(false)
+
+const disclosure = useDisclosure({
+  open,
+  onOpen: () => setOpen(true),
+  onClose: () => setOpen(false),
+})
+```
+
+## Options
+
+| Option        | Description                                    |
+| ------------- | ---------------------------------------------- |
+| `defaultOpen` | The initial open state. Defaults to `false`.   |
+| `open`        | The controlled open state.                     |
+| `onOpen`      | Called when `onOpen` or `onToggle` opens it.   |
+| `onClose`     | Called when `onClose` or `onToggle` closes it. |
+
+## Return value
+
+| Value      | Description                                                |
+| ---------- | ---------------------------------------------------------- |
+| `open`     | Whether it's open.                                         |
+| `onOpen`   | Opens it.                                                  |
+| `onClose`  | Closes it.                                                 |
+| `onToggle` | Opens it if closed, closes it if open.                     |
+| `setOpen`  | Sets the open state without calling `onOpen` or `onClose`. |

@@ -1,0 +1,30 @@
+---
+title: useCallbackRef
+description: Used to keep a function stable while it reads the latest values.
+links:
+  source: hooks/use-callback-ref.ts
+---
+
+## Usage
+
+The `useCallbackRef` hook returns a function that never changes, but always
+calls your latest callback. It works like React's `useEffectEvent`.
+
+```tsx
+import { useCallbackRef } from "@chakra-ui/react"
+```
+
+```tsx
+const onTick = useCallbackRef(() => {
+  console.log(count)
+})
+
+useEffect(() => {
+  const id = setInterval(onTick, 1000)
+  return () => clearInterval(id)
+}, [onTick])
+```
+
+The interval starts once, and `onTick` still logs the latest `count`.
+
+> Call it in event handlers and effects, not during render.
