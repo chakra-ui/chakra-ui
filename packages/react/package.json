@@ -7,7 +7,8 @@
   "module": "dist/esm/index.js",
   "types": "dist/types/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "styled-system"
   ],
   "sideEffects": false,
   "publishConfig": {
@@ -53,6 +54,7 @@
   },
   "devDependencies": {
     "@emotion/react": "11.14.0",
+    "@pandacss/dev": "2.8.0",
     "fast-safe-stringify": "^2.1.1",
     "react": "19.2.6",
     "react-dom": "19.2.6",
@@ -61,10 +63,11 @@
   "scripts": {
     "prepack": "tsx ../../scripts/conditions.ts",
     "postpack": "tsx ../../scripts/conditions.ts --restore",
-    "build:fast": "tsx ../../scripts/build/main.ts",
-    "build": "tsx ../../scripts/build/main.ts --dts",
+    "codegen": "panda codegen --clean --max-warnings=0 && panda lib",
+    "build:fast": "pnpm codegen && tsx ../../scripts/build/main.ts",
+    "build": "pnpm codegen && tsx ../../scripts/build/main.ts --dts",
     "dev": "pnpm build:fast --watch",
-    "clean": "rimraf dist .turbo",
+    "clean": "rimraf dist styled-system .turbo",
     "typedocs": "tsx scripts/typedocs.ts",
     "typecheck": "tsgo --noEmit"
   },
@@ -168,6 +171,42 @@
         "default": "./dist/cjs/components/*/index.cjs"
       }
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./panda/*": "./dist/panda/*",
+    "./css": {
+      "types": "./styled-system/css/index.d.ts",
+      "default": "./styled-system/css/index.js"
+    },
+    "./css/*": {
+      "types": "./styled-system/css/*.d.ts",
+      "default": "./styled-system/css/*.js"
+    },
+    "./recipes": {
+      "types": "./styled-system/recipes/index.d.ts",
+      "default": "./styled-system/recipes/index.js"
+    },
+    "./recipes/*": {
+      "types": "./styled-system/recipes/*.d.ts",
+      "default": "./styled-system/recipes/*.js"
+    },
+    "./jsx": {
+      "types": "./styled-system/jsx/index.d.ts",
+      "default": "./styled-system/jsx/index.js"
+    },
+    "./jsx/*": {
+      "types": "./styled-system/jsx/*.d.ts",
+      "default": "./styled-system/jsx/*.js"
+    },
+    "./tokens": {
+      "types": "./styled-system/tokens/index.d.ts",
+      "default": "./styled-system/tokens/index.js"
+    },
+    "./helpers": {
+      "types": "./styled-system/helpers.d.ts",
+      "default": "./styled-system/helpers.js"
+    },
+    "./types": {
+      "types": "./styled-system/types/index.d.ts"
+    }
   }
 }

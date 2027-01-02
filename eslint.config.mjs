@@ -24,6 +24,7 @@ export default defineConfig([
     "**/coverage",
     "**/.next",
     "**/build",
+    "packages/react/styled-system",
   ]),
   {
     extends: fixupConfigRules(

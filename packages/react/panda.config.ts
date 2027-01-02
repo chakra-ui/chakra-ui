@@ -1,10 +1,11 @@
-import preset from "@chakra-ui/panda-preset"
 import { defineConfig } from "@pandacss/dev"
+import preset from "../panda-preset/src"
 
 export default defineConfig({
   presets: [preset],
   include: [],
-  outdir: "dist",
+  outdir: "styled-system",
+  importMap: "@chakra-ui/react",
   forceImportExtension: true,
   jsxFramework: "react",
   jsxFactory: "chakra",

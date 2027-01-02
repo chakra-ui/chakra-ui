@@ -116,18 +116,25 @@ tokens/     token + colour-palette access
 types/      SystemStyleObject and friends
 ```
 
-Chakra component source imports only from the styled-system package root, never
-a relative path:
+The output is generated into `@chakra-ui/react` itself and published as subpaths
+of it, which is the shape `designSystem` expects. There is no separate
+styled-system package. Chakra component source imports from those subpaths,
+never a relative path:
 
 ```tsx
-import { css, cx } from "@chakra-ui/styled-system/css"
-import { button } from "@chakra-ui/styled-system/recipes"
+import { css, cx } from "@chakra-ui/react/css"
+import { button } from "@chakra-ui/react/recipes"
 ```
 
-The same specifier resolves two ways. In our repo and in a default install it is
-the published package. In a Panda-aware app it is mapped to the app's generated
-output, so app-added tokens and variants are what the component actually gets —
-in CSS and in types.
+In a default install those subpaths are the published output. That is enough for
+app-added tokens and for new values of an existing variant: they reach the CSS,
+and the component picks them up.
+
+It is not enough for anything the published runtime has to know about. App-added
+conditions, utilities and new variant names are ignored by Chakra components
+unless the subpaths are aliased to the app's generated output. App-added recipe
+variants are also missing from component types. See
+[Distribution](#9-distribution).
 
 ## Areas of Chakra that change
 
@@ -208,10 +215,11 @@ With the theme in config there is nothing to carry. Colour mode stays: the
 
 ### 9. Distribution
 
-Chakra CI publishes the generated styled-system, the preset, and the build info.
-Apps need runtime aliases and TypeScript paths for the styled-system root —
-Vite, Next webpack, and Next Turbopack each differ. Shape and generation are
-specified in the Panda migration note.
+Chakra CI publishes the generated output, the preset, and the build info, all
+inside `@chakra-ui/react`. Apps that add conditions, utilities or new variant
+names also need the `css`, `recipes`, `jsx` and `tokens` subpaths aliased to
+their own output — Vite, Next webpack, and Next Turbopack each differ. Shape and
+generation are specified in the Panda migration note.
 
 **Done when:** one documented line of app setup per framework.
 
@@ -268,8 +276,8 @@ config:
 1. Does `@chakra-ui/panda-preset` become `@chakra-ui/theme`, with
    `@chakra-ui/react` as the design system? Panda's docs draw exactly that line
    between shipping a preset and shipping a design system.
-2. Does the styled-system package keep its own codegen, or does the app generate
-   everything?
+2. Can Panda apply app-added conditions, utilities and recipe variants to a
+   design system's components without a bundler alias?
 3. What replaces `*PropsProvider`? It is a `React.Provider` taking
    `value={{ … }}`, which build-time extraction cannot see. Panda's own provider
    takes variant props directly.
