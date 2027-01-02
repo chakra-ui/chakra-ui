@@ -12,6 +12,7 @@ overrides:
   "@internationalized/date": 3.12.4
 
 allowBuilds:
+  "@parcel/watcher": false
   esbuild: true
   sharp: true
   unrs-resolver: true
