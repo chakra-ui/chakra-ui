@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Flex, For, Stack, Text, defaultSystem } from "@chakra-ui/react"
+import { Flex, For, Stack, Text, chakra, defaultSystem } from "@chakra-ui/react"
 import { TokenDoc } from "./token-doc"
 
 const { tokens } = defaultSystem
@@ -74,7 +74,7 @@ export const SizesTokenDoc = () => {
                     </Text>
                   )}
                   {item.name === "tokenSizes" && (
-                    <Box
+                    <chakra.div
                       bg="pink.200"
                       height="4"
                       width={`min(${token.originalValue}, 60%)`}

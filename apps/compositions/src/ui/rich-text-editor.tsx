@@ -1,7 +1,11 @@
 "use client"
 
-import type { BoxProps, StackProps, SystemStyleObject } from "@chakra-ui/react"
-import { Box, HStack, StackSeparator, defineStyle } from "@chakra-ui/react"
+import type {
+  HTMLChakraProps,
+  StackProps,
+  SystemStyleObject,
+} from "@chakra-ui/react"
+import { HStack, StackSeparator, chakra, defineStyle } from "@chakra-ui/react"
 import { Editor, EditorContent } from "@tiptap/react"
 import {
   RichTextEditorContext,
@@ -148,7 +152,7 @@ const proseMirrorBaseCss = defineStyle({
   },
 })
 
-export interface RichTextEditorProps extends BoxProps {
+export interface RichTextEditorProps extends HTMLChakraProps<"div"> {
   editor: Editor | null
   disabled?: boolean
 }
@@ -161,14 +165,14 @@ export const RichTextEditorRoot = React.forwardRef<
   const contextValue = React.useMemo(() => ({ editor }), [editor])
   return (
     <RichTextEditorContext.Provider value={contextValue}>
-      <Box
+      <chakra.div
         ref={ref}
         data-disabled={disabled || undefined}
         css={[proseMirrorBaseCss, css]}
         {...rest}
       >
         {children}
-      </Box>
+      </chakra.div>
     </RichTextEditorContext.Provider>
   )
 })

@@ -20,7 +20,14 @@ export default definePreset({
     keyframes,
     tokens,
     semanticTokens,
-    recipes,
+    recipes: {
+      ...recipes,
+      button: {
+        ...recipes.button,
+        // every component that takes the button's variants
+        jsx: ["Button", "ButtonGroup", "CloseButton", "IconButton"],
+      },
+    },
     slotRecipes,
     textStyles,
     layerStyles,

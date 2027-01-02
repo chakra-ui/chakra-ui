@@ -1,8 +1,7 @@
 "use client"
 
-import type { BoxProps, StackProps, Tokens } from "@chakra-ui/react"
+import type { HTMLChakraProps, StackProps, Tokens } from "@chakra-ui/react"
 import {
-  Box,
   ColorSwatch,
   Flex,
   FormatNumber,
@@ -10,6 +9,7 @@ import {
   Span,
   Stack,
   Text,
+  chakra,
 } from "@chakra-ui/react"
 import * as React from "react"
 import type { UseChartReturn } from "../use-chart"
@@ -99,7 +99,7 @@ export function BarSegmentBar(props: BarSegmentBarProps) {
   return (
     <HStack pos="relative" gap="1" {...rest}>
       {chart.data.map((item) => (
-        <Box
+        <chakra.div
           pos="relative"
           key={item.name}
           flexShrink="0"
@@ -119,7 +119,7 @@ export function BarSegmentBar(props: BarSegmentBarProps) {
           {typeof tooltip === "boolean" && tooltip && (
             <BarSegmentTooltip payload={item} />
           )}
-        </Box>
+        </chakra.div>
       ))}
       {children}
     </HStack>
@@ -128,7 +128,7 @@ export function BarSegmentBar(props: BarSegmentBarProps) {
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface BarSegmentReferenceProps extends BoxProps {
+export interface BarSegmentReferenceProps extends HTMLChakraProps<"div"> {
   value: number
   label?: React.ReactNode
 }
@@ -138,7 +138,7 @@ export function BarSegmentReference(props: BarSegmentReferenceProps) {
   const chart = React.useContext(ChartContext)
   const getPercent = (value: number) => chart.getValuePercent("value", value)
   return (
-    <Box
+    <chakra.div
       h={label ? "150%" : "100%"}
       pos="absolute"
       insetStart={`var(--bar-percent)`}
@@ -159,7 +159,7 @@ export function BarSegmentReference(props: BarSegmentReferenceProps) {
           </Span>
         )}
       </Flex>
-    </Box>
+    </chakra.div>
   )
 }
 

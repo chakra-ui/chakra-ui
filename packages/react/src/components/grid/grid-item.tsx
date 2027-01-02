@@ -3,13 +3,13 @@
 import { forwardRef, useMemo } from "react"
 import {
   type ConditionalValue,
+  type HTMLChakraProps,
   type SystemStyleObject,
   chakra,
 } from "../../styled-system"
 import { compact, mapObject } from "../../utils"
-import type { BoxProps } from "../box"
 
-export interface GridItemProps extends BoxProps {
+export interface GridItemProps extends HTMLChakraProps<"div"> {
   area?: SystemStyleObject["gridArea"] | undefined
   colSpan?: ConditionalValue<number | "auto"> | undefined
   colStart?: ConditionalValue<number | "auto"> | undefined

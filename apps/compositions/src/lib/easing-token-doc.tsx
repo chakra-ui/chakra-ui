@@ -1,6 +1,12 @@
 "use client"
 
-import { Box, SimpleGrid, Stack, Text, defaultSystem } from "@chakra-ui/react"
+import {
+  SimpleGrid,
+  Stack,
+  Text,
+  chakra,
+  defaultSystem,
+} from "@chakra-ui/react"
 import { TokenDoc } from "./token-doc"
 
 const { tokens } = defaultSystem
@@ -15,7 +21,7 @@ export const EasingTokenDoc = () => {
         {allEasings.map((token) => {
           return (
             <Stack key={token.name}>
-              <Box
+              <chakra.div
                 boxSize="200px"
                 bg="pink.200"
                 animationName="slide-to-right-full"

@@ -164,9 +164,9 @@ artifact and introduces tag matching as a real concern.
 ### 3. The factory
 
 `factory.tsx` becomes Panda's generated factory. Behaviour to preserve: `as`,
-`asChild`, style props, `unstyled`, `shouldForwardProp`. `asChild` is the one
-that does not survive as-is — Ark v6 replaces it with a `render` prop, which is
-the moment to drop it from the factory.
+`asChild`, style props, `unstyled`, `shouldForwardProp`. The generated factory
+has no `asChild`, so components wrap Ark's (`chakra(ark.div)`), which supports
+both `asChild` and `render` in v6.
 
 **Done when:** `chakra.div` and `chakra("button", recipe)` cover current usage.
 

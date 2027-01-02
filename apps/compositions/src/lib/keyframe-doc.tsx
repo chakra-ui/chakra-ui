@@ -1,12 +1,12 @@
 "use client"
 
 import {
-  Box,
   Center,
   SimpleGrid,
   Stack,
   Text,
   VStack,
+  chakra,
   defaultSystem,
 } from "@chakra-ui/react"
 import { TokenDoc } from "./token-doc"
@@ -24,7 +24,7 @@ export const KeyframeDoc = () => {
         {allKeyframes.map((animationName) => {
           return (
             <Stack key={animationName}>
-              <Box
+              <chakra.div
                 boxSize="12"
                 bg="pink.200"
                 animation={`${animationName} 1s ease-in-out infinite alternate`}
@@ -52,7 +52,7 @@ export const DurationTokenDoc = () => {
           return (
             <VStack key={durationName}>
               <Center h="20">
-                <Box
+                <chakra.div
                   bg="pink.200"
                   height="1"
                   width="20"

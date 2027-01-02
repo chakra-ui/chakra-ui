@@ -60,9 +60,9 @@ export const ColorModeButton = React.forwardRef<
         variant="ghost"
         aria-label="Toggle color mode"
         size="sm"
+        _icon={{ width: "5", height: "5" }}
         ref={ref}
         {...props}
-        css={[{ _icon: { width: "5", height: "5" } }, props.css]}
       >
         <ColorModeIcon />
       </IconButton>

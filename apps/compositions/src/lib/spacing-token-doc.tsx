@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Flex, Stack, Text, defaultSystem } from "@chakra-ui/react"
+import { Flex, Stack, Text, chakra, defaultSystem } from "@chakra-ui/react"
 import { TokenDoc } from "./token-doc"
 
 const { tokens } = defaultSystem
@@ -40,13 +40,13 @@ export const SpacingTokenDoc = () => {
             <Text width="100px" color="fg.muted">
               {token.extensions.pixelValue}
             </Text>
-            <Box flex="1">
-              <Box
+            <chakra.div flex="1">
+              <chakra.div
                 bg="pink.200"
                 height="4"
                 width={token.extensions.cssVar!.ref}
               />
-            </Box>
+            </chakra.div>
           </Flex>
         ))}
       </Stack>

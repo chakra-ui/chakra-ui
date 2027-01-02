@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  Box,
   Button,
   Command,
   EmptyState,
@@ -10,6 +9,7 @@ import {
   KbdGroup,
   Portal,
   VStack,
+  chakra,
   useCommandCollection,
 } from "@chakra-ui/react"
 import { useState } from "react"
@@ -61,7 +61,7 @@ export const CommandWithEmptyState = () => {
               <Command.List>
                 {command.collection.items.map((item) => (
                   <Command.Item item={item} key={item.value}>
-                    <Box boxSize="2.5" rounded="full" bg={item.color} />
+                    <chakra.div boxSize="2.5" rounded="full" bg={item.color} />
                     <Command.ItemText highlight>{item.label}</Command.ItemText>
                   </Command.Item>
                 ))}

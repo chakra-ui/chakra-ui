@@ -6,7 +6,7 @@ export {
   CardHeader,
   CardTitle,
   CardDescription,
-  useCardStyles,
+  useCardClassNames,
 } from "./card"
 
 export type {

@@ -1,6 +1,11 @@
 "use client"
 
-import { Box, type BoxProps, IconButton, defineStyle } from "@chakra-ui/react"
+import {
+  type HTMLChakraProps,
+  IconButton,
+  chakra,
+  defineStyle,
+} from "@chakra-ui/react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { LuCheck, LuCopy } from "react-icons/lu"
 
@@ -27,7 +32,7 @@ const preStyle = defineStyle({
   },
 })
 
-export const Pre = (props: BoxProps) => {
+export const Pre = (props: HTMLChakraProps<"div">) => {
   const [copied, setCopied] = useState(false)
   const isShiki = props.className?.includes("shiki")
 
@@ -52,14 +57,14 @@ export const Pre = (props: BoxProps) => {
 
   if (isShiki) {
     return (
-      <Box position="relative" marginY="1.6em">
-        <Box
+      <chakra.div position="relative" marginY="1.6em">
+        <chakra.div
           as="pre"
           {...props}
           ref={ref}
           css={{ ...preStyle, marginY: "0" }}
         />
-        <Box pos="absolute" top="3" right="3.5" className="dark">
+        <chakra.div pos="absolute" top="3" right="3.5" className="dark">
           <IconButton
             onClick={onCopy}
             colorPalette="gray"
@@ -68,17 +73,17 @@ export const Pre = (props: BoxProps) => {
           >
             {copied ? <LuCheck /> : <LuCopy />}
           </IconButton>
-        </Box>
-      </Box>
+        </chakra.div>
+      </chakra.div>
     )
   }
 
-  return <Box as="pre" {...props} ref={ref} css={preStyle} />
+  return <chakra.div as="pre" {...props} ref={ref} css={preStyle} />
 }
 
-export const Code = (props: BoxProps) => {
+export const Code = (props: HTMLChakraProps<"div">) => {
   return (
-    <Box
+    <chakra.div
       as="code"
       {...props}
       css={{

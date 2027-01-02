@@ -8,12 +8,12 @@ import type {
 } from "@chakra-ui/react"
 import {
   AbsoluteCenter,
-  Box,
   Flex,
   HStack,
   Show,
   Stack,
   Text,
+  chakra,
 } from "@chakra-ui/react"
 import * as React from "react"
 import { type UseChartReturn } from "../use-chart"
@@ -39,9 +39,9 @@ export interface BarListRootProps extends StackProps, ChartProps {
 export function BarListRoot(props: BarListRootProps) {
   const { chart, barSize = "10", children, ...rest } = props
   return (
-    <Box {...rest} css={{ "--bar-size": chart.size(barSize) }}>
+    <chakra.div {...rest} css={{ "--bar-size": chart.size(barSize) }}>
       <ChartContext.Provider value={chart}>{children}</ChartContext.Provider>
-    </Box>
+    </chakra.div>
   )
 }
 
@@ -128,12 +128,12 @@ export function BarListBar(props: BarListBarProps) {
             chart.setHighlightedSeries(null)
           }}
         >
-          <Box pos="relative" flex="1" className="group">
+          <chakra.div pos="relative" flex="1" className="group">
             {typeof tooltip === "function" ? tooltip({ payload: item }) : null}
             {typeof tooltip === "boolean" && tooltip && (
               <BarListTooltip payload={item} />
             )}
-            <Box
+            <chakra.div
               pos="absolute"
               insetStart="0"
               h="full"
@@ -158,7 +158,7 @@ export function BarListBar(props: BarListBarProps) {
                 {label?.({ payload: item, index })}
               </Show>
             </HStack>
-          </Box>
+          </chakra.div>
         </HStack>
       ))}
     </Stack>

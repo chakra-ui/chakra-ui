@@ -37,8 +37,8 @@ test keeps the utilities in step.
 
 **Item 8 in practice.** Chakra covers the two missing pieces itself. A root that
 needs extra context (`Alert` and its status) renders the provider around the
-`withProvider` part. `forwardAsChild` goes away when Ark v6 replaces `asChild`
-with a `render` prop.
+`withProvider` part. `forwardAsChild` isn't needed: components wrap Ark's
+factory (`chakra(ark.div)`), which handles both `asChild` and `render`.
 
 ## 1. No auto base/preset in v2
 
@@ -154,6 +154,8 @@ components rely on API the generated context doesn't expose:
 - **`PropsProvider`** — a subtree default-props provider
   (`<CardPropsProvider>`), re-exported per slot component today.
 - **`forwardAsChild`** — asChild forwarding on the provider root.
+- **`unstyled` on the root** — the generated context drops only the root's own
+  class. The parts keep theirs, where the Emotion context cleared every slot.
 
 Options: Panda exposes
 `useStyles`/`wrapElement`/`PropsProvider`/`forwardAsChild` on the generated

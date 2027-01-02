@@ -1,6 +1,6 @@
 "use client"
 
-import type { ButtonProps, RecipeProps } from "@chakra-ui/react"
+import type { ButtonProps } from "@chakra-ui/react"
 import {
   Button,
   FileUpload as ChakraFileUpload,
@@ -9,8 +9,9 @@ import {
   Span,
   Text,
   useFileUploadContext,
-  useRecipe,
 } from "@chakra-ui/react"
+import { cx } from "@chakra-ui/react/css"
+import { type InputVariantProps, input } from "@chakra-ui/react/recipes"
 import * as React from "react"
 import { LuFile, LuUpload, LuX } from "react-icons/lu"
 
@@ -129,14 +130,13 @@ export const FileUploadList = React.forwardRef<
 
 type Assign<T, U> = Omit<T, keyof U> & U
 
-interface FileInputProps extends Assign<ButtonProps, RecipeProps<"input">> {
+interface FileInputProps extends Assign<ButtonProps, InputVariantProps> {
   placeholder?: React.ReactNode
 }
 
 export const FileInput = React.forwardRef<HTMLButtonElement, FileInputProps>(
   function FileInput(props, ref) {
-    const inputRecipe = useRecipe({ key: "input" })
-    const [recipeProps, restProps] = inputRecipe.splitVariantProps(props)
+    const [variantProps, restProps] = input.splitVariantProps(props)
     const { placeholder = "Select file(s)", ...rest } = restProps
     return (
       <ChakraFileUpload.Trigger asChild>
@@ -145,7 +145,7 @@ export const FileInput = React.forwardRef<HTMLButtonElement, FileInputProps>(
           py="0"
           ref={ref}
           {...rest}
-          css={[inputRecipe(recipeProps), props.css]}
+          className={cx(input(variantProps), props.className)}
         >
           <ChakraFileUpload.Context>
             {({ acceptedFiles }) => {

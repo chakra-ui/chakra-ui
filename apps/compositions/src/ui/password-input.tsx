@@ -7,12 +7,12 @@ import type {
   StackProps,
 } from "@chakra-ui/react"
 import {
-  Box,
   HStack,
   IconButton,
   Input,
   InputGroup,
   Stack,
+  chakra,
   mergeRefs,
   useControllableState,
 } from "@chakra-ui/react"
@@ -126,7 +126,7 @@ export const PasswordStrengthMeter = React.forwardRef<
     <Stack align="flex-end" gap="1" ref={ref} {...rest}>
       <HStack width="full" {...rest}>
         {Array.from({ length: max }).map((_, index) => (
-          <Box
+          <chakra.div
             key={index}
             height="1"
             flex="1"

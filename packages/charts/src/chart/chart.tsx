@@ -1,8 +1,7 @@
 "use client"
 
-import type { BoxProps } from "@chakra-ui/react"
+import type { HTMLChakraProps } from "@chakra-ui/react"
 import {
-  Box,
   ColorSwatch,
   Flex,
   HStack,
@@ -10,6 +9,7 @@ import {
   Span,
   Stack,
   Text,
+  chakra,
   defineStyle,
 } from "@chakra-ui/react"
 import { createContext, useContext, useMemo } from "react"
@@ -30,7 +30,7 @@ const useChartContext = () => useContext(ChartContext)
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-export interface ChartRootProps<T> extends BoxProps {
+export interface ChartRootProps<T> extends HTMLChakraProps<"div"> {
   children: React.ReactElement
   chart: UseChartReturn<T>
 }
@@ -65,14 +65,14 @@ export function ChartRoot<T>(props: ChartRootProps<T>) {
   const { children, css, chart, ...rest } = props
   return (
     <ChartContext.Provider value={chart}>
-      <Box
+      <chakra.div
         aspectRatio="landscape"
         textStyle="xs"
         css={[baseCss, css]}
         {...rest}
       >
         {children}
-      </Box>
+      </chakra.div>
     </ChartContext.Provider>
   )
 }
@@ -261,7 +261,7 @@ export function ChartTooltip(props: ChartTooltipProps) {
     >
       {!hideLabel && <Text fontWeight="medium">{tooltipLabel}</Text>}
 
-      <Box>
+      <chakra.div>
         {payload.map((item, index) => {
           const config = chart.getSeries(item)
           if (render) return render(item.payload)
@@ -306,7 +306,7 @@ export function ChartTooltip(props: ChartTooltipProps) {
             </Flex>
           )
         })}
-      </Box>
+      </chakra.div>
 
       {showTotal && total != null && (
         <>

@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Spinner, Stack, useSlotRecipe } from "@chakra-ui/react"
+import { Spinner, Stack, chakra, useSlotRecipe } from "@chakra-ui/react"
 import {
   HiCheckCircle,
   HiExclamationCircle,
@@ -14,83 +14,91 @@ export const ToasterStatic = () => {
 
   return (
     <Stack gap="8">
-      <Box width="420px" css={styles.root}>
+      <chakra.div width="420px" css={styles.root}>
         <Spinner size="sm" color="red" />
         <Stack gap="1" flex="1" maxWidth="100%">
-          <Box css={styles.title}>Loading...</Box>
-          <Box css={styles.description}>Some description of the loading.</Box>
+          <chakra.div css={styles.title}>Loading...</chakra.div>
+          <chakra.div css={styles.description}>
+            Some description of the loading.
+          </chakra.div>
         </Stack>
-        <Box as="button" css={styles.actionTrigger}>
+        <chakra.div as="button" css={styles.actionTrigger}>
           Retry
-        </Box>
-        <Box
+        </chakra.div>
+        <chakra.div
           as="button"
           css={styles.closeTrigger}
           className="chakra-toast__closeTrigger"
         >
           <HiX />
-        </Box>
-      </Box>
+        </chakra.div>
+      </chakra.div>
 
-      <Box data-type="error" width="420px" css={styles.root}>
-        <Box css={styles.indicator} asChild>
+      <chakra.div data-type="error" width="420px" css={styles.root}>
+        <chakra.div css={styles.indicator} asChild>
           <HiXCircle />
-        </Box>
+        </chakra.div>
         <Stack gap="1" flex="1" maxWidth="100%">
-          <Box css={styles.title}>Error</Box>
-          <Box css={styles.description}>Some description of the error</Box>
+          <chakra.div css={styles.title}>Error</chakra.div>
+          <chakra.div css={styles.description}>
+            Some description of the error
+          </chakra.div>
         </Stack>
-        <Box as="button" css={styles.actionTrigger}>
+        <chakra.div as="button" css={styles.actionTrigger}>
           Retry
-        </Box>
-        <Box
+        </chakra.div>
+        <chakra.div
           as="button"
           css={styles.closeTrigger}
           className="chakra-toast__closeTrigger"
         >
           <HiX />
-        </Box>
-      </Box>
+        </chakra.div>
+      </chakra.div>
 
-      <Box data-type="success" width="420px" css={styles.root}>
-        <Box css={styles.indicator} asChild>
+      <chakra.div data-type="success" width="420px" css={styles.root}>
+        <chakra.div css={styles.indicator} asChild>
           <HiCheckCircle />
-        </Box>
+        </chakra.div>
         <Stack gap="1" flex="1" maxWidth="100%">
-          <Box css={styles.title}>Success</Box>
-          <Box css={styles.description}>Some description of the success</Box>
+          <chakra.div css={styles.title}>Success</chakra.div>
+          <chakra.div css={styles.description}>
+            Some description of the success
+          </chakra.div>
         </Stack>
-        <Box as="button" css={styles.actionTrigger}>
+        <chakra.div as="button" css={styles.actionTrigger}>
           Retry
-        </Box>
-        <Box
+        </chakra.div>
+        <chakra.div
           as="button"
           css={styles.closeTrigger}
           className="chakra-toast__closeTrigger"
         >
           <HiX />
-        </Box>
-      </Box>
+        </chakra.div>
+      </chakra.div>
 
-      <Box data-type="warning" width="420px" css={styles.root}>
-        <Box css={styles.indicator} asChild>
+      <chakra.div data-type="warning" width="420px" css={styles.root}>
+        <chakra.div css={styles.indicator} asChild>
           <HiExclamationCircle />
-        </Box>
+        </chakra.div>
         <Stack gap="1" flex="1" maxWidth="100%">
-          <Box css={styles.title}>Warning</Box>
-          <Box css={styles.description}>Some description of the warning</Box>
+          <chakra.div css={styles.title}>Warning</chakra.div>
+          <chakra.div css={styles.description}>
+            Some description of the warning
+          </chakra.div>
         </Stack>
-        <Box as="button" css={styles.actionTrigger}>
+        <chakra.div as="button" css={styles.actionTrigger}>
           Retry
-        </Box>
-        <Box
+        </chakra.div>
+        <chakra.div
           as="button"
           css={styles.closeTrigger}
           className="chakra-toast__closeTrigger"
         >
           <HiX />
-        </Box>
-      </Box>
+        </chakra.div>
+      </chakra.div>
     </Stack>
   )
 }

@@ -1,13 +1,13 @@
 "use client"
 
 import { forwardRef } from "react"
-import { Box, type BoxProps } from "../box"
+import { type HTMLChakraProps, chakra } from "../../styled-system"
 
-export interface SquareProps extends BoxProps {
+export interface SquareProps extends HTMLChakraProps<"div"> {
   /**
    * The size (width and height) of the square
    */
-  size?: BoxProps["boxSize"] | undefined
+  size?: HTMLChakraProps<"div">["boxSize"] | undefined
 }
 
 export const Square = forwardRef<HTMLDivElement, SquareProps>(
@@ -15,7 +15,7 @@ export const Square = forwardRef<HTMLDivElement, SquareProps>(
     const { size, ...rest } = props
 
     return (
-      <Box
+      <chakra.div
         {...rest}
         ref={ref}
         boxSize={size}

@@ -1,5 +1,7 @@
+"use client"
+
 /* eslint-disable jsx-a11y/alt-text */
-import { Box } from "@chakra-ui/react"
+import { chakra } from "@chakra-ui/react"
 import Image, { type ImageProps } from "next/image"
 
 interface ImgProps extends ImageProps {
@@ -10,7 +12,7 @@ interface ImgProps extends ImageProps {
 export const Img = (props: ImgProps) => {
   const { height, marginTop = "1.7em", aspectRatio, ...rest } = props
   return (
-    <Box
+    <chakra.div
       height={height}
       aspectRatio={aspectRatio}
       css={{
@@ -23,6 +25,6 @@ export const Img = (props: ImgProps) => {
       }}
     >
       <Image {...rest} />
-    </Box>
+    </chakra.div>
   )
 }
