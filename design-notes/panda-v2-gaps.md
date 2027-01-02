@@ -128,10 +128,11 @@ Recipes sidestep this because their full CSS is generated from the recipe
 definition regardless of which variants the app uses — the same guarantee
 patterns give layout.
 
-**Chosen path (implemented):** define `stack`/`hstack`/`vstack` patterns in
-`@chakra-ui/panda-preset` + `importMap.patterns: "@chakra-ui/react"`, so
-`<Stack>` / `<HStack>` extract statically; the pattern owns styling, the
-component keeps runtime separator/children logic.
+**Chosen path (not on the `v4` branch yet):** define `stack`/`hstack`/`vstack`
+patterns in `@chakra-ui/panda-preset` +
+`importMap.patterns: "@chakra-ui/react"`, so `<Stack>` / `<HStack>` extract
+statically; the pattern owns styling, the component keeps runtime
+separator/children logic.
 
 ## 8. Generated `createSlotRecipeContext` is narrower than Chakra's slot components need
 
@@ -139,9 +140,9 @@ Panda's generated `createSlotRecipeContext(recipe)` returns only
 `{ withRootProvider, withProvider, withContext }`. Standard slot components port
 cleanly on that — `Card` (root/header/body/footer/title/description, all plain
 `withProvider`/`withContext`) works end to end with a static per-recipe import
-(`import { card } from "@chakra-ui/styled-system/recipes/card"`), extracts its
-slot CSS, and tree-shakes (unused slot recipes stay out). But Chakra's richer
-slot components rely on API the generated context doesn't expose:
+(`import { card } from "@chakra-ui/react/recipes/card"`), extracts its slot CSS,
+and tree-shakes (unused slot recipes stay out). But Chakra's richer slot
+components rely on API the generated context doesn't expose:
 
 - **`useStyles()`** — a hook to read the resolved slot styles inside a custom
   sub-component. `Alert`'s `AlertIndicator` reads `styles.indicator` to style a

@@ -121,9 +121,10 @@ keep it for that remainder).
 3. **`styled` parity.** How close should `@chakra-ui/emotion`'s `styled` be to
    v3's (variants, `shouldForwardProp`, theming) vs. a thin Emotion `styled` +
    token bridge?
-4. **Package boundary.** Does `@chakra-ui/emotion` depend on `@chakra-ui/react`
-   (for the token map / `cx`) or only on `@chakra-ui/styled-system`? Prefer the
-   latter to keep it engine-adjacent, not component-coupled.
+4. **Package boundary.** `@chakra-ui/emotion` has to depend on
+   `@chakra-ui/react`, which now contains the generated output. Should it import
+   only the `css` and `tokens` subpaths, to keep it engine-adjacent, not
+   component-coupled?
 
 ## Related
 
