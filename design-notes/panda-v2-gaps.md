@@ -19,7 +19,7 @@ status.
 
 | Item                          | Status                                                                                                                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1. No auto base               | **Open, Chakra-side.** See below. Unknown conditions in recipes now warn as of 2.6.0 ([panda#4098](https://github.com/chakra-ui/panda/issues/4098)).                                       |
+| 1. No auto base               | Fixed on the Chakra side. The preset carries Chakra's conditions and utilities. See below.                                                                                                 |
 | 2. Array conditions           | Fixed. Converted automatically with a `config_condition_array_unsupported` deprecation warning.                                                                                            |
 | 3. Inline-transform inference | Fixed. An inline `transform(value, args)` on `UtilityConfig` typechecks under `strict`.                                                                                                    |
 | 4. Types re-export            | Fixed in 2.6.0. `@pandacss/dev` re-exports `PropertyConfig`, `TransformArgs`, `UtilityConfig`, `RecipeConfig` and the rest ([panda#4100](https://github.com/chakra-ui/panda/issues/4100)). |
@@ -29,21 +29,11 @@ status.
 | 8. Slot context               | Fixed enough in 2.6.0. `useClassNames()` replaces `useStyles` ([panda#4099](https://github.com/chakra-ui/panda/issues/4099)). No `wrapElement` or `forwardAsChild`; see below.             |
 | Pattern `jsxName`             | Unchanged (`hstack` generates `Hstack`). Worked around by setting `jsxName` per pattern.                                                                                                   |
 
-**Item 1 in practice.** The preset carries only the theme and one `icon`
-condition. Without Chakra's base (conditions, utilities, shorthands, color
-palette), the generated system knows a single condition, `_icon`, and recipe CSS
-comes out wrong:
-
-- Condition blocks are dropped. On 2.6.0 codegen reports each one: 178
-  `unknown_condition` warnings across 35 conditions (`_disabled`, `_invalid`,
-  `_open`, `_hover`, …).
-- Conditions nested in a value (`color: { _disabled }`) are emitted as CSS
-  properties, with a `nested_property` warning (7 of them).
-- Shorthands and palette refs pass through raw: `bg: colorPalette.solid`.
-
-So the base has to move into the preset (from
-`packages/react/src/preset-base.ts`) before any component can render on Panda.
-Codegen with zero `unknown_condition` warnings is the check that it's done.
+**Item 1 in practice.** The preset carries Chakra's conditions
+(`src/conditions.ts`) and utilities with their shorthands (`src/utilities.ts`),
+so it works as the only preset. Both are copied from
+`packages/react/src/preset-base.ts` until the runtime engine is deleted, and a
+test keeps the utilities in step.
 
 **Item 8 in practice.** Chakra covers the two missing pieces itself. A root that
 needs extra context (`Alert` and its status) renders the provider around the
