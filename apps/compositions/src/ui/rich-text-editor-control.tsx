@@ -2,7 +2,6 @@
 
 import type { IconButtonProps } from "@chakra-ui/react"
 import {
-  Box,
   CloseButton,
   ColorSwatch,
   HStack,
@@ -11,6 +10,7 @@ import {
   Portal,
   Select,
   VStack,
+  chakra,
   createListCollection,
 } from "@chakra-ui/react"
 import { Editor } from "@tiptap/react"
@@ -201,9 +201,9 @@ export function createSelectControl(config: SelectControlConfig) {
                 {options.map((opt) => (
                   <Select.Item key={opt.value} item={opt.value}>
                     {opt.icon && (
-                      <Box as="span" marginEnd="2">
+                      <chakra.div as="span" marginEnd="2">
                         {opt.icon}
-                      </Box>
+                      </chakra.div>
                     )}
                     <Select.ItemText>{opt.label}</Select.ItemText>
                   </Select.Item>
@@ -633,6 +633,10 @@ export const TextStyle = createSelectControl({
       blockquote: { fontStyle: "italic", fontSize: "sm" },
       horizontalRule: { fontWeight: "medium", fontSize: "sm" },
     }
-    return <Box {...textStyle[value]}>{option?.label || "Paragraph"}</Box>
+    return (
+      <chakra.div {...textStyle[value]}>
+        {option?.label || "Paragraph"}
+      </chakra.div>
+    )
   },
 })

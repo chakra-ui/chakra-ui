@@ -3,7 +3,7 @@
 import { Box, Text, useElementRect } from "@chakra-ui/react"
 
 export const UseElementRectBasic = () => {
-  const { ref, rect } = useElementRect()
+  const { ref, rect } = useElementRect<HTMLDivElement>()
 
   return (
     <Box

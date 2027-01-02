@@ -10,6 +10,7 @@ import {
 } from "next/font/google"
 import localFont from "next/font/local"
 import Script from "next/script"
+import "./panda.css"
 import { Provider } from "./provider"
 import "./scrollbar.css"
 import "./shiki.css"

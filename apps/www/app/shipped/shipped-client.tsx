@@ -1,13 +1,13 @@
 "use client"
 
 import {
-  Box,
   Circle,
   HStack,
   Image,
   Marquee,
   Span,
   Stack,
+  chakra,
 } from "@chakra-ui/react"
 
 const mono = "var(--font-geist-mono)"
@@ -28,7 +28,7 @@ interface BrowserFrameProps {
 function BrowserFrame(props: BrowserFrameProps) {
   const { url, w, children } = props
   return (
-    <Box
+    <chakra.div
       w={w}
       borderWidth="1px"
       borderColor="border"
@@ -50,7 +50,7 @@ function BrowserFrame(props: BrowserFrameProps) {
           <Circle size="2.5" bg="bg.emphasized" />
           <Circle size="2.5" bg="bg.emphasized" />
         </HStack>
-        <Box
+        <chakra.div
           flex="1"
           ms="2"
           h="5"
@@ -64,10 +64,10 @@ function BrowserFrame(props: BrowserFrameProps) {
           <Span fontFamily={mono} fontSize="2xs" color="fg.subtle" truncate>
             {url.replace(/^https?:\/\//, "")}
           </Span>
-        </Box>
+        </chakra.div>
       </HStack>
       {children}
-    </Box>
+    </chakra.div>
   )
 }
 
@@ -90,20 +90,20 @@ function MockWindow(props: MockWindowProps) {
 
   return (
     <BrowserFrame url={url} w={w}>
-      <Box h={bodyH} p="4">
+      <chakra.div h={bodyH} p="4">
         {variant === 0 && (
           <HStack h="full" align="stretch" gap="4">
             <Stack w="28%" bg="bg.subtle" rounded="md" p="2.5" gap="2">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Box key={i} h="2.5" rounded="full" bg="bg.muted" />
+                <chakra.div key={i} h="2.5" rounded="full" bg="bg.muted" />
               ))}
             </Stack>
             <Stack flex="1" gap="3">
               <HStack gap="3">
-                <Box flex="1" h="14" rounded="md" bg="bg.muted" />
-                <Box flex="1" h="14" rounded="md" bg="teal.subtle" />
+                <chakra.div flex="1" h="14" rounded="md" bg="bg.muted" />
+                <chakra.div flex="1" h="14" rounded="md" bg="teal.subtle" />
               </HStack>
-              <Box
+              <chakra.div
                 flex="1"
                 rounded="md"
                 borderWidth="1px"
@@ -114,14 +114,20 @@ function MockWindow(props: MockWindowProps) {
         )}
         {variant === 1 && (
           <Stack h="full" gap="2.5">
-            <Box h="6" w="40%" rounded="md" bg="teal.subtle" />
+            <chakra.div h="6" w="40%" rounded="md" bg="teal.subtle" />
             {[80, 95, 60, 88, 50, 72].map((width, i) => (
-              <Box key={i} h="3" w={`${width}%`} rounded="full" bg="bg.muted" />
+              <chakra.div
+                key={i}
+                h="3"
+                w={`${width}%`}
+                rounded="full"
+                bg="bg.muted"
+              />
             ))}
           </Stack>
         )}
         {variant === 2 && (
-          <Box position="relative" h="full">
+          <chakra.div position="relative" h="full">
             <Circle
               size="12"
               bg="bg.subtle"
@@ -149,7 +155,7 @@ function MockWindow(props: MockWindowProps) {
               top="10"
               right="8"
             />
-            <Box
+            <chakra.div
               position="absolute"
               top="7"
               left="16"
@@ -157,9 +163,9 @@ function MockWindow(props: MockWindowProps) {
               h="0.5"
               bg="border.emphasized"
             />
-          </Box>
+          </chakra.div>
         )}
-      </Box>
+      </chakra.div>
     </BrowserFrame>
   )
 }
@@ -226,7 +232,7 @@ export function ProductGallery(props: {
           {hasImages
             ? resolved.map((item, index) => (
                 <Marquee.Item key={index} px="3">
-                  <Box asChild cursor="pointer">
+                  <chakra.div asChild cursor="pointer">
                     <a
                       href={item.url}
                       target="_blank"
@@ -243,7 +249,7 @@ export function ProductGallery(props: {
                         />
                       </BrowserFrame>
                     </a>
-                  </Box>
+                  </chakra.div>
                 </Marquee.Item>
               ))
             : [0, 1, 2, 3, 4].map((index) => (

@@ -20,7 +20,11 @@ const PaginationLink = (
     return page
   }
   return (
-    <IconButton asChild {...rest}>
+    <IconButton
+      asChild
+      variant={{ base: "ghost", _selected: "outline" }}
+      {...rest}
+    >
       <a href={`?page=${pageValue()}`}>{props.children}</a>
     </IconButton>
   )
@@ -36,12 +40,7 @@ export const PaginationAsLink = () => {
 
         <Pagination.Items
           render={(page) => (
-            <PaginationLink
-              page={page.value}
-              variant={{ base: "ghost", _selected: "outline" }}
-            >
-              {page.value}
-            </PaginationLink>
+            <PaginationLink page={page.value}>{page.value}</PaginationLink>
           )}
         />
 

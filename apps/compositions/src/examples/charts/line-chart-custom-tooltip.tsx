@@ -1,7 +1,7 @@
 "use client"
 
 import { Chart, useChart } from "@chakra-ui/charts"
-import { Box, HStack, Stack, Text } from "@chakra-ui/react"
+import { HStack, Stack, Text, chakra } from "@chakra-ui/react"
 import type { TooltipContentProps } from "recharts"
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts"
 
@@ -9,19 +9,19 @@ function CustomTooltip(props: Partial<TooltipContentProps<string, string>>) {
   const { active, payload, label } = props
   if (!active || !payload || payload.length === 0) return null
   return (
-    <Box w="40" rounded="sm" bg="teal.subtle" p="3">
+    <chakra.div w="40" rounded="sm" bg="teal.subtle" p="3">
       <HStack>
         <span>{label} Customers</span>
       </HStack>
       <Stack>
         {payload.map((item) => (
           <HStack key={item.name}>
-            <Box boxSize="2" bg={item.color} />
+            <chakra.div boxSize="2" bg={item.color} />
             <Text textStyle="xl">{item.value}</Text>
           </HStack>
         ))}
       </Stack>
-    </Box>
+    </chakra.div>
   )
 }
 

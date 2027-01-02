@@ -1,12 +1,12 @@
 "use client"
 
 import { Children, cloneElement, forwardRef } from "react"
-import type { BoxProps } from "../box"
+import type { HTMLChakraProps } from "../../styled-system"
 import { Group } from "../group"
 import { InputAddon, type InputAddonProps } from "../input-addon"
 import { InputElement, type InputElementProps } from "../input-element"
 
-export interface InputGroupProps extends BoxProps {
+export interface InputGroupProps extends HTMLChakraProps<"div"> {
   /**
    * The props to pass to the start element
    */

@@ -1,11 +1,11 @@
 import {
-  Box,
   Circle,
   HStack,
   Portal,
   Span,
   Stack,
   Text,
+  chakra,
   mergeRefs,
   useSlotRecipe,
 } from "@chakra-ui/react"
@@ -238,7 +238,7 @@ export const MentionMenu = React.forwardRef<
 
   return (
     <Portal>
-      <Box
+      <chakra.div
         ref={mergeRefs(refs.setFloating, ref)}
         style={floatingStyles}
         css={styles.content}
@@ -246,14 +246,14 @@ export const MentionMenu = React.forwardRef<
         aria-label="User mentions"
       >
         {items.length === 0 ? (
-          <Box p="3" textAlign="center">
+          <chakra.div p="3" textAlign="center">
             <Text textStyle="sm" color="fg.muted">
               No users found
             </Text>
-          </Box>
+          </chakra.div>
         ) : (
           items.map((item, index) => (
-            <Box
+            <chakra.div
               key={item.id}
               ref={index === selectedIndex ? selectedRef : undefined}
               css={styles.item}
@@ -278,10 +278,10 @@ export const MentionMenu = React.forwardRef<
                   </Span>
                 </Stack>
               </HStack>
-            </Box>
+            </chakra.div>
           ))
         )}
-      </Box>
+      </chakra.div>
     </Portal>
   )
 })
@@ -305,7 +305,7 @@ export const SuggestionMenu = React.forwardRef<
 
   return (
     <Portal>
-      <Box
+      <chakra.div
         ref={mergeRefs(refs.setFloating, ref)}
         style={floatingStyles}
         css={styles.content}
@@ -313,18 +313,18 @@ export const SuggestionMenu = React.forwardRef<
         aria-label="Suggestions"
       >
         {items.length === 0 ? (
-          <Box p="3" textAlign="center">
+          <chakra.div p="3" textAlign="center">
             <Text textStyle="sm" color="fg.muted">
               No suggestions found
             </Text>
-          </Box>
+          </chakra.div>
         ) : (
           items.map((item: CommandItem | HashtagItem, index) => {
             const isCommand = "icon" in item
             const Icon = isCommand ? (item as CommandItem).icon : LuHash
 
             return (
-              <Box
+              <chakra.div
                 key={item.id}
                 ref={index === selectedIndex ? selectedRef : undefined}
                 css={styles.item}
@@ -349,11 +349,11 @@ export const SuggestionMenu = React.forwardRef<
                     </Span>
                   </Stack>
                 </HStack>
-              </Box>
+              </chakra.div>
             )
           })
         )}
-      </Box>
+      </chakra.div>
     </Portal>
   )
 })
@@ -378,7 +378,7 @@ export const EmojiMenu = React.forwardRef<
 
   return (
     <Portal>
-      <Box
+      <chakra.div
         ref={mergeRefs(refs.setFloating, ref)}
         style={floatingStyles}
         css={styles.content}
@@ -387,14 +387,14 @@ export const EmojiMenu = React.forwardRef<
         maxH="200px"
       >
         {items.length === 0 ? (
-          <Box p="3" textAlign="center">
+          <chakra.div p="3" textAlign="center">
             <Text textStyle="sm" color="fg.muted">
               No emojis found
             </Text>
-          </Box>
+          </chakra.div>
         ) : (
           items.map((item, index) => (
-            <Box
+            <chakra.div
               key={item.name}
               ref={index === selectedIndex ? selectedRef : undefined}
               css={styles.item}
@@ -414,10 +414,10 @@ export const EmojiMenu = React.forwardRef<
                   :{item.shortcodes[0]}:
                 </Span>
               </HStack>
-            </Box>
+            </chakra.div>
           ))
         )}
-      </Box>
+      </chakra.div>
     </Portal>
   )
 })

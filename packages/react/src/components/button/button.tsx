@@ -1,21 +1,20 @@
 "use client"
 
 import { dataAttr } from "@ark-ui/react"
-import { forwardRef, useMemo } from "react"
-import { mergeProps } from "../../merge-props"
+import { type PolymorphicProps, ark } from "@ark-ui/react/factory"
 import {
   type HTMLChakraProps,
-  type RecipeProps,
-  type UnstyledProp,
   chakra,
   createRecipeContext,
-} from "../../styled-system"
-import { cx } from "../../utils"
+} from "@chakra-ui/react/jsx"
+import { type ButtonVariantProps, button } from "@chakra-ui/react/recipes"
+import { forwardRef, useMemo } from "react"
+import { mergeProps } from "../../merge-props"
 import { Loader } from "../loader"
 
-const { useRecipeResult, PropsProvider, usePropsContext } = createRecipeContext(
-  { key: "button" },
-)
+const { PropsProvider, usePropsContext } = createRecipeContext(button)
+
+const StyledButton = chakra(ark.button, button)
 
 export interface ButtonLoadingProps {
   /**
@@ -39,21 +38,23 @@ export interface ButtonLoadingProps {
 }
 
 export interface ButtonBaseProps
-  extends RecipeProps<"button">, UnstyledProp, ButtonLoadingProps {}
+  extends ButtonVariantProps, ButtonLoadingProps {
+  unstyled?: boolean | undefined
+}
 
-export interface ButtonProps extends HTMLChakraProps<
-  "button",
-  ButtonBaseProps
-> {}
+export interface ButtonProps
+  extends
+    Omit<HTMLChakraProps<"button">, keyof ButtonBaseProps>,
+    ButtonBaseProps,
+    PolymorphicProps {}
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(inProps, ref) {
     const propsContext = usePropsContext()
-    const props = useMemo(
-      () => mergeProps(propsContext, inProps),
+    const props = useMemo<ButtonProps>(
+      () => mergeProps(propsContext ?? {}, inProps),
       [propsContext, inProps],
     )
-    const result = useRecipeResult(props)
     const {
       loading,
       loadingText,
@@ -61,16 +62,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       spinner,
       spinnerPlacement,
       ...rest
-    } = result.props
+    } = props
     return (
-      <chakra.button
+      <StyledButton
         type="button"
         ref={ref}
         {...rest}
         data-loading={dataAttr(loading)}
         disabled={loading || rest.disabled}
-        className={cx(result.className, props.className)}
-        css={[result.styles, props.css]}
       >
         {!props.asChild && loading ? (
           <Loader
@@ -83,7 +82,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ) : (
           children
         )}
-      </chakra.button>
+      </StyledButton>
     )
   },
 )

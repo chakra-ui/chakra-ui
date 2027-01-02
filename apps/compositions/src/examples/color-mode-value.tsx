@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Button, Stack } from "@chakra-ui/react"
+import { Button, Stack, chakra } from "@chakra-ui/react"
 import { useColorMode, useColorModeValue } from "compositions/ui/color-mode"
 
 export const ColorModeValue = () => {
@@ -11,9 +11,9 @@ export const ColorModeValue = () => {
 
   return (
     <Stack align="flex-start" gap="4">
-      <Box p="2" bg={bg} color={color}>
+      <chakra.div p="2" bg={bg} color={color}>
         This box&apos;s style will change based on the color mode.
-      </Box>
+      </chakra.div>
       <Button variant="outline" size="sm" onClick={toggleColorMode}>
         Toggle Mode
       </Button>

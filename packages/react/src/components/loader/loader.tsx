@@ -1,8 +1,8 @@
+import { type HTMLChakraProps, chakra } from "@chakra-ui/react/jsx"
+import { spinner as spinnerRecipe } from "@chakra-ui/react/recipes"
 import * as React from "react"
-import type { HTMLChakraProps } from "../../styled-system"
-import { AbsoluteCenter } from "../absolute-center"
-import { Span } from "../span"
-import { Spinner } from "../spinner"
+
+const Spinner = chakra("span", spinnerRecipe)
 
 export interface LoaderProps extends HTMLChakraProps<"span"> {
   /**
@@ -42,29 +42,40 @@ export const Loader = React.forwardRef<HTMLSpanElement, LoaderProps>(
 
     if (text) {
       return (
-        <Span ref={ref} display="contents" {...rest}>
+        <chakra.span ref={ref} display="contents" {...rest}>
           {spinnerPlacement === "start" && spinner}
           {text}
           {spinnerPlacement === "end" && spinner}
-        </Span>
+        </chakra.span>
       )
     }
 
     if (spinner) {
       return (
-        <Span ref={ref} display="contents" {...rest}>
-          <AbsoluteCenter display="inline-flex">{spinner}</AbsoluteCenter>
-          <Span visibility="hidden" display="contents">
+        <chakra.span ref={ref} display="contents" {...rest}>
+          <chakra.span
+            display="inline-flex"
+            position="absolute"
+            alignItems="center"
+            justifyContent="center"
+            insetStart="50%"
+            top="50%"
+            translate="-50% -50%"
+            _rtl={{ translate: "50% -50%" }}
+          >
+            {spinner}
+          </chakra.span>
+          <chakra.span visibility="hidden" display="contents">
             {children}
-          </Span>
-        </Span>
+          </chakra.span>
+        </chakra.span>
       )
     }
 
     return (
-      <Span ref={ref} display="contents" {...rest}>
+      <chakra.span ref={ref} display="contents" {...rest}>
         {children}
-      </Span>
+      </chakra.span>
     )
   },
 )

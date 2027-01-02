@@ -5,7 +5,8 @@ import {
 } from "@/components/site/typography"
 import { Box, Container, List, Span, Stack, Tabs } from "@chakra-ui/react"
 import { LuBox, LuPaintBucket, LuType } from "react-icons/lu"
-import { ExampleCode, ExampleCodeWrapper } from "../example"
+import { ExampleCode } from "../example"
+import { ExampleCodeWrapper } from "../example-code-wrapper"
 
 const items = [
   {

@@ -3,7 +3,8 @@ import preset from "../panda-preset/src"
 
 export default defineConfig({
   presets: [preset],
-  include: [],
+  // components that render Panda styles; add each one as it moves off Emotion
+  include: ["src/components/{box,button,card,date-picker,loader}/*.{ts,tsx}"],
   outdir: "styled-system",
   importMap: "@chakra-ui/react",
   forceImportExtension: true,

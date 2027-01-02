@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  Box,
   Button,
   Dialog,
   FileUpload,
@@ -15,6 +14,7 @@ import {
   Tabs,
   Text,
   VStack,
+  chakra,
 } from "@chakra-ui/react"
 import Color from "@tiptap/extension-color"
 import Heading from "@tiptap/extension-heading"
@@ -141,7 +141,7 @@ export const RichTextEditorComposition = () => {
         gap={0}
         overflow="hidden"
       >
-        <Box
+        <chakra.div
           w="280px"
           borderRight="1px solid"
           borderColor="border"
@@ -150,7 +150,7 @@ export const RichTextEditorComposition = () => {
           overflow="hidden"
         >
           <SidebarOutline editor={editor} />
-        </Box>
+        </chakra.div>
         <Flex
           flex="1"
           justifyContent="center"
@@ -208,7 +208,7 @@ const LinkBubbleMenu = ({
   }
 
   return (
-    <Box
+    <chakra.div
       position="fixed"
       top={`${position.top}px`}
       left={`${position.left}px`}
@@ -281,7 +281,7 @@ const LinkBubbleMenu = ({
           </HStack>
         </VStack>
       )}
-    </Box>
+    </chakra.div>
   )
 }
 
@@ -361,7 +361,7 @@ const GoogleDocsHeader = () => {
 }
 const Toolbar = () => {
   return (
-    <Box px={4}>
+    <chakra.div px={4}>
       <HStack
         bg="bg.muted"
         p={2}
@@ -413,7 +413,7 @@ const Toolbar = () => {
           <InsertImageControl />
         </RichTextEditor.ControlGroup>
       </HStack>
-    </Box>
+    </chakra.div>
   )
 }
 
@@ -472,7 +472,7 @@ const SidebarOutline = ({ editor }: { editor: Editor }) => {
               key={h.id}
               variant="ghost"
               size="sm"
-              pl={`${getPaddingLeft(h.level)}px`}
+              style={{ paddingInlineStart: getPaddingLeft(h.level) }}
               py={2}
               onClick={() => scrollToHeading(h.id)}
               lineClamp="1"
@@ -667,7 +667,7 @@ function InsertImageControl() {
                   </Tabs.List>
 
                   <Tabs.Content value="url">
-                    <Box display="flex" gap="2" mt="4">
+                    <chakra.div display="flex" gap="2" mt="4">
                       <Input
                         placeholder="Enter image URL"
                         id="image-url-input"
@@ -687,7 +687,7 @@ function InsertImageControl() {
                       >
                         Insert
                       </Button>
-                    </Box>
+                    </chakra.div>
                   </Tabs.Content>
 
                   <Tabs.Content value="upload">
@@ -713,8 +713,10 @@ function InsertImageControl() {
                           <LuUpload />
                         </Icon>
                         <FileUpload.DropzoneContent>
-                          <Box>Drag and drop a file here</Box>
-                          <Box color="fg.muted">.png, .jpg up to 5MB</Box>
+                          <chakra.div>Drag and drop a file here</chakra.div>
+                          <chakra.div color="fg.muted">
+                            .png, .jpg up to 5MB
+                          </chakra.div>
                         </FileUpload.DropzoneContent>
                       </FileUpload.Dropzone>
 

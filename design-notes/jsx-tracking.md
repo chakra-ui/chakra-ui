@@ -67,7 +67,8 @@ export interface CloseButtonProps extends IconButtonProps {}
 ```
 
 `<IconButton variant="plain">` and `<CloseButton size="xl">` are button variants
-on tags Panda isn't looking for, so they emit nothing.
+on tags Panda isn't looking for, so they emit nothing. The button recipe now
+lists them; other shared recipes still need the same.
 
 ### 3. `*.RootProvider`
 

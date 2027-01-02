@@ -10,9 +10,9 @@ import {
   type HTMLChakraProps,
   type SlotRecipeProps,
   type UnstyledProp,
+  chakra,
   createSlotRecipeContext,
 } from "../../styled-system"
-import { Box, type BoxProps } from "../box"
 import { IconButton } from "../button"
 import { For } from "../for"
 import { EllipsisIcon } from "../icons"
@@ -148,7 +148,7 @@ export type PaginationPageTextFormat =
   | "long"
   | PaginationPageTextFormatFn
 
-export interface PaginationPageTextProps extends BoxProps {
+export interface PaginationPageTextProps extends HTMLChakraProps<"div"> {
   format?: PaginationPageTextFormat | undefined
 }
 
@@ -168,9 +168,9 @@ export const PaginationPageText = forwardRef<
   }, [format, page, totalPages, pageRange, count])
 
   return (
-    <Box fontWeight="medium" ref={ref} {...rest}>
+    <chakra.div fontWeight="medium" ref={ref} {...rest}>
       {content}
-    </Box>
+    </chakra.div>
   )
 })
 

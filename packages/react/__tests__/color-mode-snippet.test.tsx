@@ -38,8 +38,8 @@ describe("DarkMode / LightMode snippet", () => {
 
 describe("ColorModeButton snippet", () => {
   it("keeps a css prop passed by the user", async () => {
-    render(<ColorModeButton css={{ color: "rgb(255, 0, 0)" }} />)
+    render(<ColorModeButton css={{ color: "red.500" }} />)
     const button = await screen.findByRole("button")
-    expect(button).toHaveStyle({ color: "rgb(255, 0, 0)" })
+    expect(button).toHaveClass("color_red.500")
   })
 })

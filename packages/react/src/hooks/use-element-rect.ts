@@ -3,8 +3,8 @@
 import { useEnvironmentContext } from "@ark-ui/react"
 import { useEffect, useRef, useState } from "react"
 
-export function useElementRect() {
-  const ref = useRef<HTMLElement | null>(null)
+export function useElementRect<T extends HTMLElement = HTMLElement>() {
+  const ref = useRef<T | null>(null)
   const [rect, setRect] = useState<DOMRect | null>(null)
   const env = useEnvironmentContext()
 

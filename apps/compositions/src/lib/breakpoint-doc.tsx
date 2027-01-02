@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, HStack, Stack, Text, defaultSystem } from "@chakra-ui/react"
+import { HStack, Stack, Text, chakra, defaultSystem } from "@chakra-ui/react"
 import { TokenDoc } from "./token-doc"
 
 const { _config: config } = defaultSystem
@@ -18,8 +18,8 @@ export const BreakpointDoc = () => {
           const width = (index + 1) * 2
           return (
             <HStack key={key}>
-              <Box minWidth="200px">
-                <Box
+              <chakra.div minWidth="200px">
+                <chakra.div
                   rounded="sm"
                   height="12"
                   borderInlineWidth="4px"
@@ -27,12 +27,12 @@ export const BreakpointDoc = () => {
                   borderBottomWidth="12px"
                   width={`${width}rem`}
                 />
-              </Box>
-              <Box minWidth="80px">
+              </chakra.div>
+              <chakra.div minWidth="80px">
                 <Text py="2" fontWeight="medium">
                   {key}
                 </Text>
-              </Box>
+              </chakra.div>
               <Text py="2" opacity="0.6">
                 {`@media screen (min-width >= ${breakpoints[key]})`}
               </Text>

@@ -10,9 +10,9 @@ import {
   type HTMLChakraProps,
   type SlotRecipeProps,
   type UnstyledProp,
+  chakra,
   createSlotRecipeContext,
 } from "../../styled-system"
-import { Box } from "../box"
 import { ChevronLeftIcon, ChevronRightIcon } from "../icons"
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -179,9 +179,9 @@ export const CarouselProgressText = forwardRef<
 >(function CarouselProgressText(props, ref) {
   const api = useCarouselContext()
   return (
-    <Box ref={ref} {...props}>
+    <chakra.div ref={ref} {...props}>
       {api.page + 1} / {api.pageSnapPoints.length}
-    </Box>
+    </chakra.div>
   )
 })
 

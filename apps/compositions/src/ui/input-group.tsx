@@ -1,6 +1,6 @@
 import {
-  type BoxProps,
   Group,
+  type HTMLChakraProps,
   InputAddon,
   type InputAddonProps,
   InputElement,
@@ -8,7 +8,7 @@ import {
 } from "@chakra-ui/react"
 import * as React from "react"
 
-export interface InputGroupProps extends BoxProps {
+export interface InputGroupProps extends HTMLChakraProps<"div"> {
   startElement?: React.ReactNode
   startElementProps?: InputElementProps
   endElement?: React.ReactNode

@@ -16,13 +16,8 @@ import * as TypographyDocs from "compositions/lib/typography-token-doc"
 import { ZIndexTokenDoc } from "compositions/lib/z-index-token-doc"
 import * as runtime from "react/jsx-runtime"
 import { ComponentExplorer } from "./component-explorer"
-import {
-  Example,
-  ExampleCode,
-  ExampleCodeWrapper,
-  ExamplePreview,
-  ExampleTabs,
-} from "./example"
+import { Example, ExampleCode, ExamplePreview, ExampleTabs } from "./example"
+import { ExampleCodeWrapper } from "./example-code-wrapper"
 import { Anchor } from "./mdx/anchor"
 import { Blockquote } from "./mdx/blockquote"
 import { Callout } from "./mdx/callout"

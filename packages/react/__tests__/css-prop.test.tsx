@@ -6,7 +6,7 @@ describe("css prop", () => {
     const { getByTestId } = render(
       <Box data-testid="box" css={[{ position: "fixed" }]} />,
     )
-    expect(getByTestId("box")).toHaveStyle({ position: "fixed" })
+    expect(getByTestId("box")).toHaveClass("pos_fixed")
   })
 
   it("applies an array css prop on Flex alongside its layout styles", () => {

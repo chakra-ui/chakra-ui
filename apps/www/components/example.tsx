@@ -1,9 +1,10 @@
 import { readExampleFile } from "@/lib/composition"
 import { highlightCode } from "@/lib/highlight-code"
-import { Box, BoxProps, HStack, Tabs } from "@chakra-ui/react"
+import { Box, HStack, Tabs } from "@chakra-ui/react"
 import dynamic from "next/dynamic"
 import { CopyButton } from "./copy-button"
 import { ErrorBoundary } from "./error-boundary"
+import { ExampleCodeWrapper } from "./example-code-wrapper"
 import { StackblitzButton } from "./stackblitz-button"
 
 interface Props {
@@ -52,33 +53,6 @@ export const ExampleCode = async (props: CodeProps) => {
         </Box>
       )}
     </>
-  )
-}
-
-interface CodeWrapperProps extends BoxProps {}
-
-export const ExampleCodeWrapper = (props: CodeWrapperProps) => {
-  const { children, maxHeight, bg, px = "6", py = "6", ...rest } = props
-  return (
-    <Box
-      height="100%"
-      overflow="auto"
-      colorScheme="dark"
-      pos="relative"
-      {...rest}
-      css={{
-        "& pre": {
-          px,
-          py,
-          maxHeight,
-          overflow: "auto",
-          my: "0",
-          bg,
-        },
-      }}
-    >
-      {children}
-    </Box>
   )
 }
 

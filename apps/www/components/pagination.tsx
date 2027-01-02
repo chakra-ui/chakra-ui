@@ -1,8 +1,15 @@
-import { Box, HStack, Stack, StackProps, Text } from "@chakra-ui/react"
+import {
+  Box,
+  BoxProps,
+  HStack,
+  Stack,
+  StackProps,
+  Text,
+} from "@chakra-ui/react"
 import Link, { LinkProps } from "next/link"
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu"
 
-interface PaginationItemProps extends StackProps {
+interface PaginationItemProps extends BoxProps {
   href: LinkProps["href"]
   external?: boolean | undefined
 }

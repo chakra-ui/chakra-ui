@@ -2,7 +2,6 @@
 
 import { ColorModeButton } from "@/components/docs/color-mode-button"
 import {
-  Box,
   Card,
   Circle,
   HStack,
@@ -11,6 +10,7 @@ import {
   Stack,
   Text,
   VStack,
+  chakra,
   useChakraContext,
 } from "@chakra-ui/react"
 import { Global } from "@emotion/react"
@@ -208,7 +208,7 @@ export function ThemePanel(props: ThemePanelProps) {
                     indicator={null}
                     label={radii}
                     icon={
-                      <Box
+                      <chakra.div
                         boxSize="6"
                         bg="red/10"
                         roundedTopLeft={radii}

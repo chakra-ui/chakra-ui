@@ -1,20 +1,15 @@
 "use client"
 
-import { forwardRef, useMemo } from "react"
-import type { RecipeProps } from "../../styled-system"
-import { useRecipe } from "../../styled-system"
+import { type ButtonVariantProps, button } from "@chakra-ui/react/recipes"
+import { forwardRef } from "react"
 import { Group, type GroupProps } from "../group"
 import { ButtonPropsProvider } from "./button"
 
-export interface ButtonGroupProps extends GroupProps, RecipeProps<"button"> {}
+export interface ButtonGroupProps extends GroupProps, ButtonVariantProps {}
 
 export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
   function ButtonGroup(props, ref) {
-    const recipe = useRecipe({ key: "button" })
-    const [variantProps, otherProps] = useMemo(
-      () => recipe.splitVariantProps(props),
-      [props, recipe],
-    )
+    const [variantProps, otherProps] = button.splitVariantProps(props)
     return (
       <ButtonPropsProvider value={variantProps}>
         <Group ref={ref} {...otherProps} />
