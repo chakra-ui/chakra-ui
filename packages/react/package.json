@@ -3,8 +3,7 @@
   "version": "3.38.0",
   "description": "Responsive and accessible React UI components built with React and Emotion",
   "type": "module",
-  "main": "dist/cjs/index.cjs",
-  "module": "dist/esm/index.js",
+  "main": "dist/esm/index.js",
   "types": "dist/types/index.d.ts",
   "files": [
     "dist"
@@ -71,102 +70,48 @@
   "exports": {
     ".": {
       "dev": "./src/index.ts",
-      "import": {
-        "types": "./dist/types/index.d.ts",
-        "default": "./dist/esm/index.js"
-      },
-      "require": {
-        "types": "./dist/types/index.d.ts",
-        "default": "./dist/cjs/index.cjs"
-      }
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/esm/index.js"
     },
     "./anatomy": {
       "dev": "./src/anatomy.ts",
-      "import": {
-        "types": "./dist/types/anatomy.d.ts",
-        "default": "./dist/esm/anatomy.js"
-      },
-      "require": {
-        "types": "./dist/types/anatomy.d.ts",
-        "default": "./dist/cjs/anatomy.cjs"
-      }
+      "types": "./dist/types/anatomy.d.ts",
+      "default": "./dist/esm/anatomy.js"
     },
     "./preset": {
       "dev": "./src/preset.ts",
-      "import": {
-        "types": "./dist/types/preset.d.ts",
-        "default": "./dist/esm/preset.js"
-      },
-      "require": {
-        "types": "./dist/types/preset.d.ts",
-        "default": "./dist/cjs/preset.cjs"
-      }
+      "types": "./dist/types/preset.d.ts",
+      "default": "./dist/esm/preset.js"
     },
     "./preset-base": {
       "dev": "./src/preset-base.ts",
-      "import": {
-        "types": "./dist/types/preset-base.d.ts",
-        "default": "./dist/esm/preset-base.js"
-      },
-      "require": {
-        "types": "./dist/types/preset-base.d.ts",
-        "default": "./dist/cjs/preset-base.cjs"
-      }
+      "types": "./dist/types/preset-base.d.ts",
+      "default": "./dist/esm/preset-base.js"
     },
     "./styled-system": {
       "dev": "./src/styled-system/index.ts",
-      "import": {
-        "types": "./dist/types/styled-system/index.d.ts",
-        "default": "./dist/esm/styled-system/index.js"
-      },
-      "require": {
-        "types": "./dist/types/styled-system/index.d.ts",
-        "default": "./dist/cjs/styled-system/index.cjs"
-      }
+      "types": "./dist/types/styled-system/index.d.ts",
+      "default": "./dist/esm/styled-system/index.js"
     },
     "./collection": {
       "dev": "./src/collection.ts",
-      "import": {
-        "types": "./dist/types/collection.d.ts",
-        "default": "./dist/esm/collection.js"
-      },
-      "require": {
-        "types": "./dist/types/collection.d.ts",
-        "default": "./dist/cjs/collection.cjs"
-      }
+      "types": "./dist/types/collection.d.ts",
+      "default": "./dist/esm/collection.js"
     },
     "./theme": {
       "dev": "./src/theme/index.ts",
-      "import": {
-        "types": "./dist/types/theme/index.d.ts",
-        "default": "./dist/esm/theme/index.js"
-      },
-      "require": {
-        "types": "./dist/types/theme/index.d.ts",
-        "default": "./dist/cjs/theme/index.cjs"
-      }
+      "types": "./dist/types/theme/index.d.ts",
+      "default": "./dist/esm/theme/index.js"
     },
     "./hooks": {
       "dev": "./src/hooks/index.ts",
-      "import": {
-        "types": "./dist/types/hooks/index.d.ts",
-        "default": "./dist/esm/hooks/index.js"
-      },
-      "require": {
-        "types": "./dist/types/hooks/index.d.ts",
-        "default": "./dist/cjs/hooks/index.cjs"
-      }
+      "types": "./dist/types/hooks/index.d.ts",
+      "default": "./dist/esm/hooks/index.js"
     },
     "./*": {
       "dev": "./src/components/*/index.ts",
-      "import": {
-        "types": "./dist/types/components/*/index.d.ts",
-        "default": "./dist/esm/components/*/index.js"
-      },
-      "require": {
-        "types": "./dist/types/components/*/index.d.ts",
-        "default": "./dist/cjs/components/*/index.cjs"
-      }
+      "types": "./dist/types/components/*/index.d.ts",
+      "default": "./dist/esm/components/*/index.js"
     },
     "./package.json": "./package.json"
   }

@@ -16,10 +16,6 @@ files.forEach((file) => {
       type: "./" + join(".", "dist", "types", baseName, "index.d.ts"),
       default: "./" + join(".", "dist", "esm", baseName, "index.js"),
     },
-    require: {
-      types: "./" + join(".", "dist", "types", baseName, "index.d.ts"),
-      default: "./" + join(".", "dist", "cjs", baseName, "index.cjs"),
-    },
   }
 })
 

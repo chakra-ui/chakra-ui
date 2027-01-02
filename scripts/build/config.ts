@@ -56,26 +56,6 @@ export async function getConfig(options: Options): Promise<RollupOptions> {
   const external = deps.length ? new RegExp(`^(${deps.join("|")})`) : undefined
   const entries = await glob("src/**/*.{ts,tsx}")
 
-  const outputs: RollupOptions["output"] = [
-    {
-      format: "es",
-      exports: "named",
-      entryFileNames: "[name].js",
-      dir: resolve(dir, "dist/esm"),
-      preserveModules: true,
-    },
-  ]
-
-  if (!isCli) {
-    outputs.push({
-      format: "cjs",
-      exports: "named",
-      entryFileNames: "[name].cjs",
-      dir: resolve(dir, "dist/cjs"),
-      preserveModules: true,
-    })
-  }
-
   return {
     input: entries,
     onLog(level, log, handler) {
@@ -87,7 +67,13 @@ export async function getConfig(options: Options): Promise<RollupOptions> {
       if (warning.code === "MODULE_LEVEL_DIRECTIVE") return
       warn(warning)
     },
-    output: outputs,
+    output: {
+      format: "es",
+      exports: "named",
+      entryFileNames: "[name].js",
+      dir: resolve(dir, "dist/esm"),
+      preserveModules: true,
+    },
     external,
     plugins,
   }

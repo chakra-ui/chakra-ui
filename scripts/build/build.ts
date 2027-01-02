@@ -45,13 +45,9 @@ export async function buildProject(options: BuildOptions) {
     //
     const build = await rollup.rollup(config)
 
-    const outputs: rollup.OutputOptions[] = Array.isArray(config.output)
-      ? config.output
-      : [config.output!]
+    await build.write(config.output as rollup.OutputOptions)
 
-    await Promise.all(outputs.map((output) => build.write(output)))
-
-    console.log(`[${name}][JS] Generated CJS and ESM files ✅`)
+    console.log(`[${name}][JS] Generated ESM files ✅`)
 
     if (dts) {
       await generateTypes(dir)
