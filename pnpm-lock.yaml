@@ -221,6 +221,9 @@ importers:
       '@octokit/rest':
         specifier: ^22.0.1
         version: 22.0.1
+      '@pandacss/dev':
+        specifier: 2.8.0
+        version: 2.8.0(@emnapi/core@1.11.0)(@emnapi/runtime@1.11.3)(postcss@8.5.34)
       '@rollup/plugin-alias':
         specifier: 6.1.0
         version: 6.1.0(rollup@4.70.0)

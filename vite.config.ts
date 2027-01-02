@@ -5,11 +5,18 @@ import { defaultExclude } from "vitest/config"
 
 export default defineConfig({
   resolve: {
-    alias: {
-      "@chakra-ui/react": resolve("packages/react/src"),
-      "@chakra-ui/charts": resolve("packages/charts/src"),
-      compositions: resolve("apps/compositions/src"),
-    },
+    alias: [
+      {
+        find: /^@chakra-ui\/react\/(css|jsx|recipes|tokens)$/,
+        replacement: resolve("packages/react/styled-system/$1/index.js"),
+      },
+      { find: "@chakra-ui/react", replacement: resolve("packages/react/src") },
+      {
+        find: "@chakra-ui/charts",
+        replacement: resolve("packages/charts/src"),
+      },
+      { find: "compositions", replacement: resolve("apps/compositions/src") },
+    ],
   },
   test: {
     globals: true,

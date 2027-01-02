@@ -7,8 +7,15 @@ import { defineConfig } from "vite"
 export default defineConfig({
   plugins: [tanstackRouter({ autoCodeSplitting: true }), react()],
   resolve: {
-    alias: {
-      "@chakra-ui/react": resolve("..", "..", "packages/react/src"),
-    },
+    alias: [
+      {
+        find: /^@chakra-ui\/react\/(css|jsx|recipes|tokens)$/,
+        replacement: resolve("../../packages/react/styled-system/$1/index.js"),
+      },
+      {
+        find: "@chakra-ui/react",
+        replacement: resolve("../../packages/react/src"),
+      },
+    ],
   },
 })

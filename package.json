@@ -9,7 +9,7 @@
   "author": "Segun Adebayo <sage@adebayosegun.com>",
   "license": "MIT",
   "scripts": {
-    "prepare": "husky",
+    "prepare": "husky && pnpm react codegen",
     "local:sync": "tsx scripts/symlink.ts",
     "local:revert": "tsx scripts/symlink.ts --revert",
     "build:tokens": "chakra typegen packages/react/src/preset.ts",
@@ -55,6 +55,7 @@
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.29.0",
     "@octokit/rest": "^22.0.1",
+    "@pandacss/dev": "2.8.0",
     "@rollup/plugin-alias": "6.1.0",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-node-resolve": "16.0.3",

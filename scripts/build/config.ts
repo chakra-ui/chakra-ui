@@ -49,6 +49,7 @@ export async function getConfig(options: Options): Promise<RollupOptions> {
   ]
 
   const deps = [
+    packageJson.name,
     ...Object.keys(packageJson.dependencies ?? {}),
     ...Object.keys(packageJson.peerDependencies ?? {}),
   ]

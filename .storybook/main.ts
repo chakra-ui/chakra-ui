@@ -1,3 +1,4 @@
+import pandacss from "@pandacss/dev/postcss"
 import type { StorybookConfig } from "@storybook/react-vite"
 
 const config: StorybookConfig = {
@@ -13,6 +14,19 @@ const config: StorybookConfig = {
   },
   typescript: {
     reactDocgen: false,
+  },
+  viteFinal(config) {
+    config.css = {
+      postcss: {
+        plugins: [
+          pandacss({
+            configPath: ".storybook/panda.config.ts",
+            codegen: false,
+          }),
+        ],
+      },
+    }
+    return config
   },
 }
 
